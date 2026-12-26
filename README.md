@@ -2,7 +2,7 @@
 
 **Find out what works in your own posts, on your own computer.**
 
-> **Status: planning.** There is no code yet, so the steps below describe the planned v0.1. Read the [PRD](docs/PRD.md) for the full design.
+> **Status: planning.** There is no code yet, so the steps below describe the planned v0.1.0. Read the [PRD](docs/PRD.md) for the full design.
 
 SignalPost reads the LinkedIn data you export and helps you learn from it through the AI tool you already use. A small local program does the math, your AI explains it, and a page on `localhost` shows the metrics.
 
@@ -13,14 +13,24 @@ SignalPost reads the LinkedIn data you export and helps you learn from it throug
 3. **Ask:** "What's working?" or "Check this draft."
 4. **See your numbers:** "Show my metrics" opens a page on your own computer.
 
+5. **Keep what you learn.** My playbook is a local file of what works for you, and it is rechecked with every new export.
+
 A demo with made-up data will let you try it before your export arrives.
 
 ## What makes it different
 
+- **Tested lessons, not tips.** Your playbook is built from your own results, and any AI tool can use it when you write.
 - **Your posts are the evidence.** Every finding points to the posts behind it.
 - **It says when it doesn't know.** With too few posts, the answer is "not enough posts".
 - **Drafts are checked against your own history,** with no made-up viral score.
 - **The AI and the page share the same numbers,** because one program calculates them.
+
+## Also planned for v0.1.0
+
+- **Call your shot:** guess how a post will do, then find out how good your instincts are.
+- **Myth check:** "Do links hurt *me*?" answered from your own posts.
+- **Real results:** note the leads, sales or invitations that came from a post.
+- **Same-age comparison:** compare new and old posts fairly.
 
 ## Privacy
 
