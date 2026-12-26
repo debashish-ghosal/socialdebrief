@@ -1,7 +1,7 @@
 # PRD: SignalPost
 
 **Status:** Draft for owner review
-**Version:** 0.4 (covers product release 0.1.0)
+**Version:** 0.5 (covers product release 0.1.0)
 **Date:** 2026-12-25
 **Author:** Debashish Ghosal
 
@@ -369,7 +369,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 ### 8.2 Matching metrics to text
 | ID | Requirement | Done when |
 |---|---|---|
-| M1 | Match by post ID first, then by date and text | Each match records its method |
+| M1 | Match by post ID first, then by the time stored in the ID, then by date and text | Each match records its method |
 | M2 | Never silently accept an uncertain match | Uncertain pairs are listed for the user |
 | M3 | Always show the match rate | It appears in the load report and on the page |
 | M4 | Work without text | Metrics still show, and text-based answers say what is missing |
@@ -482,7 +482,7 @@ On Windows, storage uses the user's application data folder.
 ### Files
 | File | What it gives | Confidence |
 |---|---|---|
-| **Posts CSV**, from Content analytics, "Most recent posts performance", "Show all posts", Export | One row per post with lifetime totals. A third-party guide lists impressions, members reached, followers gained, reactions, comments, reposts, saves and sends | Export confirmed by LinkedIn Help. Exact columns **[CONFIRM]** |
+| **Posts CSV**, from Content analytics, "Most recent posts performance", "Show all posts", Export | One row per post with lifetime totals. A third-party guide lists impressions, members reached, followers gained, reactions, comments, reposts, saves and sends | Export confirmed by LinkedIn Help. Exact columns **[CONFIRM]**. Another project reads this export as an Excel file with a "POST PERFORMANCE" sheet and 19 columns, so the loader accepts both |
 | **Analytics Excel file**, from Content analytics, Export | Daily impressions and engagements, followers, demographics and top posts, for up to 365 days. One open-source loader also reads a "Most recent posts" sheet with full metrics | Export confirmed by LinkedIn Help. Sheets seen in other projects' code **[CONFIRM]** |
 | **Archive `Shares.csv`**, from Settings, "Get a copy of your data" | Date, link, post text and visibility | Contents confirmed by LinkedIn Help. Column names `Date`, `ShareLink`, `ShareCommentary`, `SharedUrl`, `MediaUrl` and `Visibility` seen in another project's test file **[CONFIRM]** |
 
@@ -500,11 +500,16 @@ On Windows, storage uses the user's application data folder.
 ### The biggest unknown: matching
 In another project's test file, the archive links to posts by `share` ID. The analytics links we saw in code use `activity`, `share` or `ugcPost` IDs. The same post may therefore have a different number in each file.
 
-Planned order, stopping at the first confident result:
+**First evidence (2026-12-25).** We tested one person's public archive and top posts file from 2024. No IDs matched, as feared. But each ID also stores the time it was made, and by that time all 52 posts matched, each within 2 seconds. LinkedIn doesn't document this. In six people's public archives, that time agreed with the archive's own date for all 607 posts checked, which also shows those dates are in UTC. This is one person's pair of files, so M0 still has to confirm it on current exports.
+
+Order used, stopping at the first confident result:
 1. Same ID after decoding the link
-2. Same day, give or take one, plus opening words that appear in the post link
-3. The only unmatched post on both sides for that date, marked uncertain
-4. Ask the user
+2. IDs made within 5 seconds of each other, when neither post has a second candidate
+3. Same day, give or take one, plus opening words that appear in the post link, or the same text
+4. IDs made within 60 seconds, or the only unmatched post on both sides for that date: marked uncertain
+5. Ask the user
+
+Posts scheduled in advance are untested. Their IDs might be made before they are published **[CONFIRM]**.
 
 **If this fails on real data, the simple setup disappears.** It is tested before anything else is built. The fallback is the spreadsheet loader, which works for people whose text and metrics already sit together, but asks more of everyone else.
 
@@ -740,10 +745,10 @@ With no usage tracking, these come from field testing and public signals.
 
 ## 18. Open questions
 
-1. Can metrics be matched to post text on a real export? **Everything after M0 depends on this.**
+1. Can metrics be matched to post text on a current export? One 2024 pair matched fully. **M0 still has to confirm it.**
 2. Does the posts CSV include post text, post type or time of day?
 3. Does the Excel file list all recent posts, or only top ones?
-4. Which time zone does `Shares.csv` use?
+4. ~~Which time zone does `Shares.csv` use?~~ UTC, in all six archives checked. See section 10.
 5. How much do posts vary for people other than the one author we checked?
 6. Which AI tools does v0.1.0 officially support?
 7. Do the demographics cover viewers as well as followers, and how many groups are listed?

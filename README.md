@@ -7,7 +7,7 @@
 
 <br><br>
 
-![Status: planning](https://img.shields.io/badge/status-planning-F5A524?style=for-the-badge)
+![Status: in development](https://img.shields.io/badge/status-in_development-F5A524?style=for-the-badge)
 ![First platform: LinkedIn](https://img.shields.io/badge/first_platform-LinkedIn-14B8A6?style=for-the-badge)
 ![Data: stays local](https://img.shields.io/badge/your_files-stay_local-7C6CF2?style=for-the-badge)
 ![Tracking: none](https://img.shields.io/badge/tracking-none-0F1B2D?style=for-the-badge)
@@ -20,7 +20,9 @@
 </div>
 
 > [!NOTE]
-> **SignalPost is being planned.** There is no code to install yet. This page describes v0.1.0.
+> **SignalPost is in development and not released.** This page describes v0.1.0. So far you can load your exports, match metrics to post text, and see your best, weakest and quiet winner posts in the terminal. The AI skills, patterns, playbook and metrics page aren't built yet.
+>
+> To try it from a clone, with Python 3.11 or newer: `python -m pip install .`, then `signalpost demo`.
 
 "Post on Tuesday." "Never use links." "Carousels win." Maybe. But do they win **for you**?
 

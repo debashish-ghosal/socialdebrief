@@ -1,12 +1,12 @@
 # Contributing to SignalPost
 
-Thanks for helping. SignalPost is still being planned, so the most useful contributions right now are ideas, corrections and tests of the plan. Code comes after the [data check](docs/PRD.md#17-milestones-and-release-gates).
+Thanks for helping. SignalPost is in early development. The most useful contributions right now are corrections, layout reports and tests with your own exports.
 
 ## Never share real data
 
 **Don't put real exports, post text or screenshots of private metrics in an issue, pull request or test file.** That includes your own. Use made-up data.
 
-If a file won't load, describe its layout: sheet names, column names and date style, with no values. Once it exists, `signalpost doctor` will write that report for you.
+If a file won't load, describe its layout: sheet names, column names and date style, with no values. `signalpost doctor PATH` writes that report for you.
 
 ## Good ways to help now
 
@@ -29,7 +29,8 @@ If a file won't load, describe its layout: sheet names, column names and date st
 1. Open an issue first for anything bigger than a small fix.
 2. Keep each pull request to one topic.
 3. Add a line to [CHANGELOG.md](CHANGELOG.md).
-4. Say how you checked your work.
+4. Run the tests with `uv run pytest`, and add one for your change. Test files must be made up.
+5. Say how you checked your work.
 
 You can use AI tools. Please check the result yourself, since you are responsible for what you submit.
 
