@@ -675,6 +675,7 @@ With no usage tracking, these come from field testing and public signals.
 - [ ] Field test results are written up, including failures
 - [ ] No real user data is in the repo or its history
 - [ ] The name has had a trademark check
+- [ ] The Code of Conduct has a real contact, and private vulnerability reporting is turned on
 
 ## 18. Open questions
 
@@ -701,7 +702,8 @@ With no usage tracking, these come from field testing and public signals.
 - v0.1.0 also includes the spreadsheet loader, `doctor`, audience fit, campaigns, voice check and year in review
 
 **Proposed here, awaiting the owner**
-- Python for the local program, and an MIT licence
+- Python for the local program
+- The MIT licence, now in the repo and easy to change before release
 - Which other features wait for v0.2 or Later
 - Engagement rate as the default measure
 - Sample size rules, the 7-day cutoff and success targets

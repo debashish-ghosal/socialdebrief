@@ -1,0 +1,37 @@
+name: Bug or mistake
+description: Something is wrong in SignalPost or its docs
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Use made-up data only.** Don't paste real exports, post text or private metrics."
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we repeat it?
+      description: Steps, or a link to the page with the mistake.
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      description: SignalPost version, operating system and AI tool, if they matter.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue has no real exports, post text or private metrics.
+          required: true

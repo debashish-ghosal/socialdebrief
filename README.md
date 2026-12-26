@@ -1,59 +1,149 @@
-# SignalPost
+<div align="center">
 
-**Find out what works in your own posts, on your own computer.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="SignalPost. Find out what works in your own posts, on your own computer." width="100%">
+</picture>
 
-> **Status: planning.** There is no code yet, so the steps below describe the planned v0.1.0. Read the [PRD](docs/PRD.md) for the full design.
+<br><br>
 
-SignalPost reads the LinkedIn data you export and helps you learn from it through the AI tool you already use. A small local program does the math, your AI explains it, and a page on `localhost` shows the metrics.
+![Status: planning](https://img.shields.io/badge/status-planning-F5A524?style=for-the-badge)
+![First platform: LinkedIn](https://img.shields.io/badge/first_platform-LinkedIn-14B8A6?style=for-the-badge)
+![Data: stays local](https://img.shields.io/badge/your_files-stay_local-7C6CF2?style=for-the-badge)
+![Tracking: none](https://img.shields.io/badge/tracking-none-0F1B2D?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F5A524?style=for-the-badge)](LICENSE)
 
-## How it will work
+### Everyone has LinkedIn advice. You have the data.
+
+**[See it](#-see-it) · [How it works](#-how-it-works) · [Features](#-features) · [Privacy](#-privacy) · [Roadmap](#-roadmap) · [PRD](docs/PRD.md)**
+
+</div>
+
+> [!NOTE]
+> **SignalPost is being planned.** There is no code to install yet. This page describes v0.1.0.
+
+"Post on Tuesday." "Never use links." "Carousels win." Maybe. But do they win **for you**?
+
+SignalPost reads the data you export from LinkedIn and answers from your own posts. A small program on your computer does the math. The AI tool you already use explains it. And when there isn't enough evidence, it says so.
+
+## 👀 See it
+
+<img src="assets/preview.svg" alt="Concept of the metrics page with made-up data: impressions per post, three findings labelled Likely, Nothing clear and Not enough posts, and a playbook entry" width="100%">
+
+<div align="center"><sub>Concept only. All numbers are made up.</sub></div>
+
+## 💬 Just ask
+
+| You say | You get |
+|---|---|
+| "What's working?" | Up to three findings, each with the posts behind it |
+| "Check this draft" | Similar posts you've written, how they did and specific edits |
+| "Do links hurt me?" | Popular advice, tested on your own posts |
+| "Am I reaching the right people?" | Your audience compared with the one you want |
+| "Show my metrics" | A page on `localhost` with all your numbers |
+
+## ⚡ How it works
+
+```mermaid
+flowchart LR
+    A["📦 Your export"] --> B["🧮 SignalPost<br/>does the math"]
+    B --> C["🤖 Your AI tool<br/>explains it"]
+    B --> D["📊 localhost page<br/>shows it"]
+    C --> E["📓 My playbook<br/>remembers it"]
+    E -->|next export| B
+```
 
 1. **Install** the package, or clone this repo and open it in your AI tool.
 2. **Point to your data:** "My LinkedIn export is in `~/Downloads/linkedin`."
-3. **Ask:** "What's working?" or "Check this draft."
-4. **See your numbers:** "Show my metrics" opens a page on your own computer.
+3. **Ask** anything in the table above.
+4. **Keep what you learn.** Each new export rechecks your playbook.
 
-5. **Keep what you learn.** My playbook is a local file of what works for you, and it is rechecked with every new export.
+No export yet? A demo with made-up data will let you try everything first.
 
-A demo with made-up data will let you try it before your export arrives.
+## ✨ Features
 
-## What makes it different
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- **Tested lessons, not tips.** Your playbook is built from your own results, and any AI tool can use it when you write.
-- **Your posts are the evidence.** Every finding points to the posts behind it.
-- **It says when it doesn't know.** With too few posts, the answer is "not enough posts".
-- **Drafts are checked against your own history,** with no made-up viral score.
-- **The AI and the page share the same numbers,** because one program calculates them.
+### 📓 My playbook
+A plain file of what works for you, built from tested results. Any AI tool can use it when you write.
 
-## Also planned for v0.1.0
+### 🎯 Call your shot
+Guess how a post will do before you publish it. Find out how good your instincts really are.
 
-- **Call your shot:** guess how a post will do, then find out how good your instincts are.
-- **Myth check:** "Do links hurt *me*?" answered from your own posts.
-- **Real results:** note the leads, sales or invitations that came from a post.
-- **Same-age comparison:** compare new and old posts fairly.
-- **Audience fit:** see whether you reach the people you want to reach.
-- **Campaigns:** group the posts from a launch and see how they did together.
-- **Voice check:** see where a draft stops sounding like you.
-- **Honest year in review:** a card with your best posts, a myth you tested and a lesson learned.
-- **Bring your own spreadsheet:** load a file that already has your post text and metrics.
-- **`signalpost doctor`:** report a file that won't load without sharing personal data.
+### 🔍 Myth check
+Test popular advice against your own history.
 
-## Privacy
+### 👥 Audience fit
+See whether you reach the people you want to reach.
 
-SignalPost will have no server, no signup, no tracking and no scraping. It sends nothing.
+### 🚀 Campaigns
+Group the posts from a launch and see how they did together.
 
-Your AI tool is separate. Whatever it reads goes to its provider, which can include your numbers and post text. Use numbers-only mode to leave out post text, or a local model to keep everything on your computer.
+</td>
+<td width="50%" valign="top">
 
-SignalPost will never open your messages, connections or contacts.
+### ✍️ Draft and voice check
+Compare a draft with your past posts and see where it stops sounding like you.
 
-## Platforms
+### 💼 Real results
+Note the leads, sales or invitations that came from a post.
 
-LinkedIn comes first. Each platform has its own namespace, so others such as Facebook can be added later without mixing their data.
+### 🎉 Honest year in review
+Your best posts, a myth you tested and a lesson you learned, on one card.
 
-## What's next
+### 📄 Bring your own spreadsheet
+Already track your posts? Load that file instead.
 
-The first step is a check on real LinkedIn exports: can post metrics be matched to post text? The rest of the plan depends on the answer. See [milestones](docs/PRD.md#17-milestones-and-release-gates).
+### 🩺 `signalpost doctor`
+Report a file that won't load without sharing personal data.
+
+</td>
+</tr>
+</table>
+
+## 🧭 What makes it different
+
+| Most tools | SignalPost |
+|---|---|
+| "Carousels get 3x more reach" | "You have 3 carousels. That's not enough to tell" |
+| A viral score out of 100 | The posts, the counts and a range |
+| Other people's benchmarks | You, compared with you |
+| A dashboard you open once | A playbook that improves with each export |
+
+## 🔒 Privacy
+
+- **No server, no signup, no tracking, no scraping.** SignalPost sends nothing.
+- **It never opens** your messages, connections or contacts.
+- **Your AI tool is separate.** Whatever it reads goes to its provider, which can include your numbers and post text.
+- **You choose how much to share.** Numbers-only mode leaves out the text of your past posts. A local model keeps everything on your computer.
+
+## 📍 Roadmap
+
+| Stage | What happens |
+|---|---|
+| **Now: data check** | Find out if LinkedIn's metrics can be matched to post text |
+| **v0.1.0** | Everything on this page |
+| **v0.2** | Guided tests: try one change and learn whether it helped |
+| **Later** | Other platforms, such as Facebook, each kept separate |
+
+The full plan, evidence and risks are in the **[PRD](docs/PRD.md)**.
+
+## 🤝 Contributing
+
+Ideas, corrections and tough questions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please use **made-up data only** in issues and pull requests.
+
+[Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 ---
 
-SignalPost is an independent project. It is not affiliated with or endorsed by LinkedIn.
+<div align="center">
+
+<img src="assets/logo.svg" alt="SignalPost logo" width="64">
+
+**Less guessing. More signal.**
+
+<sub>SignalPost is an independent project. It is not affiliated with or endorsed by LinkedIn.</sub>
+
+</div>

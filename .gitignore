@@ -1,0 +1,27 @@
+# Real user data must never be committed
+.signalpost/
+/input/
+/output/
+/exports/
+*.xlsx
+*.xls
+*.zip
+Shares.csv
+Comments.csv
+Reactions.csv
+Connections.csv
+messages.csv
+AggregateAnalytics*
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+/dist/
+/build/
+.coverage
+.pytest_cache/
+
+# System
+.DS_Store
+.env
