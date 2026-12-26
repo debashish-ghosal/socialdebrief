@@ -675,7 +675,7 @@ With no usage tracking, these come from field testing and public signals.
 - [ ] Field test results are written up, including failures
 - [ ] No real user data is in the repo or its history
 - [ ] The name has had a trademark check
-- [ ] The Code of Conduct has a real contact, and private vulnerability reporting is turned on
+- [ ] Private vulnerability reporting is turned on
 
 ## 18. Open questions
 

@@ -18,7 +18,7 @@ SignalPost should be a friendly place for everyone, whatever their background, i
 
 ## Reporting
 
-Report a problem privately to the maintainer: `[CONFIRM: contact address before the repo goes public]`
+Report a problem privately to the maintainer: [deghosal@gmail.com](mailto:deghosal@gmail.com)
 
 Reports are handled fairly and kept as private as possible. The maintainer may edit or remove content, give a warning, or ban someone from the project.
 
