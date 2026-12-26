@@ -1,7 +1,7 @@
 # PRD: SignalPost
 
 **Status:** Draft for owner review
-**Version:** 0.3 (covers product release 0.1.0)
+**Version:** 0.4 (covers product release 0.1.0)
 **Date:** 2026-12-25
 **Author:** Debashish Ghosal
 
@@ -76,6 +76,8 @@ The user says, "My LinkedIn data is in `~/Downloads/linkedin`." SignalPost recog
 
 It then says what is missing, which answers that affects and how to export it.
 
+**No need to wait.** Either metrics file is enough to start. The user sees their best, weakest and quiet winner posts right away. Answers that need post text unlock when the archive arrives.
+
 ### Step 3: Talk to the AI
 The user asks in plain words. The skill asks the program for numbers, then explains them. Example answer, with made-up numbers:
 
@@ -88,7 +90,7 @@ The user asks in plain words. The skill asks the program for numbers, then expla
 "Show my metrics" opens a page on `localhost`. The page and the AI read the same saved results, so their numbers match. The AI can open the page at the exact posts behind a claim.
 
 ### Step 5: Come back
-The user loads a new export. SignalPost merges it with the old one, suggests playbook updates for approval, settles earlier guesses and says what changed. Guided tests follow in v0.2.
+An optional calendar reminder prompts a monthly export. SignalPost merges the new file with the old one, then opens with **what changed**: new posts, the biggest surprise, settled guesses and suggested playbook updates. Guided tests follow in v0.2.
 
 ### Without a local AI tool
 The user runs `signalpost summary` and pastes the result, with the prompt, into any chat. The page still works. The AI can't open it for them.
@@ -97,6 +99,19 @@ The user runs `signalpost summary` and pastes the result, with the prompt, into 
 
 Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** means only if people ask.
 
+### Critical user journeys
+These decide whether someone stays. An outside review of version 0.3 (Gemini, 2026-12-25) rated five of the seven weak and one missing. The last column shows the response.
+
+| Journey | When | Success looks like | Use cases | How we strengthened it |
+|---|---|---|---|---|
+| J1. Start | First 10 minutes | Sees something true about their own posts | U1, U2, U43 | Instant start with one metrics file |
+| J2. Load and match | Day 1 to 2 | Trusts the numbers | U3, U41, U42 | Uncertain matches wait until after the first results |
+| J3. First answers | Day 1 to 2 | Learns something, even with few posts | U4 to U7, U34, U46 | Starter playbook, and rankings that need no pattern |
+| J4. Next post | Every week | Changes or keeps a draft for a clear reason | U14, U45 | Basic checks that need no history |
+| J5. Learn from a post | Every week | Understands a surprise without a made-up cause | U8, U33, U35 | Moved up from v0.2, and each guess gets its own result |
+| J6. Monthly return | Weeks 4 to 10 | Sees what changed and updates the playbook | U25, U31, U44, U47 | What changed summary and a calendar reminder |
+| J7. Try one change | From v0.2 | Knows the odds before starting a test | U19 to U21 | Still v0.2, because short tests rarely settle anything |
+
 ### Getting started
 | ID | The user wants to | What SignalPost does | Release |
 |---|---|---|---|
@@ -104,6 +119,7 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 | U2 | Know which files to download | Gives export steps, including pressing "Load more" first | 0.1 |
 | U41 | Use a spreadsheet they already keep | Loads any CSV or Excel file that has post text and metrics together | 0.1 |
 | U42 | Get help when a file won't load | `signalpost doctor` writes a report on the file's layout, without personal data | 0.1 |
+| U43 | Get value before the archive arrives | **Instant start:** one metrics file shows best, weakest and quiet winner posts | 0.1 |
 | U3 | Know if their data is good enough | Reports posts found, match rate, gaps and which answers they affect | 0.1 |
 
 ### Understanding results
@@ -113,20 +129,21 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 | U5 | See their best and weakest posts | Ranks posts against the user's own typical post, by a chosen metric | 0.1 |
 | U6 | Rank by what matters to them | Goal setting: reach, conversation, followers, or saves and sends | 0.1 |
 | U7 | Find quiet winners | Shows posts with low reach but strong response, and the reverse | 0.1 |
-| U8 | Understand one post that flopped or took off | Compares it with similar posts and marks possible reasons as guesses | 0.2 |
+| U8 | Understand one post that flopped or took off | Compares its results and traits with the user's typical post, and marks possible reasons as guesses | 0.1 |
 | U9 | Compare formats, lengths or links | Tests a fixed list of features and shows group sizes | 0.1 |
 | U10 | Know whether links cost them reach | Compares their own link and no-link posts from the same period | 0.1 |
 | U11 | Know if weekday matters for them | Tests weekday against weekend, usually answering "nothing clear" | 0.1 |
 | U12 | Check whether reach is really falling | Compares periods, and separates fewer posts from fewer impressions per post | 0.2 |
-| U38 | Know if they reach the right people | **Audience fit:** compares the job titles, seniority and industries in the export with the audience they want | 0.1 |
-| U39 | See how a launch or campaign did | **Campaigns:** groups posts, then shows their reach and any logged results | 0.1 |
+| U38 | Know if they reach the right people | **Audience fit:** compares the job titles, seniority and industries in the export with the audience they want | 0.2 |
+| U39 | See how a launch or campaign did | **Campaigns:** groups posts, then shows their reach and any logged results | 0.2 |
 | U13 | See which topics and openings land | The AI suggests tags without seeing results. The user confirms them, then the program tests them | 0.1 |
 
 ### Writing the next post
 | ID | The user wants to | What SignalPost does | Release |
 |---|---|---|---|
 | U14 | Check a draft before posting | Shows similar past posts, how they did and up to three specific edits | 0.1 |
-| U40 | Sound like themselves | **Voice check:** shows where a draft drifts from how they normally write | 0.1 |
+| U40 | Sound like themselves | **Voice check:** shows where a draft drifts from how they normally write | 0.2 |
+| U45 | Check a draft with little or no history | **Basic draft checks:** opening length, link placement, paragraph length, questions and reading level | 0.1 |
 | U15 | Choose between two openings | Compares each with the user's own past openings, without predicting a winner | 0.2 |
 | U16 | Reuse old ideas well | Lists strong older posts worth updating or expanding | 0.2 |
 | U17 | Collect their own best openings | Builds a list of opening lines with results, from their posts only | 0.2 |
@@ -144,12 +161,15 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 | ID | The user wants to | What SignalPost does | Release |
 |---|---|---|---|
 | U31 | Keep what they have learned | **My playbook:** a local file of what is supported, not supported and untested for them | 0.1 |
+| U44 | See what is new since last time | **What changed:** a five-line summary after each export | 0.1 |
+| U46 | Start with something in the playbook | **Starter playbook:** a few ideas to track, all marked Untested | 0.1 |
+| U47 | Remember to export | **Calendar reminder:** an optional monthly reminder file for any calendar app | 0.1 |
 | U32 | Use those lessons when writing anywhere | Any AI tool can read the playbook file | 0.1 |
 | U33 | Find out how good their instincts are | **Call your shot:** guess above or below typical before posting, then see the result | 0.1 |
 | U34 | Check popular advice | **Myth check:** "Do links hurt *me*?" answered from their own posts | 0.1 |
 | U35 | Connect posts to real outcomes | **Real results:** note leads, sales, invitations or messages against a post | 0.1 |
 | U36 | Compare new and old posts fairly | **Same-age comparison:** uses results recorded at a similar age | 0.1 |
-| U37 | Look back on their year | **Honest year in review:** a card with best posts, a myth tested and a lesson learned | 0.1 |
+| U37 | Look back on their year | **Honest year in review:** a card with best posts, a myth tested and a lesson learned | 0.2 |
 
 ### Keeping control of data
 | ID | The user wants to | What SignalPost does | Release |
@@ -199,23 +219,44 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 
 | Skill | What it does | Use cases |
 |---|---|---|
-| `signalpost-whats-working` | Findings, best and weakest posts, quiet winners | U4 to U7, U9 to U11 |
-| `signalpost-check-draft` | Similar past posts, results, playbook lessons and specific edits | U14 |
+| `signalpost-whats-working` | Findings, best and weakest posts, quiet winners, what changed and myth check | U4 to U7, U9 to U11, U34, U43, U44 |
+| `signalpost-check-draft` | Basic checks, similar past posts, playbook lessons and specific edits | U14, U45 |
+| `signalpost-explain-post` | Compares one post with the user's typical post | U8 |
 | `signalpost-tag-posts` | Suggests topics and opening styles for the user to confirm | U13 |
-| `signalpost-playbook` | Shows, updates and explains the playbook | U31, U32 |
+| `signalpost-playbook` | Shows, updates and explains the playbook | U31, U32, U46 |
 | `signalpost-call-shot` | Records a guess before posting and settles it later | U33 |
-| `signalpost-myth-check` | Tests popular advice on the user's own posts | U34 |
 | `signalpost-log-result` | Records a lead, sale, invitation or message | U35 |
-| `signalpost-audience-fit` | Compares who is reached with who the user wants to reach | U38 |
-| `signalpost-campaign` | Groups posts for a launch or theme and reports on them | U39 |
-| `signalpost-voice-check` | Shows where a draft drifts from the user's usual writing | U40 |
-| `signalpost-year-review` | Builds the year in review card | U37 |
 
-**Page:** Overview, Posts, Patterns, Playbook, Audience, Campaigns and Year in review
+**Page:** Overview, Posts, Patterns and Playbook. Overview opens with what changed
+
+#### Instant start
+- Works with the posts CSV or the analytics Excel file alone
+- Shows best, weakest and quiet winner posts, with links to them
+- If the file holds only top posts, it says so, and shows no "weakest" list
+- Lists what unlocks when the archive arrives
+
+#### What changed
+- At most five lines after each new export: new posts, the biggest rise or surprise, settled guesses, playbook suggestions and anything missing
+- Compares dated results, so growth on older posts isn't mistaken for new posts
+
+#### Basic draft checks
+- Measured by the program and useful with no history: opening length, link placement, paragraph length, questions, hashtags and reading level
+- Labelled as **readability and structure**, never as what LinkedIn's algorithm wants
+- The opening is shown roughly as a phone would cut it off. The cut-off length comes from outside sources, not LinkedIn **[CONFIRM]**
+
+#### Why did this post stand out?
+- Shows how far the post was from the user's typical post, and which of its traits are unusual for them
+- Lists up to three possible reasons, each marked as a guess
+- May suggest adding one to the playbook as Untested. One post never proves a lesson
+
+#### Calendar reminder
+- `signalpost remind` makes a monthly reminder file that the user opens in their own calendar app
+- Off unless asked for. It says only "Export your posts", with no personal data and no network use
 
 #### My playbook
 - A readable file, `playbook.md`, in the user's own storage folder
 - Each entry has the lesson, status, evidence, number of posts, range and date last checked
+- **Starts with four ideas marked Untested:** links in the text, a question at the end, length and format. The user can remove any of them
 - Statuses are **Supported**, **Leaning**, **Not supported so far**, **Untested** and **My own rule**
 - Every new export rechecks the entries and lists what changed. The user approves changes
 - "Not supported so far" means no large effect was found. It never means "proven false"
@@ -225,9 +266,11 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 - Before posting, the user guesses whether the post will beat their typical post on their chosen goal
 - The guess is dated and can't be changed later
 - It is settled from an export made at least 7 days after posting
-- The score always shows the number of guesses. Below 20, it says "too early to judge"
+- Each guess gets its own result as soon as it is settled, so there is something to see after the first one
+- The overall score always shows the number of guesses. Below 20, it says "too early to judge"
 
 #### Myth check
+- Part of `signalpost-whats-working`, not a separate skill
 - Covers only advice that the exports can test: links in the text, a question at the end, post length, hashtag count and weekday
 - Says plainly when advice can't be tested, such as "the first hour decides everything"
 - Uses the same tests and labels as Patterns, so the two never disagree
@@ -254,6 +297,14 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 - Never includes cell values, post text, links, names, file paths or file names
 - Shows the whole report before saving it. The user decides whether to attach it to a GitHub issue. Nothing is sent automatically
 
+### v0.2: guided tests and wider views
+- **Skills:** `signalpost-next-test`, `signalpost-review-test`, `signalpost-report`, `signalpost-audience-fit`, `signalpost-campaign`, `signalpost-voice-check` and `signalpost-year-review`
+- **Pages:** Audience, Campaigns and Year in review
+- **Tests page** with planned, running and finished tests
+- The opening-line list, reuse ideas, repeat warnings and a check on falling reach
+
+A guided test must state its chance of finding a 2x effect before it starts. If that chance is under 50%, SignalPost advises against running it.
+
 #### Audience fit
 - The user describes the audience they want: job titles, seniority, industries, company sizes or places
 - SignalPost compares that with the demographics in LinkedIn's Excel file, for followers and viewers where both exist **[CONFIRM]**
@@ -276,13 +327,6 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 - Made on the user's computer and saved only when they ask. Nothing is posted for them
 - Exact numbers and logged results are hidden unless the user turns them on
 - Works with a partial year and says which dates it covers
-
-### v0.2: guided tests
-- **Skills:** `signalpost-explain-post`, `signalpost-next-test`, `signalpost-review-test`, `signalpost-report`
-- **Tests page** with planned, running and finished tests
-- The opening-line list, reuse ideas, repeat warnings and a check on falling reach
-
-A guided test must state its chance of finding a 2x effect before it starts. If that chance is under 50%, SignalPost advises against running it.
 
 ### Later, only if people ask
 - Other platforms, company pages, more export languages, several accounts, safe sharing and a version that needs no terminal
@@ -318,6 +362,8 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | L13 | Work on macOS, Windows and Linux | Loading tests pass on all three |
 | L14 | Load a user's spreadsheet only after they confirm the columns | No column is used on a guess |
 | L15 | Avoid duplicates when a spreadsheet and LinkedIn's files overlap | Overlapping test files give one copy of each post, with sources recorded |
+| L17 | Give useful results from one metrics file, without the archive | Best and quiet winner posts appear with no text loaded |
+| L18 | Never hold up the first results with questions about uncertain matches | Uncertain posts are left out of text answers until the user decides |
 | L16 | Give `doctor` reports no personal data | A test file full of marked private values leaves no trace in the report |
 
 ### 8.2 Matching metrics to text
@@ -338,7 +384,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | A2 | Compare each post with the user's typical post from the same period | A growing audience creates no false pattern in test data |
 | A3 | Leave posts under 7 days old out of comparisons | They are visible and marked "too new" |
 | A4 | Label patterns Likely, Weak, Nothing clear or Not enough posts | Section 12 rules are followed |
-| A5 | Allow for testing many patterns at once | Random data gives a "Likely" in at most 10% of runs |
+| A5 | Allow for testing many patterns at once | Random data gives a "Likely" in at most 10% of reports, and any label at all in at most 25% |
 | A6 | Give the same result for the same input | Repeat runs are identical |
 | A7 | Say that a pattern is not proof of cause | This appears with every pattern |
 | A8 | Give the number of posts beside every average | No average appears without one |
@@ -358,6 +404,8 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | S7 | Say when advice is general and not from the user's data | Checked in test answers |
 | S8 | Explain and ask before reading post text the first time | The notice appears once per data set |
 | S9 | Use the same skill text on every supported AI tool | One source file, with only the packaging changing |
+| S11 | Label basic draft checks as structure and readability | No answer links them to the algorithm |
+| S12 | Mark reasons for one post's result as guesses | No single-post answer claims a cause |
 | S10 | Say what a draft check can and can't do in numbers-only mode | It uses measurements and results of past posts, without their text. The draft itself is still visible to the AI if the user pastes it |
 
 ### 8.5 Tags, playbook and other user records
@@ -373,11 +421,14 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | K8 | Settle guesses only with results at least 7 days old | Early exports leave them open |
 | K9 | Match a guess to its published post by text, and ask when unsure | No uncertain match is accepted silently |
 | K10 | Show real results as counts, without claiming cause | Checked in test answers |
-| K11 | Treat groups missing from audience data as "not shown" | Never displayed as zero |
-| K12 | Add posts to a campaign only when the user agrees | Suggested posts stay out until confirmed |
-| K13 | Calculate voice measures in the program | The same draft and posts always give the same result |
-| K14 | Never say a draft was written by AI | Checked in test answers |
-| K15 | Hide exact numbers and logged results on the year card by default | The default card contains neither |
+| K16 | Mark starter playbook ideas as Untested until the data says otherwise | A new playbook has no other status |
+| K17 | Keep the what changed summary to five lines, all from the program | Checked with two test exports |
+| K18 | Make calendar reminders only on request, with no personal data | The file contains only the title, date and repeat rule |
+| K11 | **v0.2:** Treat groups missing from audience data as "not shown" | Never displayed as zero |
+| K12 | **v0.2:** Add posts to a campaign only when the user agrees | Suggested posts stay out until confirmed |
+| K13 | **v0.2:** Calculate voice measures in the program | The same draft and posts always give the same result |
+| K14 | **v0.2:** Never say a draft was written by AI | Checked in test answers |
+| K15 | **v0.2:** Hide exact numbers and logged results on the year card by default | The default card contains neither |
 
 ### 8.6 Page
 | ID | Requirement | Done when |
@@ -390,7 +441,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | P6 | Mark demo data on every screen | Demo and real data are never mixed |
 | P7 | Show patterns with labels, ranges and post counts | Thin data is visibly set apart |
 | P8 | Show the playbook, with each entry linked to its posts | The page matches `playbook.md` |
-| P9 | Show Audience, Campaigns and Year in review | Each explains what is missing when data is thin |
+| P9 | **v0.2:** Show Audience, Campaigns and Year in review | Each explains what is missing when data is thin |
 
 ## 9. Platform namespaces
 
@@ -536,13 +587,22 @@ Labels and playbook statuses match: Likely becomes "Supported" and Weak becomes 
 |---|---|
 | Not enough posts | Fewer than 8 posts in either group |
 | Nothing clear | Enough posts, but neither rule below is met |
-| Weak | Medians at least 1.25x apart and p under 0.10 before correction |
+| Weak | At least 10 posts per group, medians at least 1.25x apart and p under 0.25 after correction |
 | Likely | At least 15 posts per group, medians at least 1.25x apart and p under 0.10 after correction |
+
+**Why "Weak" is strict.** An earlier rule needed only 8 posts and used no correction. In made-up reports with 80 posts and no real effects, it gave at least one false label 41% to 63% of the time. The rule above did so 23% to 24% of the time, and still found a real 2x effect in 63% to 96% of reports. *(3,000 reports per case, 6 or 10 patterns, spreads of 0.7 and 1.1.)*
+
+**Why 1.25x and 1.5x both appear.** They do different jobs. A pattern must be at least 1.25x to be worth mentioning. An idea becomes "Not supported so far" only when the range rules out an effect as large as 1.5x. In between, the honest answer is "Untested".
+
+**Known weak spots**
+- Real reach may have more extreme outliers than our simulations assume. M2 must test this with real data.
+- The first and last 10 posts have uneven neighbours. With fewer than 30 posts, relative reach uses the median of all posts instead.
+- Every like, comment and save counts the same in the engagement rate. A user who cares about saves should set that as their goal.
 
 The thresholds are reviewed once we know how much real posts vary.
 
 ### Draft check
-The program finds up to five similar past posts by shared words, format and confirmed tags. The AI then suggests up to three edits, each tied to one of those posts, a playbook entry or marked as general advice. With fewer than three similar posts, it says so. It never predicts impressions.
+Basic checks always run first. When there is enough history, the program finds up to five similar past posts by shared words, format and confirmed tags. The AI then suggests up to three edits, each tied to one of those posts, a playbook entry or marked as general advice. With fewer than three similar posts, it says so. It never predicts impressions.
 
 We test usefulness by hiding a user's latest posts and checking whether similar posts say anything about how they did. If they don't, the skill presents them as examples only.
 
@@ -555,8 +615,8 @@ We test usefulness by hiding a user's latest posts and checking whether similar 
 | Calculated numbers | Saved locally | Sent when the user asks a question |
 | Post text | Saved locally | Sent for content questions and draft checks, after a notice. Never in numbers-only mode |
 | Playbook, guesses and campaigns | Saved locally | Sent when a skill uses them |
-| Audience demographics | Saved locally | Sent for audience questions |
-| Voice measures | Saved locally | Sent for voice checks. They are numbers and common words, not past posts |
+| Audience demographics (v0.2) | Saved locally | Sent for audience questions |
+| Voice measures (v0.2) | Saved locally | Sent for voice checks. They are numbers and common words, not past posts |
 | `doctor` report | Saved only when the user asks | Not sent by the skills |
 | Real results, such as leads or sales | Saved locally | Counts only, unless the user asks about the details |
 | Messages, connections, contacts | Never opened | Not sent by the skills |
@@ -623,7 +683,7 @@ With no usage tracking, these come from field testing and public signals.
 
 | Question | Target for v0.1.0 |
 |---|---|
-| Can people start? | 4 of 5 testers get a first answer without help, within 15 minutes of having their files |
+| Can people start? | 4 of 5 testers see something true about their own posts within 10 minutes of having one metrics file, without help |
 | Is matching good enough? | At least 90% of posts matched, with no wrong matches in a hand check |
 | Are the numbers right? | Full agreement with a hand-checked sample |
 | Is the AI faithful? | No invented numbers across the test questions on each supported tool |
@@ -645,8 +705,10 @@ With no usage tracking, these come from field testing and public signals.
 | The AI ignores the skill's rules | Medium | High | Keep all numbers in the program and test every supported tool |
 | Terminal setup puts people off | Medium | High | Test installation first with real people |
 | Users read patterns as proof | Medium | Medium | Fixed labels, ranges and wording, with guided tests in v0.2 |
-| v0.1.0 is too big to finish or test well | High | High | Build in the order in section 17. Each milestone must work alone, and the owner can release early if M5 already proves useful. Eleven skills may also be hard for an AI to choose between, so routing is tested |
-| A year card or audience view gets read as proof | Medium | Medium | Show dates, gaps and limits on the card itself |
+| v0.1.0 is too big to finish or test well | High | High | Build in the order in section 17. Each milestone must work alone, and the owner can release early if M5 already proves useful. Seven skills may still confuse an AI, so routing is tested |
+| New users see little value before patterns appear | High | High | Instant start, basic draft checks, starter playbook and single-post answers |
+| People forget to export again | High | High | Calendar reminder and the what changed summary |
+| A year card or audience view (v0.2) gets read as proof | Medium | Medium | Show dates, gaps and limits on the card itself |
 | Playbook entries go stale or look more certain than they are | Medium | High | Recheck on each export, show dates and ranges, and never say "proven" |
 | AI tags shape the results | Medium | High | Hide results while tagging, require confirmation and keep tags fixed |
 | A paid tool already does enough | Medium | Medium | Focus on people who want no account, extension or subscription |
@@ -657,15 +719,14 @@ With no usage tracking, these come from field testing and public signals.
 | Milestone | Outcome | Gate |
 |---|---|---|
 | **M0 Data check** | Real files from the owner and two or three volunteers, each checked on their own computer. None are added to the repo | Match rate for each person. At least 90% for all means go, 70% to 90% means fix first, under 70% for most means fall back to the spreadsheet loader, or stop. Also ask each person whether they already keep such a spreadsheet |
-| **M1 Loader and history** | All three LinkedIn files and user spreadsheets load, match and merge. `doctor` works | Loading and matching requirements pass on macOS, Windows and Linux |
+| **M1 Loader and history** | All three LinkedIn files and user spreadsheets load, match and merge. Instant start and `doctor` work | Loading and matching requirements pass on macOS, Windows and Linux |
 | **M2 Analysis** | Numbers, labels, ranges, tags and same-age comparison | Random-data and planted-pattern tests pass. Section 12 tables are repeated with the real test |
-| **M3 Core skills** | `whats-working`, `check-draft` and `tag-posts` | Faithfulness tests pass on each supported tool |
+| **M3 Core skills** | `whats-working`, `check-draft`, `explain-post` and `tag-posts` | Faithfulness tests pass on each supported tool |
 | **M4 Page** | Overview, Posts and Patterns | Security, offline and accessibility checks pass |
-| **M5 Playbook** | The playbook file, skill and page view, updated across two exports | Nothing changes without approval, and user edits survive |
-| **M6 Learning extras** | Myth check, call your shot, real results and voice check | Their section 8.5 requirements pass |
-| **M7 Views** | Audience fit, campaigns and year in review | Their section 8.5 and page requirements pass |
-| **M8 Field test** | At least five people use it on their own data | Section 15 targets reviewed |
-| **M9 Release 0.1.0** | Public release, if the owner approves | All gates below are met |
+| **M5 Playbook** | The playbook file, skill and page view, starter ideas, what changed and the reminder, tested across two exports | Nothing changes without approval, and user edits survive |
+| **M6 Learning extras** | Call your shot and real results | Their section 8.5 requirements pass |
+| **M7 Field test** | At least five people use it on their own data | Section 15 targets reviewed |
+| **M8 Release 0.1.0** | Public release, if the owner approves | All gates below are met |
 
 **v0.1.0 ships only when:**
 - [ ] The M0 data check passed
@@ -699,7 +760,9 @@ With no usage tracking, these come from field testing and public signals.
 - LinkedIn first, with namespaces so Facebook and others can follow
 - The repo is private for now
 - v0.1.0 includes the playbook, call your shot, myth check, real results and same-age comparison, plus all fixes from the 2026-12-25 review
-- v0.1.0 also includes the spreadsheet loader, `doctor`, audience fit, campaigns, voice check and year in review
+- v0.1.0 also includes the spreadsheet loader and `doctor`
+- After the Gemini review: v0.1.0 gains instant start, what changed, basic draft checks, the starter playbook, single-post answers and calendar reminders
+- Audience fit, campaigns, voice check and year in review move to v0.2. Myth check becomes part of "What's working?"
 
 **Proposed here, awaiting the owner**
 - Python for the local program
@@ -725,6 +788,9 @@ With no usage tracking, these come from field testing and public signals.
 **Outside studies and guides**
 - [Buffer: Do links hurt your reach on LinkedIn?](https://buffer.com/resources/data-linkedin-links/), December 2026
 - [Melanie Goodman: LinkedIn year-end checklist](https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-year-end-checklist), for the posts CSV steps and columns
+
+**Outside review**
+- [Gemini review of version 0.3](https://gemini.google.com/app/9aa312c8c300b458), Helium at Medium, 2026-12-25. The link opens only for the owner. Its points were checked before use
 
 **Data used for a spread check only**
 - [BrianClone/linkedin_posts](https://huggingface.co/datasets/BrianClone/linkedin_posts). It has no licence, so it is not copied, quoted or used in tests

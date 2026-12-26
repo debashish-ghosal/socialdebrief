@@ -39,7 +39,8 @@ SignalPost reads the data you export from LinkedIn and answers from your own pos
 | "What's working?" | Up to three findings, each with the posts behind it |
 | "Check this draft" | Similar posts you've written, how they did and specific edits |
 | "Do links hurt me?" | Popular advice, tested on your own posts |
-| "Am I reaching the right people?" | Your audience compared with the one you want |
+| "Why did this post take off?" | What was unusual about it, with possible reasons marked as guesses |
+| "What changed this month?" | Five lines on what's new since your last export |
 | "Show my metrics" | A page on `localhost` with all your numbers |
 
 ## ⚡ How it works
@@ -66,32 +67,32 @@ No export yet? A demo with made-up data will let you try everything first.
 <tr>
 <td width="50%" valign="top">
 
+### ⚡ Instant start
+One metrics file is enough. See your best posts and quiet winners while the rest of your data is on its way.
+
 ### 📓 My playbook
 A plain file of what works for you, built from tested results. Any AI tool can use it when you write.
 
-### 🎯 Call your shot
-Guess how a post will do before you publish it. Find out how good your instincts really are.
+### ✍️ Draft check
+Useful from your first post, and better as your history grows.
+
+### 🔎 Why did this post stand out?
+See what was different about a hit or a flop.
 
 ### 🔍 Myth check
 Test popular advice against your own history.
 
-### 👥 Audience fit
-See whether you reach the people you want to reach.
-
-### 🚀 Campaigns
-Group the posts from a launch and see how they did together.
-
 </td>
 <td width="50%" valign="top">
 
-### ✍️ Draft and voice check
-Compare a draft with your past posts and see where it stops sounding like you.
+### 🔄 What changed
+Each new export starts with a five-line summary. A calendar reminder can prompt you every month.
+
+### 🎯 Call your shot
+Guess how a post will do before you publish it. Find out how good your instincts really are.
 
 ### 💼 Real results
 Note the leads, sales or invitations that came from a post.
-
-### 🎉 Honest year in review
-Your best posts, a myth you tested and a lesson you learned, on one card.
 
 ### 📄 Bring your own spreadsheet
 Already track your posts? Load that file instead.
@@ -125,7 +126,7 @@ Report a file that won't load without sharing personal data.
 |---|---|
 | **Now: data check** | Find out if LinkedIn's metrics can be matched to post text |
 | **v0.1.0** | Everything on this page |
-| **v0.2** | Guided tests: try one change and learn whether it helped |
+| **v0.2** | Guided tests, audience fit, campaigns, voice check and an honest year in review |
 | **Later** | Other platforms, such as Facebook, each kept separate |
 
 The full plan, evidence and risks are in the **[PRD](docs/PRD.md)**.
