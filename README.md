@@ -31,6 +31,12 @@ A demo with made-up data will let you try it before your export arrives.
 - **Myth check:** "Do links hurt *me*?" answered from your own posts.
 - **Real results:** note the leads, sales or invitations that came from a post.
 - **Same-age comparison:** compare new and old posts fairly.
+- **Audience fit:** see whether you reach the people you want to reach.
+- **Campaigns:** group the posts from a launch and see how they did together.
+- **Voice check:** see where a draft stops sounding like you.
+- **Honest year in review:** a card with your best posts, a myth you tested and a lesson learned.
+- **Bring your own spreadsheet:** load a file that already has your post text and metrics.
+- **`signalpost doctor`:** report a file that won't load without sharing personal data.
 
 ## Privacy
 

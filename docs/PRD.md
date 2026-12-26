@@ -1,7 +1,7 @@
 # PRD: SignalPost
 
 **Status:** Draft for owner review
-**Version:** 0.2 (covers product release 0.1.0)
+**Version:** 0.3 (covers product release 0.1.0)
 **Date:** 2026-12-25
 **Author:** Debashish Ghosal
 
@@ -102,6 +102,8 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 |---|---|---|---|
 | U1 | See it work before exporting anything | Runs the demo on labelled, made-up data | 0.1 |
 | U2 | Know which files to download | Gives export steps, including pressing "Load more" first | 0.1 |
+| U41 | Use a spreadsheet they already keep | Loads any CSV or Excel file that has post text and metrics together | 0.1 |
+| U42 | Get help when a file won't load | `signalpost doctor` writes a report on the file's layout, without personal data | 0.1 |
 | U3 | Know if their data is good enough | Reports posts found, match rate, gaps and which answers they affect | 0.1 |
 
 ### Understanding results
@@ -116,12 +118,15 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 | U10 | Know whether links cost them reach | Compares their own link and no-link posts from the same period | 0.1 |
 | U11 | Know if weekday matters for them | Tests weekday against weekend, usually answering "nothing clear" | 0.1 |
 | U12 | Check whether reach is really falling | Compares periods, and separates fewer posts from fewer impressions per post | 0.2 |
+| U38 | Know if they reach the right people | **Audience fit:** compares the job titles, seniority and industries in the export with the audience they want | 0.1 |
+| U39 | See how a launch or campaign did | **Campaigns:** groups posts, then shows their reach and any logged results | 0.1 |
 | U13 | See which topics and openings land | The AI suggests tags without seeing results. The user confirms them, then the program tests them | 0.1 |
 
 ### Writing the next post
 | ID | The user wants to | What SignalPost does | Release |
 |---|---|---|---|
 | U14 | Check a draft before posting | Shows similar past posts, how they did and up to three specific edits | 0.1 |
+| U40 | Sound like themselves | **Voice check:** shows where a draft drifts from how they normally write | 0.1 |
 | U15 | Choose between two openings | Compares each with the user's own past openings, without predicting a winner | 0.2 |
 | U16 | Reuse old ideas well | Lists strong older posts worth updating or expanding | 0.2 |
 | U17 | Collect their own best openings | Builds a list of opening lines with results, from their posts only | 0.2 |
@@ -144,6 +149,7 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 | U34 | Check popular advice | **Myth check:** "Do links hurt *me*?" answered from their own posts | 0.1 |
 | U35 | Connect posts to real outcomes | **Real results:** note leads, sales, invitations or messages against a post | 0.1 |
 | U36 | Compare new and old posts fairly | **Same-age comparison:** uses results recorded at a similar age | 0.1 |
+| U37 | Look back on their year | **Honest year in review:** a card with best posts, a myth tested and a lesson learned | 0.1 |
 
 ### Keeping control of data
 | ID | The user wants to | What SignalPost does | Release |
@@ -181,7 +187,9 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 
 **Foundation**
 - **Loader** for the LinkedIn posts CSV, analytics Excel file and archive
+- **Spreadsheet loader** for any CSV or Excel file with post text and metrics together
 - **Matching** of metrics to post text, with a visible match rate
+- **`signalpost doctor`** for files that won't load
 - **History:** repeat exports are merged, keeping each dated result
 - **Goal setting, numbers-only mode, demo and purge**
 - **Platform namespaces**, with LinkedIn as the only platform
@@ -198,8 +206,12 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 | `signalpost-call-shot` | Records a guess before posting and settles it later | U33 |
 | `signalpost-myth-check` | Tests popular advice on the user's own posts | U34 |
 | `signalpost-log-result` | Records a lead, sale, invitation or message | U35 |
+| `signalpost-audience-fit` | Compares who is reached with who the user wants to reach | U38 |
+| `signalpost-campaign` | Groups posts for a launch or theme and reports on them | U39 |
+| `signalpost-voice-check` | Shows where a draft drifts from the user's usual writing | U40 |
+| `signalpost-year-review` | Builds the year in review card | U37 |
 
-**Page:** Overview, Posts, Patterns and Playbook
+**Page:** Overview, Posts, Patterns, Playbook, Audience, Campaigns and Year in review
 
 #### My playbook
 - A readable file, `playbook.md`, in the user's own storage folder
@@ -229,6 +241,41 @@ Releases: **0.1** means 0.1.0, the first release. **0.2** is next. **Later** mea
 - Each export is a dated snapshot, so a post's results are stored with its age at that time
 - Posts are compared at about 7 and 28 days, when snapshots within two days of those ages exist
 - Otherwise it uses lifetime totals and says so. Occasional exporters will mostly see lifetime totals
+
+#### Spreadsheet loader
+- The user names the file. SignalPost suggests which column is which, and the user confirms
+- It needs a date, an impressions column and at least one engagement column. Text is optional but recommended
+- The column choices are saved, so the next load needs no setup
+- Posts already loaded from LinkedIn's files are matched, not duplicated
+- **Why it matters:** it avoids the matching problem and is the fallback if LinkedIn's files can't be joined
+
+#### `signalpost doctor`
+- Reports the file type, sheet names, column names, row count, detected date style and the step that failed
+- Never includes cell values, post text, links, names, file paths or file names
+- Shows the whole report before saving it. The user decides whether to attach it to a GitHub issue. Nothing is sent automatically
+
+#### Audience fit
+- The user describes the audience they want: job titles, seniority, industries, company sizes or places
+- SignalPost compares that with the demographics in LinkedIn's Excel file, for followers and viewers where both exist **[CONFIRM]**
+- It covers the whole audience, not single posts, and says so
+- LinkedIn lists only the largest groups, so a missing group means "not shown", never "zero"
+
+#### Campaigns
+- The user names a campaign and picks its posts. The AI may suggest posts, but only the user adds them
+- Shows reach, engagement and logged results, compared with the user's typical posts from the same period
+- Reports what happened without claiming the campaign caused it
+
+#### Voice check
+- Measures the user's past posts: sentence length, contractions, first person, questions, punctuation, line breaks and favourite words
+- Shows up to three places where the draft differs most, with the user's usual range
+- Needs at least 20 past posts with text. The user can leave out posts they didn't write themselves
+- It compares the user with themselves. It is not an AI detector and gives no verdict on who wrote the draft
+
+#### Honest year in review
+- One card with best posts, a myth tested, a lesson learned and one thing that didn't work
+- Made on the user's computer and saved only when they ask. Nothing is posted for them
+- Exact numbers and logged results are hidden unless the user turns them on
+- Works with a partial year and says which dates it covers
 
 ### v0.2: guided tests
 - **Skills:** `signalpost-explain-post`, `signalpost-next-test`, `signalpost-review-test`, `signalpost-report`
@@ -269,6 +316,9 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | L11 | Merge a newer export without losing older results | Each result keeps its export date, and overlapping exports create no duplicate posts |
 | L12 | Find the export date, or ask for it | Post age is never guessed |
 | L13 | Work on macOS, Windows and Linux | Loading tests pass on all three |
+| L14 | Load a user's spreadsheet only after they confirm the columns | No column is used on a guess |
+| L15 | Avoid duplicates when a spreadsheet and LinkedIn's files overlap | Overlapping test files give one copy of each post, with sources recorded |
+| L16 | Give `doctor` reports no personal data | A test file full of marked private values leaves no trace in the report |
 
 ### 8.2 Matching metrics to text
 | ID | Requirement | Done when |
@@ -310,7 +360,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | S9 | Use the same skill text on every supported AI tool | One source file, with only the packaging changing |
 | S10 | Say what a draft check can and can't do in numbers-only mode | It uses measurements and results of past posts, without their text. The draft itself is still visible to the AI if the user pastes it |
 
-### 8.5 Tags, playbook, guesses and results
+### 8.5 Tags, playbook and other user records
 | ID | Requirement | Done when |
 |---|---|---|
 | K1 | Suggest tags without showing the AI any results | Tagging output contains no metrics |
@@ -323,6 +373,11 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | K8 | Settle guesses only with results at least 7 days old | Early exports leave them open |
 | K9 | Match a guess to its published post by text, and ask when unsure | No uncertain match is accepted silently |
 | K10 | Show real results as counts, without claiming cause | Checked in test answers |
+| K11 | Treat groups missing from audience data as "not shown" | Never displayed as zero |
+| K12 | Add posts to a campaign only when the user agrees | Suggested posts stay out until confirmed |
+| K13 | Calculate voice measures in the program | The same draft and posts always give the same result |
+| K14 | Never say a draft was written by AI | Checked in test answers |
+| K15 | Hide exact numbers and logged results on the year card by default | The default card contains neither |
 
 ### 8.6 Page
 | ID | Requirement | Done when |
@@ -335,6 +390,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | P6 | Mark demo data on every screen | Demo and real data are never mixed |
 | P7 | Show patterns with labels, ranges and post counts | Thin data is visibly set apart |
 | P8 | Show the playbook, with each entry linked to its posts | The page matches `playbook.md` |
+| P9 | Show Audience, Campaigns and Year in review | Each explains what is missing when data is thin |
 
 ## 9. Platform namespaces
 
@@ -399,13 +455,13 @@ Planned order, stopping at the first confident result:
 3. The only unmatched post on both sides for that date, marked uncertain
 4. Ask the user
 
-**If this fails on real data, the product's main advantage disappears.** It is tested before anything else is built.
+**If this fails on real data, the simple setup disappears.** It is tested before anything else is built. The fallback is the spreadsheet loader, which works for people whose text and metrics already sit together, but asks more of everyone else.
 
 ### Another official route: LinkedIn's portability API
 LinkedIn offers an API that lets members in the EU, EEA and Switzerland access their own data. It isn't open to members elsewhere. It would need network access and LinkedIn's approval, so it is **not in v0.1.0**, which stays file-only.
 
 ### Not available
-Dwell time, who saw a post, why LinkedIn showed it, and names of people who engaged. The first is not in any export LinkedIn's help pages describe.
+Dwell time, the names of people who saw or engaged with a post, and why LinkedIn showed it. The first is not in any export LinkedIn's help pages describe.
 
 ## 11. What is publicly known about LinkedIn ranking
 
@@ -498,7 +554,10 @@ We test usefulness by hiding a user's latest posts and checking whether similar 
 | Raw export files | Read locally | Not sent by the skills |
 | Calculated numbers | Saved locally | Sent when the user asks a question |
 | Post text | Saved locally | Sent for content questions and draft checks, after a notice. Never in numbers-only mode |
-| Playbook and guesses | Saved locally | Sent when a skill uses them |
+| Playbook, guesses and campaigns | Saved locally | Sent when a skill uses them |
+| Audience demographics | Saved locally | Sent for audience questions |
+| Voice measures | Saved locally | Sent for voice checks. They are numbers and common words, not past posts |
+| `doctor` report | Saved only when the user asks | Not sent by the skills |
 | Real results, such as leads or sales | Saved locally | Counts only, unless the user asks about the details |
 | Messages, connections, contacts | Never opened | Not sent by the skills |
 
@@ -520,6 +579,7 @@ We test usefulness by hiding a user's latest posts and checking whether similar 
 | X8 | The user wants everything gone | `purge` asks first, offers to keep a copy of the playbook, then deletes stored data and never the original export |
 | X9 | Usage tracking | None, including opt-in |
 | X10 | Real results name customers or contacts | Notes warn against names, and details are left out of summaries |
+| X11 | A `doctor` report or year card reveals private data | The user sees everything in it before it is saved |
 
 **Platform rules:** section 8.2 of LinkedIn's User Agreement bans software that scrapes or copies its services, including browser plugins. SignalPost reads only files the member exported. This is a design position, not legal advice.
 
@@ -549,7 +609,7 @@ None of these is different enough alone: privacy, honest statistics, dashboards,
 
 ### Where SignalPost can win
 The combination, for people who want no account, extension or subscription:
-1. Reads LinkedIn's real files, with no manual reshaping
+1. Reads LinkedIn's real files with no manual reshaping, or a spreadsheet the user already has
 2. Joins metrics to the actual post text on the user's own computer
 3. Turns **tested results** into a lasting playbook that any AI can use
 4. Checks drafts against that playbook and the posts behind it
@@ -571,13 +631,13 @@ With no usage tracking, these come from field testing and public signals.
 | Do they return? | 3 of 5 load a second export within 45 days, measured after release |
 | Does the playbook matter? | 3 of 5 have at least three entries, and use it for a draft |
 
-**Stop or rethink if** matching stays under 70%, fewer than 2 of 5 testers find it useful, or another project ships the same combination first.
+**Stop or rethink if** matching stays under 70% and testers have no usable spreadsheet either, fewer than 2 of 5 testers find it useful, or another project ships the same combination first.
 
 ## 16. Risks
 
 | Risk | Likelihood | Impact | Response |
 |---|---|---|---|
-| Metrics can't be matched to text | High | High | Test first, on real files |
+| Metrics can't be matched to text | High | High | Test first, on real files. Fall back to the spreadsheet loader |
 | Most users have too few posts for firm patterns | High | High | Make draft checks, the playbook and guesses useful without patterns |
 | The posts CSV hasn't reached everyone | High | Medium | Support the Excel file too, and say what is missing |
 | LinkedIn changes its files | High | Medium | Recognise layouts by content, fail clearly and keep a test file for each layout |
@@ -585,7 +645,8 @@ With no usage tracking, these come from field testing and public signals.
 | The AI ignores the skill's rules | Medium | High | Keep all numbers in the program and test every supported tool |
 | Terminal setup puts people off | Medium | High | Test installation first with real people |
 | Users read patterns as proof | Medium | Medium | Fixed labels, ranges and wording, with guided tests in v0.2 |
-| v0.1.0 is too big to finish or test well | High | High | Build in the order in section 17. Each milestone must work alone, and the owner can release early if M5 already proves useful |
+| v0.1.0 is too big to finish or test well | High | High | Build in the order in section 17. Each milestone must work alone, and the owner can release early if M5 already proves useful. Eleven skills may also be hard for an AI to choose between, so routing is tested |
+| A year card or audience view gets read as proof | Medium | Medium | Show dates, gaps and limits on the card itself |
 | Playbook entries go stale or look more certain than they are | Medium | High | Recheck on each export, show dates and ranges, and never say "proven" |
 | AI tags shape the results | Medium | High | Hide results while tagging, require confirmation and keep tags fixed |
 | A paid tool already does enough | Medium | Medium | Focus on people who want no account, extension or subscription |
@@ -595,21 +656,22 @@ With no usage tracking, these come from field testing and public signals.
 
 | Milestone | Outcome | Gate |
 |---|---|---|
-| **M0 Data check** | Real files from the owner and two or three volunteers, each checked on their own computer. None are added to the repo | Match rate for each person. At least 90% for all means go, 70% to 90% means fix first, under 70% for most means stop or rethink |
-| **M1 Loader and history** | All three file types load, match and merge across exports | Loading and matching requirements pass on macOS, Windows and Linux |
+| **M0 Data check** | Real files from the owner and two or three volunteers, each checked on their own computer. None are added to the repo | Match rate for each person. At least 90% for all means go, 70% to 90% means fix first, under 70% for most means fall back to the spreadsheet loader, or stop. Also ask each person whether they already keep such a spreadsheet |
+| **M1 Loader and history** | All three LinkedIn files and user spreadsheets load, match and merge. `doctor` works | Loading and matching requirements pass on macOS, Windows and Linux |
 | **M2 Analysis** | Numbers, labels, ranges, tags and same-age comparison | Random-data and planted-pattern tests pass. Section 12 tables are repeated with the real test |
 | **M3 Core skills** | `whats-working`, `check-draft` and `tag-posts` | Faithfulness tests pass on each supported tool |
 | **M4 Page** | Overview, Posts and Patterns | Security, offline and accessibility checks pass |
 | **M5 Playbook** | The playbook file, skill and page view, updated across two exports | Nothing changes without approval, and user edits survive |
-| **M6 Extras** | Myth check, call your shot and real results | Section 8.5 requirements pass |
-| **M7 Field test** | At least five people use it on their own data | Section 15 targets reviewed |
-| **M8 Release 0.1.0** | Public release, if the owner approves | All gates below are met |
+| **M6 Learning extras** | Myth check, call your shot, real results and voice check | Their section 8.5 requirements pass |
+| **M7 Views** | Audience fit, campaigns and year in review | Their section 8.5 and page requirements pass |
+| **M8 Field test** | At least five people use it on their own data | Section 15 targets reviewed |
+| **M9 Release 0.1.0** | Public release, if the owner approves | All gates below are met |
 
 **v0.1.0 ships only when:**
 - [ ] The M0 data check passed
 - [ ] Every v0.1.0 requirement has a passing test
 - [ ] The network-off and security tests pass
-- [ ] Skills pass on every AI tool named in the README
+- [ ] Skills pass on every AI tool named in the README, and plain questions reach the right skill
 - [ ] Field test results are written up, including failures
 - [ ] No real user data is in the repo or its history
 - [ ] The name has had a trademark check
@@ -622,8 +684,9 @@ With no usage tracking, these come from field testing and public signals.
 4. Which time zone does `Shares.csv` use?
 5. How much do posts vary for people other than the one author we checked?
 6. Which AI tools does v0.1.0 officially support?
-7. Does the archive hold reaction and comment counts? LinkedIn Help doesn't list them, but AuthoredUp's pricing page says the export has them.
-8. Do people without a coding tool want this enough to justify a no-terminal version?
+7. Do the demographics cover viewers as well as followers, and how many groups are listed?
+8. Does the archive hold reaction and comment counts? LinkedIn Help doesn't list them, but AuthoredUp's pricing page says the export has them.
+9. Do people without a coding tool want this enough to justify a no-terminal version?
 
 ## 19. Decisions
 
@@ -635,6 +698,7 @@ With no usage tracking, these come from field testing and public signals.
 - LinkedIn first, with namespaces so Facebook and others can follow
 - The repo is private for now
 - v0.1.0 includes the playbook, call your shot, myth check, real results and same-age comparison, plus all fixes from the 2026-12-25 review
+- v0.1.0 also includes the spreadsheet loader, `doctor`, audience fit, campaigns, voice check and year in review
 
 **Proposed here, awaiting the owner**
 - Python for the local program, and an MIT licence
