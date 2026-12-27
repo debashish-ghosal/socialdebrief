@@ -52,4 +52,4 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 - [x] Owner approved making the repo public
 - [x] Package published on PyPI
 - [x] Repo made public
-- [ ] Tag pushed
+- [x] Tag `v0.1.0` pushed, on the commit published to PyPI
