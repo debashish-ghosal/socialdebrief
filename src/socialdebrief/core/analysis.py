@@ -35,13 +35,30 @@ def report(library: dict, platform: Platform, goal: str | None = None) -> dict:
         "goal": measured.goal, "measure": measured.name, "formula": measured.formula,
         "typical_value": measured.typical_value(),
         "typical_value_text": value_text(measured.typical_value(), measured.goal),
+        "typical_impressions": measured.typical_impressions(),
         "posts_compared": sum(r.relative is not None for r in measured.rows),
-        "too_new": [r.id for r in measured.too_new], "basis": measured.basis,
+        "not_compared": [r.id for r in measured.others], "too_new": [r.id for r in measured.too_new], "basis": measured.basis,
         "comparison": "Each post is compared with your typical post from around the same time.",
         "findings": [p["key"] for p in findings[:MAX_FINDINGS]],
         "patterns": found, "patterns_off": why_not, "caution": CAUTION,
+        "next_step": _next_step(found) if found and not findings else None,
         "allowance": f"The labels allow for testing {_tested(found)} patterns at once.",
     }
+
+
+def _next_step(found: list[dict]) -> str:
+    """Something to do when no pattern is clear, so the answer isn't a dead end."""
+    short = []
+    for entry in found:
+        side = min(entry["with"], entry["without"], key=lambda s: s["posts"])
+        if 0 < side["posts"] < stats.MIN_GROUP:
+            short.append((stats.MIN_GROUP - side["posts"], entry["key"], side))
+    if short:
+        need, _, side = min(short, key=lambda s: s[:2])
+        have = f"{side['posts']} post{'s' if side['posts'] != 1 else ''}"
+        return f"Closest to an answer: you have {have} {side['which']}. Write {need} more and it can be tested."
+    return ("None of these choices made a clear difference for you, so use the ones you like. "
+            "A well-received post that few people saw is a good one to tell again.")
 
 
 def _tested(found: list[dict]) -> int:
@@ -63,10 +80,7 @@ def _patterns(measured: Measured, library: dict, platform: Platform) -> tuple[li
         entry["p_adjusted"] = round(corrected, 4)
     for entry in found:
         smaller = min(entry["with"]["posts"], entry["without"]["posts"])
-        entry["label"] = stats.label(smaller, entry["effect"], entry["p_adjusted"])
-        # A range that still allows "no difference" is too unsure for the strongest label.
-        if entry["label"] == stats.LIKELY and (entry["low"] or 0) <= 1 <= (entry["high"] or 1):
-            entry["label"] = stats.WEAK
+        entry["label"] = stats.label(smaller, entry["effect"], entry["p_adjusted"], entry["low"], entry["high"])
         entry["status"] = _status(entry)
         entry["sentence"] = _sentence(entry, measured)
         entry["reach_sentence"] = reach_text(entry)

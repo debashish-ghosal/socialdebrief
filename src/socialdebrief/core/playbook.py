@@ -73,7 +73,12 @@ def starter() -> str:
 def read(library: dict) -> str:
     """The user's file, or the starter ideas if there isn't one yet."""
     file = path(library)
-    return file.read_text(encoding="utf-8").replace("\r\n", "\n") if file.exists() else starter()
+    if not file.exists():
+        return starter()
+    try:
+        return file.read_text(encoding="utf-8").replace("\r\n", "\n")
+    except UnicodeDecodeError as error:
+        raise SocialDebriefError(f"Your playbook at {file} isn't readable text. Save it as UTF-8.") from error
 
 
 def write(library: dict, text: str) -> None:
@@ -217,9 +222,10 @@ def matching(library: dict, name: str) -> Entry:
 
 
 def remove(library: dict, name: str) -> str:
-    entry = matching(library, name)
-    parts = re.split(r"(?m)^(?=## )", read(library))
-    kept = [parts[0]] + [p for p in parts[1:] if p.splitlines()[0][3:].strip() != entry.title]
+    entry, text = matching(library, name), read(library)
+    at = entries(text).index(entry) + 1  # by place, since a section of the user's own could share its title
+    parts = re.split(r"(?m)^(?=## )", text)
+    kept = parts[:at] + parts[at + 1:]
     write(library, "".join(kept).rstrip("\n") + "\n")
     if entry.key and entry.lines.get("Status"):
         library["dismissed"][entry.key] = entry.lines["Status"]

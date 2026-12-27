@@ -11,7 +11,6 @@ import json
 import secrets
 import time
 from collections.abc import Callable
-from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from socketserver import TCPServer
@@ -130,11 +129,11 @@ class Handler(BaseHTTPRequestHandler):
         return f"socialdebrief_{self.server.port}"
 
     def _signed_in(self) -> bool:
-        try:
-            found = SimpleCookie(self.headers.get("Cookie", "")).get(self._cookie())
-        except CookieError:
-            return False
-        return found is not None and hmac.compare_digest(found.value.encode(), self.server.session.encode())
+        # Read by hand: other programs on this computer share the cookie list, and Python's own
+        # reader gives up on all of it when one of theirs has an unusual value.
+        pairs = (c.strip().partition("=") for c in self.headers.get("Cookie", "").split(";"))
+        return any(name == self._cookie() and hmac.compare_digest(value.encode(), self.server.session.encode())
+                   for name, _, value in pairs)
 
     def _redirect(self, to: str) -> None:
         self.send_response(303)

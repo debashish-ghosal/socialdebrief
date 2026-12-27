@@ -52,6 +52,8 @@ class Measured:
     formula: str | None
     rows: list[Row] = field(default_factory=list)  # settled, in time order
     too_new: list[Row] = field(default_factory=list)
+    others: list[Row] = field(default_factory=list)  # settled, but with no result at the age compared
+    totals: list[Row] = field(default_factory=list)  # every settled post at its newest totals, never compared
     problem: str | None = None  # why the chosen measure can't be compared
 
     @property
@@ -70,8 +72,13 @@ class Measured:
         values = [r.value for r in self.rows if r.value is not None]
         return median(values) if values else None
 
+    def typical_impressions(self) -> float | None:
+        """For the posts being compared, at the age they are compared."""
+        counts = [r.impressions for r in self.rows if r.impressions is not None]
+        return median(counts) if counts else None
+
     def find(self, pid: str) -> Row | None:
-        return next((r for r in [*self.rows, *self.too_new] if r.id == pid), None)
+        return next((r for r in [*self.rows, *self.too_new, *self.others] if r.id == pid), None)
 
 
 def age_of(post: dict, exported: str | None) -> int | None:
@@ -166,30 +173,33 @@ def build(library: dict, platform: Platform, goal: str | None = None) -> Measure
         raise SocialDebriefError(f"Goals are: {', '.join(GOALS)}.")
     chosen, scope, load = choose(library)
     age = None
+    latest = chosen
     if scope == LIFETIME:
-        latest = chosen
         chosen, age = same_age(library, chosen)
-    else:
-        latest = chosen
     parts = _goal_parts(goal, chosen, platform)
     result = Measured(goal, scope, age, bool(load.get("top_only")), parts, formula(goal, parts, platform))
-    for pid, snapshot in chosen.items():
+
+    def read(pid: str, snapshot: dict) -> Row:
         post, metrics = library["posts"][pid], snapshot["metrics"]
         row = Row(pid, post, metrics, snapshot["exported"], age_of(post, snapshot["exported"]),
                   impressions_of(metrics))
         if parts and row.impressions and all(p in metrics for p in parts):
             total = sum(metrics[p] for p in parts)
             row.value = total if goal == "reach" else total / row.impressions
-        (result.too_new if row.too_new else result.rows).append(row)
-    if age:  # posts too new for a same-age result are still shown
-        for pid, snapshot in latest.items():
-            post = library["posts"][pid]
-            row = Row(pid, post, snapshot["metrics"], snapshot["exported"],
-                      age_of(post, snapshot["exported"]), impressions_of(snapshot["metrics"]))
-            if pid not in chosen and row.too_new:
-                result.too_new.append(row)
-    result.rows.sort(key=_when)
-    result.too_new.sort(key=_when)
+        return row
+
+    for pid, snapshot in latest.items():
+        row = read(pid, snapshot)
+        if row.too_new:
+            result.too_new.append(row)
+            continue
+        result.totals.append(row)
+        if pid in chosen:
+            result.rows.append(read(pid, chosen[pid]) if age else row)
+        else:  # no result at that age, so it is shown but not compared
+            result.others.append(row)
+    for rows in (result.rows, result.too_new, result.others, result.totals):
+        rows.sort(key=_when)
     _compare(result.rows, "impressions", "reach")
     _compare(result.rows, "value", "relative")
     if not parts:

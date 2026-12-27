@@ -153,9 +153,10 @@ def check(library: dict, platform: Platform, text: str, kind: str | None, tags: 
     for tag in tags:
         if tag not in confirmed:
             raise SocialDebriefError(f'There is no confirmed tag called "{tag}".')
-    result = {"basic": basic(text, measured.rows), "measure": measured.name, "formula": measured.formula,
+    past = sorted([*measured.rows, *measured.others], key=lambda r: (r.post["day"] or "", r.id))
+    result = {"basic": basic(text, past), "measure": measured.name, "formula": measured.formula,
               "similar": [], "similar_note": None, "backtest": None}
-    shelf = Shelf(measured.rows, confirmed)
+    shelf = Shelf(past, confirmed)
     if not shelf.rows:
         result["similar_note"] = "No past posts with text yet, so only the basic checks ran."
         return result

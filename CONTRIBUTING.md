@@ -17,12 +17,12 @@ If a file won't load, describe its layout: sheet names, column names and date st
 
 ## Rules for every change
 
-1. **The program calculates, the AI explains.** Skills never do the math.
-2. **Every claim points to posts.** Uncertain results are labelled as uncertain.
-3. **No network calls.** SocialDebrief sends nothing.
-4. **No scraping,** logins, cookies or browser extensions.
-5. **Core code stays free of platform logic.** LinkedIn code belongs in the `linkedin` namespace.
-6. **Facts need sources.** Mark anything unchecked with `[CONFIRM]`.
+1. The program calculates and the AI explains. Skills never do the math.
+2. Every claim points to posts. Uncertain results are labelled as uncertain.
+3. SocialDebrief makes no network calls.
+4. No scraping, logins, cookies or browser extensions.
+5. Core code has no platform logic. LinkedIn code belongs in the `linkedin` namespace.
+6. Facts need sources. Mark anything unchecked with `[CONFIRM]`.
 
 ## Making a change
 

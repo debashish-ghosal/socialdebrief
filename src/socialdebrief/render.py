@@ -27,6 +27,8 @@ def summary(library: dict, platform: Platform, result: dict, match: dict, loaded
     if match["text_loaded"]:
         rate = f" ({match['rate']:.0%})" if match["rate"] is not None else ""
         lines.append(f"Matched to their text: {match['matched_to_text']}{rate}")
+        if match["note"]:
+            lines.append(f"Please check: {match['note']}")
         if match["without_words"]:
             lines.append(f"Reposts and posts without words, not counted above: {match['without_words']}")
         if match["uncertain"]:
@@ -71,7 +73,7 @@ def changes(data: dict) -> str:
 
 
 def row(post: dict, goal: str) -> str:
-    times = f"{post['times_typical']:.2f}x typical" if post.get("times_typical") is not None else "not compared"
+    times = f"{post['times_text']} typical" if post.get("times_text") else "not compared"
     return f"  {post['id']}  {post['day']}  {value_text(post.get('value'), goal)}  {times}  {post.get('opening') or ''}".rstrip()
 
 
@@ -82,7 +84,10 @@ def findings(data: dict) -> str:
         lines += [f"* {story['headline']}", f"  {story['detail']}", f"  {story['action']}", ""]
     if report["formula"]:
         lines += [f"Measure: {report['measure']} = {report['formula']}",
-                  f"Compared: {report['posts_compared']} posts, {report['basis']}", ""]
+                  f"Compared: {report['posts_compared']} posts, {report['basis']}"]
+        if report["not_compared"]:
+            lines.append(f"Left out: {len(report['not_compared'])} posts that no export caught at that age")
+        lines.append("")
     if report["patterns_off"]:
         lines.append(report["patterns_off"])
     else:
@@ -92,7 +97,8 @@ def findings(data: dict) -> str:
             lines += [entry["sentence"], *([f"  {entry['reach_sentence']}"] if entry["reach_sentence"] else []),
                       f"  Posts: {', '.join(p['id'] for p in entry['examples'])}"]
         if not report["findings"]:
-            lines.append("Nothing clear yet. No pattern is strong enough to report.")
+            lines += ["Nothing clear yet. No pattern is strong enough to report.",
+                      *([report["next_step"]] if report["next_step"] else [])]
         for name in ("Nothing clear", "Not enough posts"):
             rest = [p["name"] for p in report["patterns"] if p["label"] == name]
             if rest:
@@ -152,7 +158,7 @@ def tag_list(tags: list[dict]) -> str:
 def guesses(entries: list[dict], score: dict) -> str:
     lines = [score["verdict"]]
     for g in entries:
-        lines.append(f"{g['id']}  {g['made'][:10]}  {g['result']}")
+        lines.append(f"{g['id']}  {g['day']}  {g['result']}")
         lines += [f"    maybe {pid}. Answer with: socialdebrief guesses --same {g['id']} {pid}, or --different"
                   for pid in g["maybe"]]
     return "\n".join(lines)

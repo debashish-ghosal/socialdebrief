@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import pytest
-from helpers import history, linked
+from helpers import exported_monthly, history, linked
 
 from socialdebrief import server
 from socialdebrief.core import analysis, page, playbook, store
@@ -255,3 +255,27 @@ def test_every_function_the_page_calls_exists():
     known = {"if", "for", "while", "switch", "return", "function", "catch", "fetch", "matchMedia",
              "calc", "rgba", "translate", "scale", "of", "typeof"}
     assert called - defined - known == set()
+
+
+def test_posts_with_no_result_at_the_age_compared_are_still_shown():
+    """After a few monthly exports, posts are compared at one age. No other post may disappear."""
+    library = exported_monthly()
+    late = library["posts"]["linkedin:post:000079"]["snapshots"][0]["metrics"]
+    late.update(impressions=3000, reactions=2500)  # a quiet winner that no export caught at 28 days
+    shown = dashboard(library)
+    total = sum(p["snapshots"][-1]["metrics"]["impressions"] for p in library["posts"].values())
+    assert "28 days" in shown["report"]["basis"] and shown["report"]["not_compared"]
+    assert next(t["value"] for t in shown["tiles"] if t["key"] == "impressions") == f"{total:,}"
+    assert all(p["measured"] for p in shown["posts"]) and sum(m["impressions"] for m in shown["months"]) == total
+    left_out = next(p for p in shown["posts"] if p["id"] == "linkedin:post:000079")
+    assert left_out["times_typical"] is None and left_out["impressions"] == 3000
+
+
+def test_the_page_and_the_program_show_the_same_opening():
+    shown = dashboard(history(3, text=lambda i: "#one #two\n\n" + "word " * 40))
+    assert shown["posts"][0]["opening"].startswith("word word") and shown["posts"][0]["opening"].endswith("...")
+
+
+def test_another_programs_odd_cookie_does_not_lock_the_user_out(site):
+    _, cookie = sign_in(site)
+    assert site("/linkedin/default/overview", f'theirs={{"a": 1}}; {cookie}')[0].status == 200

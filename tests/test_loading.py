@@ -99,12 +99,20 @@ def test_l4_missing_is_not_zero(tmp_path, made, run, library, missing):
     assert "reactions" not in found[0] and found[1]["reactions"] == 0
 
 
-def test_l5_unknown_layout_changes_nothing(tmp_path, made, run, private_home):
-    folder = put(tmp_path / "f", a__xlsx=made().metrics(),
-                 b__xlsx=demo.workbook({"Data": [["Foo", "Bar"], [1, 2]]}))
+def test_l5_unknown_layout_changes_nothing(tmp_path, run, private_home):
+    unknown = demo.workbook({"Data": [["Foo", "Bar"], [1, 2]]})
+    folder = put(tmp_path / "f", a__xlsx=unknown)
     code, out = run("load", folder, *DAY)
     assert code == 3 and out["changed"] is False
     assert not private_home.exists()
+
+
+def test_l5_an_unrelated_file_beside_an_export_is_named_and_left_out(tmp_path, made, run, library):
+    folder = put(tmp_path / "f", a__xlsx=made().metrics(), b__xlsx=demo.workbook({"Data": [["Foo", "Bar"], [1, 2]]}),
+                 c__xlsx=demo.workbook({"One": [["A"], [1]], "Two": [["B"], [2]]}))
+    code, out = run("load", folder, *DAY)
+    notes = " ".join(out["loaded"]["notes"])
+    assert code == 0 and "b.xlsx" in notes and "c.xlsx" in notes and len(library()["posts"]) == 12
 
 
 def test_l5_a_bad_number_stops_the_whole_file(tmp_path, made, run, private_home):
@@ -414,3 +422,59 @@ def test_a_damaged_zip_in_a_folder_is_reported(tmp_path, made, run):
     folder = put(tmp_path / "f", perf__xlsx=made().metrics(), broken__zip=b"PK\x03\x04 not really")
     code, out = run("load", folder, *DAY)
     assert code != 0 and "broken.zip" in json.dumps(out)
+
+
+def test_a_corrected_column_replaces_the_old_reading(tmp_path, run, library):
+    file = tmp_path / "mine.csv"
+    file.write_bytes(sheet_csv([[f"2026-05-{i:02d}", f"Post {i}", 100 + i, i, 900 + i] for i in range(1, 6)]))
+    run("load", file, *DAY, *COLUMNS)
+    wrong = library()
+    run("load", file, *DAY, *COLUMNS[:5], "impressions=Notes", *COLUMNS[6:])
+    right = library()
+    assert right["posts"].keys() == wrong["posts"].keys()
+    assert [p["snapshots"][0]["metrics"]["impressions"] for _, p in sorted(right["posts"].items())] == list(range(901, 906))
+    assert run("load", file, *DAY)[1]["loaded"]["files"][0]["already_loaded"]
+
+
+def test_a_corrected_date_order_moves_the_posts(tmp_path, run, library):
+    file = tmp_path / "mine.csv"
+    file.write_bytes(sheet_csv([[f"{i}/2/2026", f"Post {i}", 100, i, "x"] for i in range(1, 6)]))
+    run("load", file, *DAY, *COLUMNS, "--dates", "mdy")
+    run("load", file, *DAY, *COLUMNS, "--dates", "dmy")
+    assert sorted(p["day"] for p in library()["posts"].values()) == [f"2026-02-{i:02d}" for i in range(1, 6)]
+
+
+def test_commas_in_the_text_do_not_hide_the_real_separator(tmp_path, run, library):
+    file = tmp_path / "mine.csv"
+    file.write_bytes(sheet_csv([[f"2026-05-0{i}", "one, two, three, four, five, six, seven", 100, i, "x"]
+                                for i in range(1, 6)], ";"))
+    assert run("load", file, *DAY, *COLUMNS)[0] == 0 and len(library()["posts"]) == 5
+
+
+def test_saved_columns_ignore_capitals(tmp_path, run, library):
+    row = [["2026-05-01", "First post", 100, 9, "x"]]
+    (tmp_path / "a.csv").write_bytes(sheet_csv(row))
+    (tmp_path / "b.csv").write_bytes(sheet_csv(row).lower().replace(b"100", b"200"))
+    assert run("load", tmp_path / "a.csv", *DAY, *COLUMNS)[0] == 0
+    assert run("load", tmp_path / "b.csv", "--exported", "2026-06-09")[0] == 0
+
+
+def test_a_new_file_in_the_folder_does_not_change_the_date_of_the_old_one(tmp_path, made, run, library):
+    folder = put(tmp_path / "f", a__xlsx=made().metrics())
+    run("load", folder, "--exported", "2026-05-30")
+    put(folder, b__xlsx=made().metrics(impressions=[2000 + i for i in range(12)]))
+    assert run("load", folder, "--exported", "2026-06-29")[0] == 0
+    assert all([s["exported"] for s in p["snapshots"]] == ["2026-05-30", "2026-06-29"]
+               for p in library()["posts"].values())
+
+
+def test_one_date_is_not_given_to_two_new_exports(tmp_path, made, run, private_home):
+    folder = put(tmp_path / "f", a__xlsx=made().metrics(), b__xlsx=made().metrics(impressions=[2000] * 12))
+    code, out = run("load", folder, *DAY)
+    assert code == 1 and "on its own" in out["error"] and not private_home.exists()
+
+
+def test_an_export_date_in_the_future_is_refused(tmp_path, made, run, private_home):
+    file = tmp_path / "a.xlsx"
+    file.write_bytes(made().metrics())
+    assert run("load", file, "--exported", "2990-01-01")[0] == 1 and not private_home.exists()

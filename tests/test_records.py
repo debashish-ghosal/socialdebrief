@@ -5,10 +5,10 @@ import re
 from datetime import UTC, datetime, timedelta
 
 import pytest
-from helpers import history, linked, snapshot
+from helpers import exported_monthly, history, linked, snapshot
 
 from socialdebrief.cli import main
-from socialdebrief.core import analysis, changes, playbook, records, store
+from socialdebrief.core import analysis, changes, explain, playbook, records, store, tags
 from socialdebrief.core.errors import SocialDebriefError
 from socialdebrief.platforms import PLATFORMS
 
@@ -312,3 +312,45 @@ def test_unknown_posts_are_refused(saved, run):
     assert run("explain", "999")[0] == 1
     with pytest.raises(SocialDebriefError):
         records.log_result(saved(count=10), "fame", "linkedin:post:000001", None, None, None)
+
+
+def test_explain_says_why_a_post_is_not_compared():
+    library = exported_monthly()
+    assert "28 days old" in explain.explain(library, LINKEDIN, "linkedin:post:000079")["summary"]
+    broken = history(40)
+    broken["posts"]["linkedin:post:000005"]["snapshots"][0]["metrics"]["impressions"] = 0
+    assert "usable numbers" in explain.explain(broken, LINKEDIN, "linkedin:post:000005")["summary"]
+
+
+def test_a_guess_made_on_the_day_counts_when_only_the_day_is_known():
+    post = {"created": None, "day": "2026-05-10"}
+    assert not records._too_late({"made": "2026-05-10T09:00:00+00:00"}, post)
+    assert records._too_late({"made": "2026-05-11T09:00:00+00:00"}, post)
+
+
+def test_removing_an_entry_keeps_the_users_section_with_the_same_title(saved):
+    library = saved(count=20)
+    playbook.write(library, playbook.starter() + "\n## Links in the text\n\nMy own words.\n")
+    playbook.remove(library, "links")
+    assert "My own words." in playbook.read(library) and "socialdebrief:begin links" not in playbook.read(library)
+
+
+def test_a_post_taken_out_of_a_tag_stays_out():
+    library = history(12)
+    ids = sorted(library["posts"])
+    library["shown"] = ids[:6]
+    tags.suggest(library, "hiring", "topic", ids[:3])
+    tags.confirm(library, "hiring")
+    library["shown"] = ids
+    tags.suggest(library, "hiring", "topic", ids[6:8])
+    tags.change(library, "hiring", [ids[0]], include=False)
+    tags.confirm(library, "hiring")
+    assert library["tags"]["hiring"]["posts"] == [ids[1], ids[2], ids[6], ids[7]]
+
+
+def test_a_post_can_be_named_by_its_words(saved, run):
+    saved(count=20, text=lambda i: f"The alert everyone ignored, part {i}. A longer story.")
+    assert run("explain", "everyone ignored, part 7")[1]["about"]["id"] == "linkedin:post:000008"
+    code, out = run("result", "sale", "alert everyone")
+    assert code == 1 and out["error"].startswith("20 posts") and "ignored" not in out["error"]
+    assert "No post has those words" in run("explain", "nothing like this")[1]["error"]

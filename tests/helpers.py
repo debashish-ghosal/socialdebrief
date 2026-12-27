@@ -39,3 +39,13 @@ def snapshot(exported, seen, reactions, load="one"):
 
 def linked(i, step=3):
     return f"Words about work {i}" + (" https://example.com/a" if i % step == 0 else "")
+
+
+def exported_monthly(count=80, caught=50):
+    """The first posts also have a result from when they were 28 days old. The rest were never caught at that age."""
+    library = history(count, every=2)
+    for post in list(library["posts"].values())[:caught]:
+        day, now = date.fromisoformat(post["day"]), post["snapshots"][0]["metrics"]
+        post["snapshots"].insert(0, snapshot((day + timedelta(days=28)).isoformat(),
+                                             max(1, now["impressions"] // 2), now["reactions"] // 2, "older"))
+    return library

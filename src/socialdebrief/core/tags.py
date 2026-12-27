@@ -69,8 +69,11 @@ def change(library: dict, name: str, posts: list[str], include: bool) -> None:
     tag = get(library, name)
     chosen = {resolve(library, p) for p in posts}
     target = tag["pending"] or tag
-    kept = set(target["posts"])
-    target["posts"] = sorted(kept | chosen if include else kept - chosen)
+    if include:
+        target["posts"] = sorted({*target["posts"], *chosen})
+    else:  # out of the suggestion and out of what was confirmed before
+        for part in (tag, target):
+            part["posts"] = sorted(set(part["posts"]) - chosen)
     target["reviewed"] = sorted({*target["reviewed"], *chosen})
 
 

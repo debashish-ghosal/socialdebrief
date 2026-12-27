@@ -1,5 +1,6 @@
 """PRD section 8.2."""
 
+from socialdebrief.core import merge
 from socialdebrief.platforms.linkedin import demo
 
 DAY = ("--exported", "2026-05-31")
@@ -149,3 +150,32 @@ def test_m7_the_id_survives_text_arriving_first(tmp_path, made, run, library):
     before = {p["text"]: pid for pid, p in library()["posts"].items()}
     load(run, tmp_path, "a.xlsx", m.metrics(), *DAY)
     assert {p["text"]: pid for pid, p in library()["posts"].items()} == before
+
+
+def test_two_posts_with_the_same_opening_on_one_day_still_match_by_time():
+    from datetime import date
+
+    from socialdebrief.core import merge, store
+    from socialdebrief.core.model import Batch, Record
+    from socialdebrief.platforms import PLATFORMS
+
+    def record(kind, at, **more):
+        return Record(aliases=(f"linkedin:{kind}:{(1_770_000_000 + at) * 1000 << 22}",),
+                      created=1_770_000_000 + at, day="2026-02-02", **more)
+    slug, library = ("tip", "for", "today"), store.empty("linkedin", "default")
+    merge.add_batch(library, Batch("m", "m", [record("activity", t, slug=slug, metrics={"impressions": 9})
+                                             for t in (0, 9000)], has_metrics=True, exported=date(2026, 3, 1)))
+    merge.add_batch(library, Batch("t", "t", [record("share", t, text=f"Tip for today {t}") for t in (0, 9000)], has_text=True))
+    assert merge.link(library, PLATFORMS["linkedin"]) == 2 and not library["uncertain"]
+
+
+def test_joined_files_ask_the_user_to_check(tmp_path, made, run, library):
+    m = made()
+    metrics, archive = tmp_path / "a.xlsx", tmp_path / "Shares.csv"
+    metrics.write_bytes(m.metrics())
+    archive.write_bytes(m.archive())
+    assert run("load", metrics, *DAY)[0] == 0
+    assert merge.match_report(library())["note"] is None  # no text, so nothing was matched
+    assert run("load", archive)[0] == 0
+    assert "hasn't been confirmed" in merge.match_report(library())["note"]
+    assert merge.match_report({**library(), "demo": True})["note"] is None

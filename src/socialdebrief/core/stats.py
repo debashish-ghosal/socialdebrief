@@ -115,13 +115,17 @@ def adjust(p_values: Sequence[float]) -> list[float]:
     return result
 
 
-def label(smaller_group: int, effect: float | None, p_adjusted: float | None) -> str:
+def label(smaller_group: int, effect: float | None, p_adjusted: float | None,
+          low: float | None, high: float | None) -> str:
+    """Low and high are the plausible range. A missing high end means it has no limit."""
     if smaller_group < MIN_GROUP or p_adjusted is None:
         return NOT_ENOUGH
     if effect is None:
         return NOTHING
     apart = effect >= WORTH_MENTIONING or effect <= 1 / WORTH_MENTIONING
-    if apart and smaller_group >= MIN_LIKELY and p_adjusted < P_LIKELY:
+    # A range that still allows "no difference" is too unsure for the strongest label.
+    allows_none = low is None or (low <= 1 and (high is None or high >= 1))
+    if apart and smaller_group >= MIN_LIKELY and p_adjusted < P_LIKELY and not allows_none:
         return LIKELY
     if apart and smaller_group >= MIN_WEAK and p_adjusted < P_WEAK:
         return WEAK

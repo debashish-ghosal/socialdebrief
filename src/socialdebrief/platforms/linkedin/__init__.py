@@ -118,7 +118,8 @@ class LinkedIn:
         if "profile.csv" in bases:
             return ("This is a LinkedIn archive without your posts. LinkedIn's Basic archive leaves "
                     "them out.\nAsk for the larger one: Settings, Data privacy, Get a copy of your "
-                    "data, then choose the larger data archive.")
+                    "data, then choose the larger data archive. If that has no posts either, "
+                    "load your own spreadsheet of posts instead.")
         return "There is no LinkedIn export here.\n\n" + self.export_steps()
 
     def export_steps(self) -> str:
@@ -131,7 +132,9 @@ class LinkedIn:
             "To get your post text:\n"
             "  1. Open Settings, Data privacy, Get a copy of your data.\n"
             "  2. Choose the larger data archive. It can take about 24 hours.\n"
-            "  3. If it comes as several ZIP files, keep them all in one folder and load the folder.\n\n"
+            "  3. If it comes as several ZIP files, keep them all in one folder and load the folder.\n"
+            "  LinkedIn changed its archive on December 20, 2026, and we haven't seen a larger one since.\n"
+            "  If yours has no posts file, load your own spreadsheet of posts instead.\n\n"
             "You can start with the metrics file and add the archive later.")
 
     def demo_files(self) -> dict[str, bytes]:

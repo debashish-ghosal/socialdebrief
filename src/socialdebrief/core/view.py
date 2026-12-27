@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from .errors import NeedAnswer, SocialDebriefError
-from .merge import resolve
+from .merge import resolve, words
 from .model import Platform
 
 NOTICE = (
@@ -53,11 +53,27 @@ def post(library: dict, platform: Platform, pid: str, text: bool) -> dict:
 
 
 def find(library: dict, platform: Platform, name: str) -> str:
-    """Accept a permanent ID, just its number, or a link to the post."""
+    """Accept a permanent ID, just its number, a link to the post, or a few words from it."""
     if name.isdigit() and len(name) <= 6:
         return resolve(library, f"{library['platform']}:post:{int(name):06d}")
     aliases = set(platform.aliases_from_link(name))
     for pid, entry in library["posts"].items():
         if aliases & set(entry["aliases"]):
             return pid
+    said = words(name)
+    if len(said) > 1 and ":" not in name and "/" not in name:
+        return _by_words(library, said)
     return resolve(library, name)
+
+
+def _by_words(library: dict, said: list[str]) -> str:
+    """The one post with these words in this order. The answer names posts by date, never by their text."""
+    wanted = f" {' '.join(said)} "
+    found = [p for p, entry in library["posts"].items() if wanted in f" {' '.join(words(entry['text'] or ''))} "]
+    if len(found) == 1:
+        return found[0]
+    if not found:
+        raise SocialDebriefError("No post has those words in that order. Try fewer words, a link or an ID.")
+    found.sort(key=lambda p: (library["posts"][p]["day"] or "", p), reverse=True)
+    listed = "\n".join(f"  {p}  {library['posts'][p]['day'] or 'no date'}" for p in found[:10])
+    raise SocialDebriefError(f"{len(found)} posts have those words. Use the ID of the right one:\n{listed}")

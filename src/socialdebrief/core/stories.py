@@ -79,14 +79,16 @@ def build(measured: Measured, report: dict, summary: dict, text: bool) -> list[d
     found = [_habit(report, measured)]
     if summary["quiet_winners"]:
         winner = summary["quiet_winners"][0]
-        rate, seen, row = winner["engagement_rate"], winner["impressions"], measured.find(winner["id"])
+        rate, seen, row = winner["engagement_rate_text"], winner["impressions"], measured.find(winner["id"])
         found.append(_story(
-            "gem", f"{rate:.1%}", f"One of your best-received posts was shown only {seen:,.0f} times.",
-            f"{_title(row, text)} got a {rate:.1%} engagement rate. Your typical post gets "
-            f"{summary['typical_engagement_rate']:.1%}.",
+            "gem", rate, f"One of your best-received posts was shown only {seen:,.0f} times.",
+            f"{_title(row, text)} got a {rate} engagement rate. Your typical post gets "
+            f"{summary['typical_engagement_rate_text']}.",
             "The idea landed and few people saw it. Consider telling it again.", query={"posts": _numbers([row])}))
-    if len(rows) >= MIN_POSTS and not measured.top_only:
-        found += [_few(rows), _followers(measured), _mismatch(rows, measured), _ordinary(rows)]
+    # "Half of all your impressions" is about every post at its newest total, not only those compared.
+    totals = [r for r in measured.totals if r.impressions]
+    if len(totals) >= MIN_POSTS and not measured.top_only:
+        found += [_few(totals), _followers(totals), _mismatch(rows, measured), _ordinary(totals)]
     calm = [p for p in report["patterns"] if p["status"] == NOT_SUPPORTED and not p["key"].startswith("format")]
     tested = sum(p["p"] is not None and not p["key"].startswith("format") for p in report["patterns"])
     if len(calm) > 1:
@@ -113,8 +115,8 @@ def _few(rows: list[Row]) -> dict | None:
         visual={"kind": "share", "part": len(half), "whole": len(rows)})
 
 
-def _followers(measured: Measured) -> dict | None:
-    rows = [r for r in measured.rows if r.impressions and "followers_gained" in r.metrics]
+def _followers(totals: list[Row]) -> dict | None:
+    rows = [r for r in totals if "followers_gained" in r.metrics]
     total = sum(r.metrics["followers_gained"] for r in rows)
     if len(rows) < MIN_POSTS or total < MIN_POSTS:
         return None

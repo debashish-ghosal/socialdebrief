@@ -8,6 +8,7 @@ from datetime import UTC, date, datetime
 from difflib import SequenceMatcher
 
 from . import measure, tags
+from .analysis import times
 from .errors import SocialDebriefError
 from .measure import GOALS, RESPONSE, SETTLED_DAYS
 from .merge import MIN_SAME_TEXT, resolve, words
@@ -48,6 +49,19 @@ def guess(library: dict, text: str, above: bool) -> dict:
     return entry
 
 
+def _day_made(entry: dict) -> date:
+    """The day on the user's own calendar. The saved time is in UTC."""
+    return datetime.fromisoformat(entry["made"]).astimezone().date()
+
+
+def _too_late(entry: dict, post: dict) -> bool:
+    if post["created"] is None and post["day"]:
+        # Only the day is known, so a guess made that same day gets the benefit of the doubt.
+        return _day_made(entry) > date.fromisoformat(post["day"])
+    published = _published(post)
+    return published is not None and datetime.fromisoformat(entry["made"]) >= published
+
+
 def _published(post: dict) -> datetime | None:
     if not post["day"]:
         return None
@@ -72,8 +86,7 @@ def settle(library: dict, platform: Platform) -> list[dict]:
         if entry["post"] is None:
             continue
         taken.add(entry["post"])
-        published = _published(library["posts"][entry["post"]])
-        if published and datetime.fromisoformat(entry["made"]) >= published:
+        if _too_late(entry, library["posts"][entry["post"]]):
             entry.update(status=DROPPED, reason="It was made after the post was published.")
             done.append(entry)
             continue
@@ -142,7 +155,7 @@ def describe(entry: dict) -> str:
     side = "above" if entry["above"] else "below"
     if entry["status"] == SETTLED:
         return (f"{'Right' if entry['right'] else 'Wrong'}: you guessed {side} typical, and it got "
-                f"{entry['times_typical']:.2f}x your typical {GOALS[entry['goal']]}.")
+                f"{times(entry['times_typical'])} your typical {GOALS[entry['goal']]}.")
     if entry["status"] == DROPPED:
         return f"Not counted. {entry['reason']}"
     if entry["maybe"]:
@@ -156,7 +169,7 @@ def public_guess(entry: dict, text: bool) -> dict:
     """A guess without the draft's words, unless they may be shown."""
     shown = {k: entry[k] for k in ("id", "made", "goal", "above", "status", "post", "maybe",
                                    "times_typical", "right")}
-    return shown | {"result": describe(entry)} | ({"untrusted_text": entry["text"]} if text else {})
+    return shown | {"day": _day_made(entry).isoformat(), "result": describe(entry)} | ({"untrusted_text": entry["text"]} if text else {})
 
 
 # Real results
@@ -167,6 +180,9 @@ def log_result(library: dict, kind: str, post: str, day: date, value: str | None
     published = library["posts"][post]["day"]
     if published and day.isoformat() < published:
         raise SocialDebriefError(f"That is before the post went out on {published}.")
+    if day > date.today():
+        raise SocialDebriefError("That date is in the future.")
+
     def tidy(words_: str | None) -> str | None:
         return re.sub(r"\s+", " ", words_).strip()[:200] or None if words_ else None
     entry = {"id": _next(library["results"], "r"), "kind": kind, "post": post, "day": day.isoformat(),

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import defaultdict
 from datetime import date, timedelta
@@ -12,6 +13,7 @@ from .model import Batch, Platform, Record
 
 MIN_SLUG_WORDS = 3
 MIN_SAME_TEXT = 20
+BY_TIME = "created time"
 
 
 def words(text: str) -> list[str]:
@@ -21,20 +23,27 @@ def words(text: str) -> list[str]:
 def add_batch(library: dict, batch: Batch) -> dict:
     """Add one file. Loading the same file again changes nothing."""
     exported = batch.exported.isoformat() if batch.exported else None
+    reading = _reading(batch)
     known = library["loads"].get(batch.digest)
-    if known and known["exported"] == exported:
+    if known and known["exported"] == exported and known.get("reading", reading) == reading:
         return {"label": batch.label, "new": 0, "updated": 0, "already_loaded": True}
-    if known:  # same file with a corrected export date
+    if known:  # same file with a corrected export date, date order or column
         for post in library["posts"].values():
             post["snapshots"] = [s for s in post["snapshots"] if s["load"] != batch.digest]
     library["loads"][batch.digest] = {
         "label": batch.label, "exported": exported, "scope": batch.scope,
         "top_only": batch.top_only, "has_text": batch.has_text,
-        "has_metrics": batch.has_metrics, "posts": len(batch.records),
+        "has_metrics": batch.has_metrics, "posts": len(batch.records), "reading": reading, "rows": [],
     }
+    before = known.get("rows", []) if known and known.get("reading") != reading else []
+    corrected = len(before) == len(batch.records)
     index = {alias: pid for pid, post in library["posts"].items() for alias in post["aliases"]}
     new = updated = 0
-    for record in batch.records:
+    for at, record in enumerate(batch.records):
+        if corrected and before:
+            pid = resolve(library, before[at])
+            _correct(library["posts"][pid], record)
+            index |= dict.fromkeys(record.aliases, pid)
         found = sorted({index[a] for a in record.aliases if a in index})
         if found:
             pid = found[0]
@@ -53,7 +62,22 @@ def add_batch(library: dict, batch: Batch) -> dict:
         _update(library["posts"][pid], record, batch, exported)
         for alias in library["posts"][pid]["aliases"]:
             index[alias] = pid
+        library["loads"][batch.digest]["rows"].append(pid)
     return {"label": batch.label, "new": new, "updated": updated, "already_loaded": False}
+
+
+def _reading(batch: Batch) -> str:
+    """What the file was read as. It changes when the user corrects a column or the date order."""
+    return hashlib.sha256(repr([(r.aliases, r.day, r.text, r.format, sorted(r.metrics.items()))
+                                for r in batch.records]).encode()).hexdigest()[:16]
+
+
+def _correct(post: dict, record: Record) -> None:
+    """Read again after a correction, so the new reading replaces the old one instead of adding a post."""
+    post["aliases"] = [a for a in post["aliases"] if ":row:" not in a]
+    for name in ("day", "format"):
+        if getattr(record, name) is not None:
+            post[name] = getattr(record, name)
 
 
 def _update(post: dict, record: Record, batch: Batch, exported: str | None) -> None:
@@ -130,7 +154,7 @@ def _compare(a: dict, b: dict, platform: Platform) -> tuple[str | None, bool]:
     if a["created"] is not None and b["created"] is not None:
         gap = abs(a["created"] - b["created"])
         if gap <= platform.same_moment:
-            return "created time", True
+            return BY_TIME, True
         if gap <= platform.maybe_moment:
             return "close created time", False
     for one, two in ((a, b), (b, a)):
@@ -167,20 +191,24 @@ def link(library: dict, platform: Platform) -> int:
             if method:
                 (sure if certain else unsure).append((*pair, method))
 
-    # A match counts only if neither post has a second candidate.
-    count = defaultdict(int)
-    for a, b, _ in sure:
-        count[a] += 1
-        count[b] += 1
+    # A match counts only if neither post has a second candidate. The exact time goes first, so two
+    # posts that open with the same words on one day don't block each other.
     joined = 0
-    done = set()
-    for a, b, method in sure:
-        if count[a] == count[b] == 1:
-            merge_posts(library, a, b, method)
-            done |= {a, b}
-            joined += 1
-        else:
-            unsure.append((a, b, f"{method}, more than one candidate"))
+    done, unclear = set(), set()
+    for by_time in (True, False):
+        step = [s for s in sure if (s[2] == BY_TIME) == by_time and not {s[0], s[1]} & (done | unclear)]
+        count = defaultdict(int)
+        for a, b, _ in step:
+            count[a] += 1
+            count[b] += 1
+        for a, b, method in step:
+            if count[a] == count[b] == 1:
+                merge_posts(library, a, b, method)
+                done |= {a, b}
+                joined += 1
+            else:
+                unclear |= {a, b}
+                unsure.append((a, b, f"{method}, more than one candidate"))
 
     # The only post left on each side for a date is a hint, never an answer.
     for day, here in by_day.items():
@@ -213,6 +241,10 @@ def decide(library: dict, platform: Platform, first: str, second: str, same: boo
     link(library, platform)
 
 
+UNCONFIRMED = ("Matching posts to their text hasn't been confirmed on current exports. "
+               "Open a few posts and check that the text and the numbers belong together.")
+
+
 def match_report(library: dict) -> dict:
     """How many posts with metrics also have their text."""
     measured = [p for p in library["posts"].values() if p["snapshots"]]
@@ -220,6 +252,9 @@ def match_report(library: dict) -> dict:
     wordless = [p for p in measured if not p["text"] and (p["text"] == "" or p["repost"])]
     matched = [p for p in measured if p["text"]]
     total = len(measured) - len(wordless)
+    # Joined means the text and the numbers came from different files, so a match could be wrong.
+    counted = {s["load"] for p in measured for s in p["snapshots"]}
+    joined = any(load["has_text"] and key not in counted for key, load in library["loads"].items())
     return {
         "posts_with_metrics": len(measured),
         "matched_to_text": len(matched),
@@ -228,4 +263,5 @@ def match_report(library: dict) -> dict:
         "uncertain": len(library["uncertain"]),
         "rate": round(len(matched) / total, 3) if has_text_source and total else None,
         "text_loaded": has_text_source,
+        "note": UNCONFIRMED if joined and matched and not library["demo"] else None,
     }

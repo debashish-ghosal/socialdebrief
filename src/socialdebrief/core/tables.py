@@ -5,8 +5,10 @@ from __future__ import annotations
 import csv
 import io
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime
+from itertools import islice
 from xml.etree import ElementTree
 
 from .errors import SocialDebriefError
@@ -54,9 +56,8 @@ def _read_csv(data: bytes) -> list[list[Cell]]:
         raise SocialDebriefError("This file isn't readable text. Save it as CSV in UTF-8.") from error
     if "\0" in text:
         raise SocialDebriefError("This file isn't a CSV or Excel file.")
-    head = "\n".join(text.splitlines()[:HEADER_SEARCH])
-    delimiter = max(",;\t", key=head.count)
     csv.field_size_limit(MAX_FILE)
+    delimiter = max(",;\t", key=lambda d: _fit(text, d))
     rows: list[list[Cell]] = []
     try:
         for row in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter):
@@ -66,6 +67,17 @@ def _read_csv(data: bytes) -> list[list[Cell]]:
     except csv.Error as error:
         raise SocialDebriefError("This CSV file is damaged.") from error
     return rows
+
+
+def _fit(text: str, delimiter: str) -> tuple[int, int]:
+    """How many of the first rows get the same number of columns. Counting marks alone fails when
+    the posts themselves are full of commas."""
+    try:
+        widths = [len(r) for r in islice(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter), HEADER_SEARCH)]
+    except csv.Error:
+        return 0, 0
+    counts = Counter(w for w in widths if w > 1)
+    return max(((n, w) for w, n in counts.items()), default=(0, 0))
 
 
 # Excel

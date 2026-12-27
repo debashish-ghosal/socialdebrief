@@ -4,7 +4,9 @@ SocialDebrief is a free project maintained by volunteers. Nothing has been relea
 
 | You want to | Go to |
 |---|---|
+| Learn how to use it | [How to use SocialDebrief](docs/how-to-use.md) |
 | Understand the plan | [PRD](docs/PRD.md) |
+| Tell us how it went, good or bad | A new issue, using the feature template. Say whether your posts matched their text, and leave out your data |
 | Suggest an idea | A new issue, using the feature template |
 | Report a mistake in the docs | A new issue, using the bug template |
 | Tell us about an export layout | A new issue, using the export layout template |

@@ -28,10 +28,17 @@ def explain(library: dict, platform: Platform, pid: str) -> dict:
     if row.too_new:
         result["summary"] = f"This post was only {row.age} days old at the last export. That is too new to compare."
         return result
+    if any(r.id == pid for r in measured.others):
+        result["summary"] = (f"Your posts are compared at about {measured.age} days old, and no export caught this one "
+                             "at that age. So it can't be compared fairly.")
+        return result
     others = [r for r in measured.rows if r.id != pid]
     compared = [r for r in others if r.relative is not None]
-    if row.relative is None or len(compared) < MIN_POSTS:
+    if len(compared) < MIN_POSTS:
         result["summary"] = measured.problem or "There are too few posts to say what is typical for you."
+        return result
+    if row.relative is None:
+        result["summary"] = f"The file doesn't have usable numbers for this post's {measured.name}, so it can't be compared."
         return result
     below = sum(r.relative < row.relative for r in compared)
     result["beats"] = {"posts": below, "of": len(compared)}
@@ -82,7 +89,7 @@ def _unusual(row: Row, others: list[Row], platform: Platform) -> list[str]:
         mine_day = is_weekend(row.post["day"])
         rare(sum(d == mine_day for d in days) / len(days), len(days),
              f"it went out on a {'weekend' if mine_day else 'weekday'}")
-    if row.metrics.get("impressions"):
+    if row.impressions:
         found += _mix(row, others, platform)
     return [text for _, text in sorted(found)]
 

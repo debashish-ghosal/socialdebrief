@@ -6,7 +6,7 @@ import hashlib
 import re
 
 from .dates import parse_days
-from .errors import NeedAnswer, SocialDebriefError
+from .errors import AskColumns, NotRecognised, SocialDebriefError
 from .files import SourceFile
 from .merge import words
 from .model import SHARED_METRICS, Batch, LoadOptions, Platform, Record
@@ -34,7 +34,7 @@ ENGAGEMENT = ("engagements", "reactions", "comments", "shares", "saves")
 def table(book: Book) -> tuple[Sheet, list[str]]:
     sheets = [s for s in book.sheets if len(s.rows) > 1]
     if len(sheets) != 1:
-        raise SocialDebriefError("Your spreadsheet should have one sheet with data in it.")
+        raise NotRecognised("Your spreadsheet should have one sheet with data in it.")
     return sheets[0], [str(c or "").strip() for c in sheets[0].rows[0]]
 
 
@@ -78,21 +78,22 @@ def check(columns: dict[str, str]) -> None:
         raise SocialDebriefError("One column can't be used for two things.")
 
 
-def ask(book: Book) -> NeedAnswer:
+def ask(book: Book) -> AskColumns:
     _, header = table(book)
     found = suggest(header)
     lines = ["This isn't a file SocialDebrief knows. If it's your own spreadsheet, check these columns:"]
     lines += [f"  {name} = {column}" for name, column in found.items()] or ["  (no familiar columns found)"]
     lines.append("If they are right, or once you have corrected them, load the file again with:")
     lines.append("  " + " ".join(f'--column "{n}={c}"' for n, c in found.items()))
-    return NeedAnswer("\n".join(lines))
+    return AskColumns("\n".join(lines))
 
 
 def load(file: SourceFile, book: Book, columns: dict[str, str], platform: Platform,
          options: LoadOptions) -> Batch:
     check(columns)
     sheet, header = table(book)
-    at = {name: header.index(column) for name, column in columns.items()}
+    names_here = [clean_name(h) for h in header]  # a later file may differ in capitals or spacing
+    at = {name: names_here.index(clean_name(column)) for name, column in columns.items()}
     rows = [r for r in sheet.rows[1:] if any(not is_missing(c) for c in r)]
     links = [str(cell(r, at.get("link")) or "").strip() for r in rows]
     aliases = [platform.aliases_from_link(link) for link in links]

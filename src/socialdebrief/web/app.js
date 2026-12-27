@@ -87,8 +87,7 @@ const formatName = (f) => (f ? data.formats[f] || f : NONE);
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 
 function opening(post) {
-  const line = (post.text || "").split("\n").find((l) => l.trim());
-  if (line) return line.length > 90 ? `${line.slice(0, 90)}...` : line;
+  if (post.opening) return post.opening;
   return post.text === "" ? "Post without words" : "Text isn't loaded";
 }
 
@@ -175,8 +174,14 @@ function overview() {
       el("li", {}, icon(line.kind), el("span", {}, line.text, " ", seePosts(line.posts)))))),
     el("h2", {}, "What's working"), ...findings(),
     method(`${formula()} Results are ${report.basis}.`,
-      `${match.matched_to_text} of ${plural(match.posts_with_metrics - match.without_words, "post")} with words are matched to their text.`,
-      report.too_new.length ? `${plural(report.too_new.length, "post")} under 7 days old: shown, but not compared.` : null)];
+      `${match.matched_to_text} of ${plural(match.posts_with_metrics - match.without_words, "post")} with words are matched to their text.`, match.note,
+      report.too_new.length ? `${plural(report.too_new.length, "post")} under 7 days old: shown, but not compared.` : null, uncaught())];
+}
+
+// Posts are compared at one age, so a post no export caught at that age is only shown.
+function uncaught() {
+  const n = data.report.not_compared.length;
+  return n ? `${plural(n, "post")} had no result at that age. Shown with their newest totals, but not compared.` : "";
 }
 
 const ICONS = { first: ["★", "violet"], new: ["+", ""], surprise: ["!", "amber"], rise: ["↑", ""], guesses: ["✓", "violet"], playbook: ["★", "violet"], missing: ["?", "amber"] };
@@ -210,16 +215,19 @@ const CORNERS = [["hit", "Hits", "seen a lot, landed well"], ["gem", "Hidden gem
 
 function postMap() {
   const { report, summary } = data;
-  const rows = data.posts.filter((p) => p.times_typical !== null && p.impressions > 0 && p.value > 0);
+  const rows = data.posts.filter((p) => p.times_typical !== null && p.impressions > 0);
+  const typical = report.typical_impressions;
   if (report.goal === "reach" || summary.top_only || rows.length < 8) return null;
-  const corner = (p) => (p.value >= report.typical_value ? (p.impressions >= summary.typical_impressions ? "hit" : "gem") : p.impressions >= summary.typical_impressions ? "loud" : "calm");
+  const corner = (p) => (p.value >= report.typical_value ? (p.impressions >= typical ? "hit" : "gem") : p.impressions >= typical ? "loud" : "calm");
   const wide = 1040, high = 460, edge = 26;
   const scale = (values, size, flip) => {
     const logs = values.map(Math.log), low = Math.min(...logs), top = Math.max(...logs, low + 0.1);
     return (v) => { const part = (Math.log(v) - low) / (top - low); return edge + (flip ? 1 - part : part) * (size - 2 * edge); };
   };
-  const x = scale(rows.map((p) => p.impressions), wide), y = scale(rows.map((p) => p.value), high, true);
-  const midX = x(summary.typical_impressions), midY = y(report.typical_value);
+  const lowest = Math.min(...rows.map((p) => p.value).filter((v) => v > 0)) / 2; // posts with no response sit at the bottom
+  const level = (p) => Math.max(p.value, lowest);
+  const x = scale(rows.map((p) => p.impressions), wide), y = scale(rows.map(level), high, true);
+  const midX = x(typical), midY = y(report.typical_value);
   const chart = svg("svg", { viewBox: `0 0 ${wide} ${high}`, "aria-hidden": "true" });
   for (const [key, , , at] of CORNERS.map((c, i) => [...c, [[midX, 0, wide - midX, midY], [0, 0, midX, midY], [midX, midY, wide - midX, high - midY], [0, midY, midX, high - midY]][i]])) {
     chart.append(svg("rect", { class: `corner ${key}`, x: at[0], y: at[1], width: at[2], height: at[3] }));
@@ -227,12 +235,12 @@ function postMap() {
   chart.append(svg("line", { class: "usual", x1: midX, x2: midX, y1: 0, y2: high }), svg("line", { class: "usual", x1: 0, x2: wide, y1: midY, y2: midY }));
   const tip = el("div", { class: "tip", hidden: true });
   for (const p of rows) {
-    const dot = svg("circle", { class: `post-dot ${corner(p)}`, cx: x(p.impressions), cy: y(p.value), r: 8 });
+    const dot = svg("circle", { class: `post-dot ${corner(p)}`, cx: x(p.impressions), cy: y(level(p)), r: 8 });
     dot.addEventListener("pointerenter", () => {
       tip.textContent = `${opening(p)} ${whole(p.impressions)} impressions, ${p.value_text} ${report.measure}.`;
       const size = chart.clientWidth / wide;
       tip.style.left = `${Math.min(x(p.impressions) * size + 12, Math.max(0, chart.clientWidth - 262))}px`;
-      tip.style.top = `${y(p.value) * size + 12}px`;
+      tip.style.top = `${y(level(p)) * size + 12}px`;
       tip.hidden = false;
     });
     dot.addEventListener("pointerleave", () => { tip.hidden = true; });
@@ -243,7 +251,7 @@ function postMap() {
   return [el("h2", {}, "Where every post landed"),
     el("p", { class: "lead" }, `Further right means more impressions. Higher means a better ${report.measure}. The dashed lines are your typical post.`),
     el("div", { class: "corners" }, counts.map(([key, name, note, group]) => {
-      const node = link("", "posts", group.length ? { posts: numbers(group.map((p) => p.id)) } : {});
+      const node = group.length ? link("", "posts", { posts: numbers(group.map((p) => p.id)) }) : el("div");
       node.className = `corner-key ${key}`;
       node.append(el("strong", {}, `${group.length} ${name}`), el("span", {}, note));
       return node;
@@ -260,7 +268,7 @@ function findings() {
   if (report.patterns_off) return [el("p", {}, report.patterns_off)];
   if (!report.findings.length) {
     return [el("p", {}, "Nothing clear yet. None of the patterns tested is strong enough to report. ",
-      link("See what was tested", "patterns"))];
+      report.next_step && `${report.next_step} `, link("See what was tested", "patterns"))];
   }
   return report.findings.map((key) => pattern(report.patterns.find((p) => p.key === key), "h3"));
 }
@@ -513,7 +521,7 @@ function posts() {
   draw();
   if (only.size === 1 && all.length === 1) return single(all[0]);
   return [el("h1", {}, only.size ? `Chosen posts (${all.length})` : "Posts"),
-    el("p", { class: "lead" }, `${formula()} "Against typical" compares each post with your posts from around the same time. Results are ${data.report.basis}.`),
+    el("p", { class: "lead" }, `${formula()} "Against typical" compares each post with your posts from around the same time. Results are ${data.report.basis}. ${uncaught()}`),
     only.size ? el("p", {}, link("Show all posts", "posts")) : extra ? null : ranked(),
     only.size ? null : el("h2", {}, "Every post"),
     el("div", { class: "filters" },
@@ -527,17 +535,17 @@ function posts() {
 
 function ranked() {
   const { report, rankings, summary } = data;
-  const list = (title, rows) => rows && rows.length > 0 && el("section", {}, el("h2", {}, title),
+  const list = (title, rows, asRate) => rows && rows.length > 0 && el("section", {}, el("h2", {}, title),
     el("ol", { class: "ranked" }, rows.map((r) => {
       const post = data.posts.find((p) => p.id === r.id);
-      return el("li", {}, el("span", { class: post.times_typical < 1 ? "score down" : "score" }, post.times_text || ""),
+      return el("li", {}, el("span", { class: !asRate && post.times_typical < 1 ? "score down" : "score" }, asRate ? r.engagement_rate_text : post.times_text || ""),
         el("span", {}, link(opening(post), "posts", { posts: numbers([r.id]) }),
           el("span", { class: "soft" }, `${r.day}. ${whole(post.impressions)} impressions${report.goal === "reach" ? "" : `, ${post.value_text} ${report.measure}`}`)));
     })));
   return [el("div", { class: "columns" }, list(`Best by ${report.measure}`, rankings.best),
-    list(`Weakest by ${report.measure}`, rankings.weakest), list("Quiet winners", summary.quiet_winners)),
+    list(`Weakest by ${report.measure}`, rankings.weakest), list("Quiet winners", summary.quiet_winners, true)),
   el("p", { class: "soft" }, summary.top_only ? "Your file lists only top posts, so there is no weakest list. " : "",
-    `Scores compare a post's ${report.measure} with your typical post. Quiet winners had low reach and a strong response. These are rankings, not reasons.`)];
+    `Scores compare a post's ${report.measure} with your typical post. Quiet winners had low reach and a strong response, and show their engagement rate. These are rankings, not reasons.`)];
 }
 
 function single(post) {
@@ -604,8 +612,8 @@ function playbook() {
   }
   page.push(el("h2", {}, "Call your shot"), el("p", {}, data.guess_score.verdict));
   if (data.guesses.length) {
-    page.push(el("ul", { class: "ranked" }, data.guesses.map((g) =>
-      el("li", {}, `${g.made.slice(0, 10)}. ${g.result} `, g.post ? seePosts([g.post], "See the post") : null))));
+    page.push(el("ul", { class: "thin" }, data.guesses.map((g) =>
+      el("li", {}, `${g.day}. ${g.result} `, g.post ? seePosts([g.post], "See the post") : null))));
   }
   const totals = Object.entries(data.results.total);
   page.push(el("h2", {}, "Real results"), el("p", {}, totals.length

@@ -66,7 +66,7 @@ def typical_metrics(rows: list[Row]) -> dict[str, dict]:
 
 def tiles(library: dict, platform: Platform, measured: Measured, report: dict, summary: dict,
           suggestions: list[dict]) -> list[dict]:
-    rows = [*measured.rows, *measured.too_new]
+    rows = [*measured.totals, *measured.too_new]
     listed = "top posts in your file" if measured.top_only else "posts"
     found = []
     seen = [r for r in rows if r.impressions is not None]
@@ -94,10 +94,11 @@ def tiles(library: dict, platform: Platform, measured: Measured, report: dict, s
         found.append(_tile("best", "Best post", times(best.relative),
                            f"your typical {measured.name}. {_name(best)}", "posts", {"posts": _number(best.id)}))
     if summary["quiet_winners"]:
-        quiet = measured.find(summary["quiet_winners"][0]["id"])
-        if quiet:
-            found.append(_tile("quiet", "Quiet winner", value_text(quiet.value, measured.goal),
-                               f"{measured.name} from only {quiet.impressions:,.0f} impressions. {_name(quiet)}", "posts", {"posts": _number(quiet.id)}))
+        winner = summary["quiet_winners"][0]  # always by engagement rate, whatever the goal
+        quiet = measured.find(winner["id"])
+        found.append(_tile("quiet", "Quiet winner", winner["engagement_rate_text"],
+                           f"engagement rate from only {winner['impressions']:,.0f} impressions. {_name(quiet)}",
+                           "posts", {"posts": _number(quiet.id)}))
     talked = max((r for r in rows if r.metrics.get("comments")), key=lambda r: (r.metrics["comments"], r.id), default=None)
     if talked:
         found.append(_tile("discussed", "Most discussed", f"{talked.metrics['comments']:,.0f} comments",

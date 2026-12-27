@@ -60,7 +60,15 @@ def test_a3_new_posts_are_left_out_but_visible():
     (60, 1.24, 0.001, "Nothing clear"), (60, 1.25, 0.001, "Likely"), (60, 0.80, 0.001, "Likely"),
     (60, 0.81, 0.001, "Nothing clear"), (60, None, 0.001, "Nothing clear")])
 def test_a4_labels_follow_the_rules(group, effect, p, label):
-    assert stats.label(group, effect, p) == label
+    low, high = (effect * 0.95, effect * 1.05) if effect else (None, None)
+    assert stats.label(group, effect, p, low, high) == label
+
+
+@pytest.mark.parametrize("effect,low,high,label", [
+    (2.0, 0.9, 4.0, "Weak"), (2.0, 1.1, 4.0, "Likely"), (2.0, 1.1, None, "Likely"), (2.0, 0.9, None, "Weak"),
+    (0.0, 0.0, 0.0, "Likely"), (0.5, 0.2, 1.0, "Weak"), (2.0, None, None, "Weak")])
+def test_a_range_that_allows_no_difference_is_never_likely(effect, low, high, label):
+    assert stats.label(60, effect, 0.001, low, high) == label
 
 
 def test_a5_random_data_rarely_gives_a_label():
@@ -76,7 +84,8 @@ def test_a5_random_data_rarely_gives_a_label():
         for flag, corrected in zip(flags, p, strict=True):
             a = [v for v, f in zip(values, flag, strict=True) if f]
             b = [v for v, f in zip(values, flag, strict=True) if not f]
-            found.add(stats.label(min(len(a), len(b)), stats.ratio(a, b), corrected))
+            span = stats.ratio_range(a, b, "x", 200) if corrected < stats.P_LIKELY else (None, None)
+            found.add(stats.label(min(len(a), len(b)), stats.ratio(a, b), corrected, *span))
         likely += "Likely" in found
         labelled += bool(found & {"Likely", "Weak"})
     # The targets are 10% and 25%. The margin allows for only 200 reports.
@@ -206,3 +215,14 @@ def test_every_post_number_has_a_version_ready_to_show():
     assert first["typical_engagement_rate_text"].endswith("%")
     assert all(r["engagement_rate_text"].endswith("%") for r in first["best"])
     assert analysis.report(library, platform)["typical_value_text"].endswith("%")
+
+
+def test_nothing_clear_comes_with_a_next_step():
+    group = lambda n, which: {"posts": n, "which": which}
+    near = {"key": "links", "with": group(5, "with a link"), "without": group(40, "without a link")}
+    far = {"key": "hashtags", "with": group(1, "with 3 or more hashtags"), "without": group(44, "with fewer")}
+    tested = {"key": "length", "with": group(20, "that are long"), "without": group(25, "that are short")}
+    said = analysis._next_step([far, tested, near])
+    assert "5 posts with a link" in said and "Write 3 more" in said
+    assert "1 post with 3" in analysis._next_step([far])
+    assert "tell again" in analysis._next_step([tested])

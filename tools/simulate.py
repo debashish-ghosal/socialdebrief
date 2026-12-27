@@ -40,8 +40,9 @@ def one_report(job):
         a = [v for v, f in zip(values, flag, strict=True) if f]
         b = [v for v, f in zip(values, flag, strict=True) if not f]
         effect = stats.ratio(a, b)
-        span = stats.ratio_range(a, b, f"{seed}", 300) if k == 0 else None
-        result.append((stats.label(min(small, large), effect, p[k]), effect, span))
+        # Working out a range is slow, so skip it where it can't change the label.
+        span = stats.ratio_range(a, b, f"{seed}:{k}", 300) if k == 0 or p[k] < stats.P_LIKELY else (None, None)
+        result.append((stats.label(min(small, large), effect, p[k], *span), effect, span))
     return result
 
 

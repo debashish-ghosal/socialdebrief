@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import spreadsheet
-from .errors import NeedAnswer, SocialDebriefError
+from .errors import NeedAnswer, NotRecognised, SocialDebriefError
 from .files import SourceFile, collect
 from .merge import add_batch, link
 from .model import Batch, LoadOptions, Platform
@@ -27,12 +27,19 @@ def load_files(library: dict, files: list[SourceFile], platform: Platform, optio
                columns: list[str] | None = None) -> dict:
     """Read every file before changing anything, so a problem never leaves a partial import."""
     batches: dict[str, Batch] = {}
-    learned = {}
+    learned, unknown = {}, []
+    several = len({f.digest for f in files}) > 1
     for file in files:
         if file.digest not in batches:
-            batches[file.digest] = _read(library, file, platform, options, columns, learned)
+            try:
+                batches[file.digest] = _read(library, file, platform, options, columns, learned, several)
+            except NotRecognised as question:
+                unknown.append((file.name, question))
+    if unknown and not batches:
+        raise unknown[0][1]
+    _check_one_date(library, list(batches.values()), options)
     for batch in batches.values():
-        _check_date(library, batch, options)
+        _check_date(library, batch, options, several)
 
     library["columns"].update(learned)
     order = sorted(batches.values(), key=lambda b: (b.has_text and not b.has_metrics,
@@ -40,6 +47,8 @@ def load_files(library: dict, files: list[SourceFile], platform: Platform, optio
     results = [add_batch(library, batch) for batch in order]
     joined = link(library, platform)
     notes = [note for batch in order for note in batch.notes]
+    notes += [f"{name} isn't a file SocialDebrief knows, so it was left out. To use it, load it on its own."
+              for name, _ in unknown]
     for batch in order:
         if batch.has_metrics and not batch.top_only and 0 < len(batch.records) <= FEW_POSTS:
             notes.append(
@@ -48,11 +57,11 @@ def load_files(library: dict, files: list[SourceFile], platform: Platform, optio
     return {"files": results, "joined": joined, "notes": notes}
 
 
-def _read(library, file, platform, options, columns, learned) -> Batch:
+def _read(library, file, platform, options, columns, learned, several) -> Batch:
     book = read_book(file)
     if platform.is_private(book):
         raise SocialDebriefError("This file holds messages or contacts. SocialDebrief never loads those.")
-    if not columns:
+    if several or not columns:  # confirmed columns are for the spreadsheet, not for an export beside it
         batch = platform.load(file, book, options)
         if batch is not None:
             return batch
@@ -68,13 +77,25 @@ def _read(library, file, platform, options, columns, learned) -> Batch:
     return spreadsheet.load(file, book, chosen, platform, options)
 
 
-def _check_date(library: dict, batch: Batch, options: LoadOptions) -> None:
+def _check_one_date(library: dict, batches: list[Batch], options: LoadOptions) -> None:
+    """One --exported date can't be right for two exports of the same kind."""
+    new = [b.label for b in batches if b.has_metrics and b.records and b.digest not in library["loads"]]
+    if options.exported and len(new) > len(set(new)):
+        raise SocialDebriefError("There are several new exports here, made on different days. "
+                                 "Load each file on its own, with its own --exported date.")
+
+
+def _check_date(library: dict, batch: Batch, options: LoadOptions, several: bool) -> None:
     if not batch.has_metrics or not batch.records:
         return
-    if options.exported:
+    saved = library["loads"].get(batch.digest, {}).get("exported")
+    if saved and (several or not options.exported):
+        # In a folder, --exported is for the new file. An older one keeps the date it was given.
+        batch.exported = date.fromisoformat(saved)
+    elif options.exported:
         batch.exported = options.exported
-    if batch.exported is None and batch.digest in library["loads"]:
-        batch.exported = date.fromisoformat(library["loads"][batch.digest]["exported"])
+    if batch.exported and batch.exported > date.today() + timedelta(days=1):  # a day of slack for time zones
+        raise SocialDebriefError(f"The export date {batch.exported} is in the future.")
     newest = max((r.day for r in batch.records if r.day), default=None)
     if batch.exported is None:
         hint = batch.suggested_date
