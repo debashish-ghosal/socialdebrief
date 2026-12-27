@@ -12,6 +12,7 @@ from .view import opening
 
 SHOW = 3
 MIN_FOR_QUIET = 8
+MIN_RESPONSES = 10  # a handful of reactions on few views is a high rate, but not a well-received post
 
 
 def build(library: dict, platform: Platform) -> dict:
@@ -47,7 +48,8 @@ def build(library: dict, platform: Platform) -> dict:
         high = quantiles((r["engagement_rate"] for r in rated), n=4, method="inclusive")[2]
         # Below a tenth of the usual reach, a rate rests on too few views to mean much.
         quiet = [r for r in rated if typical / 10 <= r["impressions"] < typical and r["engagement_rate"] >= high
-                 and r["engagement_rate"] > typical_rate]
+                 and r["engagement_rate"] > typical_rate
+                 and r["engagement_rate"] * r["impressions"] >= MIN_RESPONSES]
         # A post from the last year is one the user can still build on, so those come first.
         newest = max((r["day"] for r in rated if r["day"]), default=None)
         cutoff = (date.fromisoformat(newest) - timedelta(days=365)).isoformat() if newest else ""

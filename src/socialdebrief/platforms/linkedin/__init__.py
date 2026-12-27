@@ -127,7 +127,7 @@ class LinkedIn:
             "  1. Open your LinkedIn content analytics.\n"
             '  2. Under "Most recent posts performance", choose Show all posts.\n'
             "  3. Press Load more until every post is listed. Only listed posts are exported.\n"
-            "  4. Press Export. If you don't see Show all posts, use the main Export button.\n\n"
+            "  4. Press Export, then Confirm. If you don't see Show all posts, use the main Export button.\n\n"
             "To get your post text:\n"
             "  1. Open Settings, Data privacy, Get a copy of your data.\n"
             "  2. Choose the larger data archive. It can take about 24 hours.\n"

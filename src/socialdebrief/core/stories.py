@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from statistics import quantiles
 
-from .analysis import NOT_SUPPORTED, range_text
+from .analysis import NOT_SUPPORTED, range_text, times
 from .measure import Measured, Row
 from .view import opening
 
@@ -55,13 +55,18 @@ def _habit(report: dict, measured: Measured) -> dict | None:
     recent = sum(r.id in does for r in dated[-LAST:])
     total = a["posts"] + b["posts"]
     missed = b["posts"] if helps else a["posts"]
+    advice = "Try it in your next one." if helps else "Try leaving it out of your next one."
+    reach = entry["reach"] or {}
+    low, high = reach.get("low"), reach.get("high")
+    # Never tell people to drop what gets them seen, or to add what hides them, without saying so.
+    if (helps and high and high < 1) or (not helps and low and low > 1):
+        advice = f"But they get {times(reach['effect'])} the reach, so choose by what you want: views or responses."
     return _story(
         "habit", entry["effect_text"],
         f"Your posts {a['which']} get {entry['effect_text']} the {measured.name} of the rest.",
         (f"You left it out of {missed} of {total} posts. " if helps else f"You did it in {missed} of {total} posts. ")
         + f"{entry['label']}, and plausibly {range_text(entry)}. A pattern in your past posts, not proof.",
-        f"{recent} of your last {min(LAST, len(dated))} posts did this. "
-        + ("Try it in your next one." if helps else "Try leaving it out of your next one."),
+        f"{recent} of your last {min(LAST, len(dated))} posts did this. {advice}",
         "patterns", {"pattern": entry["key"]},
         {"kind": "pair", "label": entry["label"], "bars": [
             {"name": a["which"], "value": a["typical_value"], "text": a["value_text"], "posts": a["posts"]},
@@ -114,13 +119,13 @@ def _followers(measured: Measured) -> dict | None:
     if len(rows) < MIN_POSTS or total < MIN_POSTS:
         return None
     half = _half(rows, lambda r: r.metrics["followers_gained"])
-    if len(half) * 3 > len(rows):
+    if len(half) < 3 or len(half) * 3 > len(rows):
         return None
     seen = {r.id for r in sorted(rows, key=lambda r: (-r.impressions, r.id))[:len(half)]}
     both = sum(r.id in seen for r in half)
     return _story(
         "followers", f"{len(half)} posts", f"{len(half)} posts brought half of your {total:,.0f} new followers.",
-        f"Only {both} of them are also among your {len(half)} most seen posts. Being seen and being followed "
+        f"{f'Only {both}' if both else 'None'} of them are also among your {len(half)} most seen posts. Being seen and being followed "
         "aren't the same thing." if both * 2 <= len(half) else
         f"{both} of them are also among your {len(half)} most seen posts, so reach and followers mostly came together.",
         "See what made people follow you.", query={"posts": _numbers(half)},

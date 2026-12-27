@@ -64,6 +64,9 @@ def _patterns(measured: Measured, library: dict, platform: Platform) -> tuple[li
     for entry in found:
         smaller = min(entry["with"]["posts"], entry["without"]["posts"])
         entry["label"] = stats.label(smaller, entry["effect"], entry["p_adjusted"])
+        # A range that still allows "no difference" is too unsure for the strongest label.
+        if entry["label"] == stats.LIKELY and (entry["low"] or 0) <= 1 <= (entry["high"] or 1):
+            entry["label"] = stats.WEAK
         entry["status"] = _status(entry)
         entry["sentence"] = _sentence(entry, measured)
         entry["reach_sentence"] = reach_text(entry)

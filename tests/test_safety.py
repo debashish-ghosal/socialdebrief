@@ -223,7 +223,8 @@ def test_x7_no_export_files_are_in_the_repo():
         return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, **more).stdout.split("\n")
     kept = [n for n in git("ls-files") if re.search(r"\.(csv|xlsx?|zip|ics)$|playbook\.md$|library\.json$", n, re.I)]
     assert kept == []
-    real = ["Shares.csv", "Shares_123456.csv", "messages.csv", "Connections.csv", "posts.xlsx", "Complete_1.zip"]
+    real = ["Shares.csv", "Shares_123456.csv", "messages.csv", "Connections.csv", "posts.xlsx", "Complete_1.zip",
+            "PostPerformance_2030-01-01_2030-12-31.xlsx", "PostPerformance_copy.csv", "Basic_LinkedInDataExport_01-01-2030.csv"]
     assert set(real) <= set(git("check-ignore", "--no-index", *real))
 
 

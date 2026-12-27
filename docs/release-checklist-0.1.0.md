@@ -19,7 +19,7 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 
 ## Quality
 - [x] All tests pass on macOS
-- [ ] All tests pass on Windows and Linux. **Blocked:** GitHub won't start them until the account's billing is fixed
+- Windows and Linux tests: not part of 0.1.0. The owner decided this on 2026-12-26. The README says they are untested
 - [x] Skills pass live in Claude Code: eleven questions, using made-up data
 - [ ] Skills tried in Codex, Cursor and Gemini CLI. Until then they are listed as untested
 - [x] Page works by keyboard, in light, dark and high contrast, and in a narrow window
@@ -29,7 +29,8 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 - [x] 991 real posts by one author analysed from a public dataset
 - [x] 16 public archives loaded
 - [x] 52 of 52 posts matched in the one public pair of files that has both text and metrics
-- [ ] A current LinkedIn export loads and matches. **Blocked:** nobody on the project has one
+- [x] A current LinkedIn metrics export loads, with every column recognised
+- [ ] Metrics matched to text on a current export. **Blocked:** the archive with post text can't be obtained
 - [ ] Field test with five people
 
 ## Privacy and security

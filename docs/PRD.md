@@ -213,7 +213,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 - **History:** repeat exports are merged, keeping each dated result
 - **Goal setting, numbers-only mode, demo and purge**
 - **Platform namespaces**, with LinkedIn as the only platform
-- **macOS, Windows and Linux** support
+- **macOS** support. Windows and Linux may work, but are untested in v0.1.0
 
 **Skills**
 
@@ -364,7 +364,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | L10 | Keep lifetime totals and date-range totals apart | The two are never compared |
 | L11 | Merge a newer export without losing older results | Each result keeps its export date, and overlapping exports create no duplicate posts |
 | L12 | Find the export date, or ask for it | Post age is never guessed |
-| L13 | Work on macOS, Windows and Linux | Loading tests pass on all three |
+| L13 | Work on macOS. Windows and Linux are untested in v0.1.0 | Loading tests pass on macOS |
 | L14 | Load a user's spreadsheet only after they confirm the columns | No column is used on a guess |
 | L15 | Avoid duplicates when a spreadsheet and LinkedIn's files overlap | Overlapping test files give one copy of each post, with sources recorded |
 | L17 | Give useful results from one metrics file, without the archive | Best and quiet winner posts appear with no text loaded |
@@ -735,7 +735,7 @@ With no usage tracking, these come from field testing and public signals.
 | Milestone | Status |
 |---|---|
 | M0 Data check | Moved into M7. No more real files were available |
-| M1 Loader and history | Built. Tests pass on macOS. Windows and Linux have not been run |
+| M1 Loader and history | Built. Tests pass on macOS. Windows and Linux are not part of v0.1.0 |
 | M2 Analysis | Built. Random-data and planted-pattern tests pass, and the main section 12 table is repeated. The real-data check moved into M7 |
 | M3 Core skills | Built. Ten live tests in Claude Code with Sonnet passed: right skill each time, every number traced to the program, and a planted instruction ignored. Codex, Cursor and Gemini CLI are untested |
 | M4 Page | Built. Security and offline tests pass. Keyboard, contrast and structure were checked. No screen reader has been tried |
@@ -747,7 +747,7 @@ With no usage tracking, these come from field testing and public signals.
 | Milestone | Outcome | Gate |
 |---|---|---|
 | **M0 Data check, now part of M7** | Real files from the owner and two or three volunteers, each checked on their own computer. None are added to the repo | Match rate for each person. At least 90% for all means go, 70% to 90% means fix first, under 70% for most means fall back to the spreadsheet loader, or stop. Also ask each person whether they already keep such a spreadsheet |
-| **M1 Loader and history** | All three LinkedIn files and user spreadsheets load, match and merge. Instant start and `doctor` work | Loading and matching requirements pass on macOS, Windows and Linux |
+| **M1 Loader and history** | All three LinkedIn files and user spreadsheets load, match and merge. Instant start and `doctor` work | Loading and matching requirements pass on macOS |
 | **M2 Analysis** | Numbers, labels, ranges, tags and same-age comparison | Random-data and planted-pattern tests pass. Section 12 tables are repeated with the real test |
 | **M3 Core skills** | `whats-working`, `check-draft`, `explain-post` and `tag-posts` | Faithfulness tests pass on each supported tool |
 | **M4 Page** | Overview, Trends, Patterns, Advice check and Posts | Security, offline and accessibility checks pass |

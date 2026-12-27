@@ -41,7 +41,8 @@ What building SocialDebrief has taught us so far. Newest facts about LinkedIn co
 - LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. SocialDebrief never opens the connections file.
 - The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where SocialDebrief gets post text.
 - **Not confirmed:** we haven't seen an archive requested after December 20. [One guide](https://www.fluxgraph.app/blog/how-to-export-linkedin-posts) says some people report the posts file is missing, and that its author found it renamed `Shares_<member-id>.csv` in a second ZIP.
-- **What to do:** request only the posts category, or the larger download, and look for that file. Until someone does, treat the archive as at risk.
+- **Seen on 2026-12-26:** two fresh "Basic" archives, made after the change, had no posts file. The tool said so correctly and told the user to ask for the larger archive. We still haven't seen a larger ("Complete") archive from after the change.
+- **What to do:** request the larger download and look for that file. LinkedIn's request page no longer offers posts as a separate choice (seen 2026-12-26). Until someone does, treat the archive as at risk.
 
 ### Our real-data evidence comes from public files
 We used files and datasets that people had already put on the internet:
@@ -68,6 +69,22 @@ On 2026-12-26 we ran everything on the public data we could find: 991 usable pos
 | One archive with an unusual file name was refused | Any file name with "shares" in it is now accepted |
 
 **The lesson:** demo data only contains the problems we thought of. Real posts broke the top insight in one minute.
+
+### A current metrics export works
+*Checked 2026-12-26, on a post performance file exported the same day.*
+
+- The file loaded first time and every column was recognised. LinkedIn asks for a **Confirm** after Export, so the guide now says so.
+- LinkedIn lists only a few posts at a time, so someone who posts daily has to press **Load more** many times to export a full year.
+- Fresh real data again found what made-up data hadn't:
+
+| We found | What we did |
+|---|---|
+| Advice to drop a format that got fewer responses but clearly more views | The advice now says it is a choice between views and responses |
+| "Likely" on a pattern whose range still allowed no difference | That now earns "Weak" at most |
+| A "well-received" post with only a handful of reactions | A quiet winner now needs at least 10 responses |
+
+- **Still untested:** matching a current metrics file to post text. The archive that holds the text couldn't be obtained.
+- **Privacy:** the file stayed outside this repo. No post, link or figure from it is stored here.
 
 ### No more real files are available to us for now
 - The project owner has no more exports to load, so the real-data checks moved into the field test.
@@ -113,7 +130,7 @@ On 2026-12-26 we ran everything on the public data we could find: 991 usable pos
 - **Test data can hide a second pattern.** Made-up posts that ended with a question were also longer, so the test found "length" instead.
 - **Look at the page as well as the tests.** The tests passed while the page showed the wrong number above, and while the playbook showed `[object HTMLElement]`.
 - **Check that a screenshot shows the right thing.** One batch captured an empty browser tab, because the command that opens the page had failed.
-- **Passing on macOS says nothing about Windows or Linux.** GitHub hasn't been able to start the automated tests, because of a billing problem on the account.
+- **Passing on macOS says nothing about Windows or Linux.** GitHub hasn't been able to start the automated tests, because of a billing problem on the account. The owner chose to release 0.1.0 without them, so the README says both are untested.
 - **Install the package before calling it done.** The first clean install found two bugs that would have broken the release. The program crashed on Python 3.11, and the package contained no skills. All tests had passed, because they ran from the source folder on a newer Python.
 - **Run skills live.** In ten live tests every question reached the right skill, every number traced back to the program, and a planted instruction was ignored. They also showed the AI struggling with temporary files, so drafts are now passed straight in.
 - **Repeat the live tests after a change.** We ran all ten questions three times, once under each new name, and the right skill opened every time. That is still one model, Sonnet, in one tool, Claude Code.

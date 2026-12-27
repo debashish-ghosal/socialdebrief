@@ -12,6 +12,8 @@ Reactions*.csv
 Connections*.csv
 *messages*.csv
 AggregateAnalytics*
+PostPerformance*
+*LinkedInDataExport*
 
 # Python
 __pycache__/

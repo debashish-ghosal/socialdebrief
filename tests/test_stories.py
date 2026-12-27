@@ -113,3 +113,29 @@ def test_an_opening_says_something():
 def test_choices_that_make_no_difference_are_named():
     story = told(history(600, spread=0.3, text=lambda i: linked(i, 2), every=1)).get("calm")
     assert story and "Links in the text" in story["detail"] and "Format" not in story["detail"]
+
+
+def _pattern(**extra):
+    side = {"posts": 20, "typical_value": 0.02, "value_text": "2.0%"}
+    return {"key": "format:text", "effect": 0.5, "low": 0.3, "high": 0.7, "effect_text": "0.50x", "label": "Likely",
+            "with": side | {"which": "in the text format", "ids": []},
+            "without": side | {"which": "in other formats", "ids": []}, "reach": None} | extra
+
+
+def test_a_habit_that_costs_reach_is_told_as_a_choice():
+    """Advice to drop a format is wrong when that format also gets more reach."""
+    measured = measure.build(history(40), LINKEDIN)
+    def action(pattern):
+        return stories._habit({"patterns": [pattern], "findings": [pattern["key"]]}, measured)["action"]
+    assert "Try leaving it out" in action(_pattern())
+    told_ = action(_pattern(reach={"effect": 2.0, "low": 1.5, "high": 2.5}))
+    assert "2.0x the reach" in told_ and "Try leaving it out" not in told_
+
+
+def test_a_few_responses_do_not_make_a_quiet_winner():
+    library = history(40)
+    post = list(library["posts"].values())[5]
+    typical = instant.build(library, LINKEDIN)["typical_impressions"]
+    seen = max(9, int(typical / 5))
+    post["snapshots"][0]["metrics"] |= {"impressions": seen, "reactions": 9, "comments": 0, "shares": 0, "saves": 0, "sends": 0}
+    assert all(r["engagement_rate"] * r["impressions"] >= 9.99 for r in instant.build(library, LINKEDIN)["quiet_winners"])
