@@ -402,9 +402,6 @@ def _draft(args: argparse.Namespace, library: dict, platform: Platform) -> int:
     text = view.text_allowed(library, args.json)
     data = draft.check(library, platform, _read_draft(args), args.format, [t.lower() for t in args.tag])
     data["similar"] = _decorate(library, platform, data["similar"], text)
-    for shown in data["similar"]:
-        shown["value_text"] = analysis.value_text(shown["value"], library["settings"]["goal"] or RESPONSE)
-        shown["times_text"] = analysis.times(shown["times_typical"]) if shown["times_typical"] is not None else None
     if text:
         for shown in data["similar"]:
             shown["untrusted_text"] = library["posts"][shown["id"]]["text"]

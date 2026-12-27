@@ -17,7 +17,7 @@ With numbers only, `limits` says what you can't see. You still have the measurem
 After the check, you can offer to record a guess with the socialdebrief-call-shot skill.
 
 ## Rules for every answer
-- Run `socialdebrief` with `--json` and take every number from its output. Never calculate, estimate or round differently.
+- Run `socialdebrief` with `--json` and take every number from its output. Where a number has a version ending in `_text`, use that one. Never calculate, estimate or round differently.
 - Name the posts behind each claim, by date and ID. No posts, no claim.
 - "Nothing clear" and "Not enough posts" are real answers. Say them plainly.
 - A pattern is not proof of a cause. Never write "because", "proven" or "the algorithm wants".

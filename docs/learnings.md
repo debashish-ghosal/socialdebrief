@@ -84,6 +84,9 @@ On 2026-12-26 we ran everything on the public data we could find: 991 usable pos
 - **Free is not the same as good.** PostHindsight had no clash but was long and forgettable. DidThatLand was catchy, but nothing in it said "social posts". SocialDebrief says what it is about and what it does.
 - **Test a name with no context around it.** On PyPI or in a search result there is no logo or tagline to explain it. The owner spotted that DidThatLand failed this only after everything had been renamed.
 - **Settle the name before renaming the code.** We did three full renames in one day.
+- **A rename is more than find and replace.** It also covers the command, the saved-data folder, the environment variable, the skill folders and the links to them, the logo, the screenshots, the GitHub repo and the history notes, which a blind replace makes false.
+- **Rename while the project is private.** Nobody had installed it, so nothing broke for anyone. After a release, each of those changes would break someone's setup.
+- **A longer name can break the layout.** PostHindsight pushed the Accessibility button onto a second line. Look at the page after every rename.
 - **Show the owner a shortlist, not a decision.** PostHindsight was picked and applied to everything before the owner had seen any options. A shortlist with the problems of each name works better.
 - **Read a name for its other meanings.** PostDoctor was catchy, but it reads as "postdoc", and "doctoring" also means faking, which is wrong for a tool built on honest numbers.
 - **Check for lookalikes too.** PostHunch had no exact clash, but it is close to PostHog, a well-known analytics company.
@@ -113,3 +116,7 @@ On 2026-12-26 we ran everything on the public data we could find: 991 usable pos
 - **Passing on macOS says nothing about Windows or Linux.** GitHub hasn't been able to start the automated tests, because of a billing problem on the account.
 - **Install the package before calling it done.** The first clean install found two bugs that would have broken the release. The program crashed on Python 3.11, and the package contained no skills. All tests had passed, because they ran from the source folder on a newer Python.
 - **Run skills live.** In ten live tests every question reached the right skill, every number traced back to the program, and a planted instruction was ignored. They also showed the AI struggling with temporary files, so drafts are now passed straight in.
+- **Repeat the live tests after a change.** We ran all ten questions three times, once under each new name, and the right skill opened every time. That is still one model, Sonnet, in one tool, Claude Code.
+- **Give the AI finished text, not raw numbers.** One draft check showed "0.076695" as an engagement rate. We fixed drafts only, and then a single-post answer showed "0.20213". The finished text is now made in the one place all commands share. Fix the source, not the command where you noticed it.
+- **A test question can miss its target.** We asked to log a client from a post that isn't in the test data. The AI rightly refused to guess, so the logging step never ran, and we had counted it as a pass. Asked about a post that exists, it logged the sale, and we checked the saved record.
+- **No output is not a result.** A live test run looked empty because it was still going. Check that a run has finished before calling it a pass or a failure.

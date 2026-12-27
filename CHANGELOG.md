@@ -34,5 +34,6 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 - ZIP files inside a folder were skipped without a message, so post text could go missing
 - The program crashed on Python 3.11
 - The built package left out the skills
+- AI tools now get every rate ready to show, such as 20.2% and not 0.20213
 - Impossible impression counts no longer produce absurd engagement rates
 - Renamed LinkedIn files, such as `Shares_123.csv`, are now ignored by Git

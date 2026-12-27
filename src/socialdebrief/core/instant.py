@@ -5,7 +5,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from statistics import median, quantiles
 
-from .measure import SETTLED_DAYS, age_of, choose, impressions_of, rate_parts
+from .analysis import value_text
+from .measure import RESPONSE, SETTLED_DAYS, age_of, choose, impressions_of, rate_parts
 from .model import Platform
 from .view import opening
 
@@ -29,7 +30,8 @@ def build(library: dict, platform: Platform) -> dict:
             # Demo links are made up, but could still lead to a stranger's real post.
             "link": None if library["demo"] else post["link"],
             "opening": opening(post["text"]), "impressions": impressions,
-            "engagement_rate": round(rate, 5) if rate is not None else None, "age_days": age,
+            "engagement_rate": round(rate, 5) if rate is not None else None,
+            "engagement_rate_text": value_text(rate, RESPONSE), "age_days": age,
         }
         (too_new if age is not None and age < SETTLED_DAYS else rows).append(row)
 
@@ -56,7 +58,8 @@ def build(library: dict, platform: Platform) -> dict:
         "posts_compared": len(ranked), "too_new": len(too_new),
         "posts_without_impressions": len(rows) - len(ranked),
         "typical_impressions": typical,
-        "typical_engagement_rate": typical_rate, "posts_with_rate": len(rated),
+        "typical_engagement_rate": typical_rate,
+        "typical_engagement_rate_text": value_text(typical_rate, RESPONSE), "posts_with_rate": len(rated),
         "engagement_rate_formula":
             f"({' + '.join(labels.get(p, p) for p in parts)}) / impressions" if parts else None,
         "best": ranked[:show],

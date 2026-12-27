@@ -192,3 +192,17 @@ def test_a_thousand_posts_are_analysed_in_reasonable_time():
     start = time.perf_counter()
     report(history(1000, **PLANTED))
     assert time.perf_counter() - start < 20
+
+
+def test_every_post_number_has_a_version_ready_to_show():
+    """A live answer once showed an engagement rate as 0.20213, because the AI was given only that."""
+    from socialdebrief.core.explain import explain
+    platform = PLATFORMS["linkedin"]
+    library = history(40)
+    ranked = analysis.rankings(library, platform)["best"]
+    shown = [*ranked, explain(library, platform, ranked[0]["id"])["post"]]
+    assert all(r["value_text"].endswith("%") and r["times_text"].endswith("x") for r in shown)
+    first = instant.build(library, platform)
+    assert first["typical_engagement_rate_text"].endswith("%")
+    assert all(r["engagement_rate_text"].endswith("%") for r in first["best"])
+    assert analysis.report(library, platform)["typical_value_text"].endswith("%")

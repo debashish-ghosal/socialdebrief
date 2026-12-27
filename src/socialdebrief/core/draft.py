@@ -162,7 +162,7 @@ def check(library: dict, platform: Platform, text: str, kind: str | None, tags: 
     if kind:
         kind = next((k for k, name in platform.formats.items() if name == kind.lower()), kind.lower())
     for score, row, shared in shelf.near(text, kind, tags):
-        result["similar"].append(numbers(row) | {"similarity": round(score, 2), "shared_words": shared})
+        result["similar"].append(numbers(row, measured.goal) | {"similarity": round(score, 2), "shared_words": shared})
     if len(result["similar"]) < ENOUGH_SIMILAR:
         result["similar_note"] = f"Only {len(result['similar'])} similar past posts were found."
     result["backtest"] = tells_us_something(shelf)

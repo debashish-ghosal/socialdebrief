@@ -20,7 +20,7 @@ def explain(library: dict, platform: Platform, pid: str) -> dict:
     measured = measure.build(library, platform)
     row = measured.find(pid)
     result = {"measure": measured.name, "formula": measured.formula, "basis": measured.basis,
-              "post": numbers(row) if row else None, "unusual": [], "guesses": [], "summary": None,
+              "post": numbers(row, measured.goal) if row else None, "unusual": [], "guesses": [], "summary": None,
               "caution": "One post never proves a lesson. These are guesses, not causes."}
     if row is None:
         result["summary"] = "There are no results for this post yet."

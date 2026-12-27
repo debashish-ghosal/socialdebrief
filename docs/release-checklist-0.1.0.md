@@ -20,7 +20,7 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 ## Quality
 - [x] All tests pass on macOS
 - [ ] All tests pass on Windows and Linux. **Blocked:** GitHub won't start them until the account's billing is fixed
-- [x] Skills pass live in Claude Code: ten questions, using made-up data
+- [x] Skills pass live in Claude Code: eleven questions, using made-up data
 - [ ] Skills tried in Codex, Cursor and Gemini CLI. Until then they are listed as untested
 - [x] Page works by keyboard, in light, dark and high contrast, and in a narrow window
 - [ ] Page tried with a real screen reader

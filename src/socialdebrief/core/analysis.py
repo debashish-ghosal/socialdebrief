@@ -34,6 +34,7 @@ def report(library: dict, platform: Platform, goal: str | None = None) -> dict:
     return {
         "goal": measured.goal, "measure": measured.name, "formula": measured.formula,
         "typical_value": measured.typical_value(),
+        "typical_value_text": value_text(measured.typical_value(), measured.goal),
         "posts_compared": sum(r.relative is not None for r in measured.rows),
         "too_new": [r.id for r in measured.too_new], "basis": measured.basis,
         "comparison": "Each post is compared with your typical post from around the same time.",
@@ -158,18 +159,21 @@ def rankings(library: dict, platform: Platform, goal: str | None = None, show: i
     return {
         "measure": measured.name, "formula": measured.formula, "posts_compared": len(rows),
         "typical_value": measured.typical_value(), "problem": measured.problem,
-        "best": [numbers(r) for r in rows[:count]],
-        "weakest": None if measured.top_only else [numbers(r) for r in rows[::-1][:count]],
+        "best": [numbers(r, measured.goal) for r in rows[:count]],
+        "weakest": None if measured.top_only else [numbers(r, measured.goal) for r in rows[::-1][:count]],
     }
 
 
-def numbers(row: Row) -> dict:
-    """One post's figures. Never includes its text."""
+def numbers(row: Row, goal: str) -> dict:
+    """One post's figures, raw and ready to show. Never includes its text."""
     def tidy(value: float | None, places: int) -> float | None:
         return None if value is None else round(value, places)
     return {"id": row.id, "day": row.post["day"], "age_days": row.age, "too_new": row.too_new,
             "impressions": row.impressions, "value": tidy(row.value, 6),
-            "times_typical": tidy(row.relative, 3), "reach_times_typical": tidy(row.reach, 3)}
+            "times_typical": tidy(row.relative, 3), "reach_times_typical": tidy(row.reach, 3),
+            "value_text": value_text(row.value, goal),
+            "times_text": times(row.relative) if row.relative is not None else None,
+            "reach_times_text": times(row.reach) if row.reach is not None else None}
 
 
 def myths(report_: dict, platform: Platform) -> list[dict]:

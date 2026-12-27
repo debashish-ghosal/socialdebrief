@@ -16,7 +16,7 @@ Tag from the words alone. **Never look at results before or while tagging**, and
 Confirmed tags stay until the user changes them. When new posts arrive, repeat the steps with the same tag names. Then use the socialdebrief-whats-working skill for the results.
 
 ## Rules for every answer
-- Run `socialdebrief` with `--json` and take every number from its output. Never calculate, estimate or round differently.
+- Run `socialdebrief` with `--json` and take every number from its output. Where a number has a version ending in `_text`, use that one. Never calculate, estimate or round differently.
 - Name the posts behind each claim, by date and ID. No posts, no claim.
 - "Nothing clear" and "Not enough posts" are real answers. Say them plainly.
 - A pattern is not proof of a cause. Never write "because", "proven" or "the algorithm wants".

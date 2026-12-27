@@ -36,7 +36,6 @@ def build(library: dict, platform: Platform) -> dict:
     summary = instant.build(library, platform)
     changed = changes.build(library, platform, report)
     waiting = playbook.suggestions(library, report, changed["exported"])
-    report["typical_value_text"] = analysis.value_text(report["typical_value"], measured.goal)
     return {
         "stories": stories.build(measured, report, summary, text=True),
         "tiles": insights.tiles(library, platform, measured, report, summary, waiting),
