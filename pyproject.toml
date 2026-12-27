@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "signalpost"
-version = "0.1.0.dev0"
+name = "posthindsight"
+dynamic = ["version"]
 description = "Learn what works in your own LinkedIn posts, on your own computer."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,13 +14,21 @@ authors = [{ name = "Debashish Ghosal" }]
 dependencies = []
 
 [project.scripts]
-signalpost = "signalpost.cli:main"
+posthindsight = "posthindsight.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]
 
+[tool.hatch.version]
+path = "src/posthindsight/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+# Listed one by one, because the build follows the .claude and .agents links to the skills first
+# and then leaves the real folder out.
+only-include = ["src", "CHANGELOG.md", "LICENSE", "README.md"]
+
 [tool.hatch.build.targets.wheel]
-packages = ["src/signalpost"]
+packages = ["src/posthindsight"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

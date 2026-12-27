@@ -3,14 +3,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from signalpost.platforms.linkedin import demo
+from posthindsight.platforms.linkedin import demo
 
 
 @pytest.fixture(autouse=True)
 def private_home(tmp_path_factory, monkeypatch):
     """Every test uses a throwaway folder, never the developer's own data."""
-    home = tmp_path_factory.mktemp("home") / "signalpost"
-    monkeypatch.setenv("SIGNALPOST_HOME", str(home))
+    home = tmp_path_factory.mktemp("home") / "posthindsight"
+    monkeypatch.setenv("POSTHINDSIGHT_HOME", str(home))
     return home
 
 
@@ -23,7 +23,7 @@ def no_network(monkeypatch, request):
     local = request.node.get_closest_marker("local_page") is not None
 
     def refuse(*args, **kwargs):
-        raise AssertionError("SignalPost tried to use the network")
+        raise AssertionError("PostHindsight tried to use the network")
 
     def only_here(real):
         return lambda self, address, *rest: (
@@ -81,7 +81,7 @@ def run(capsys):
     """Run the command and return its exit code and parsed JSON."""
     import json
 
-    from signalpost.cli import main
+    from posthindsight.cli import main
 
     def go(*args):
         code = main([*map(str, args), "--json"])
@@ -91,5 +91,5 @@ def run(capsys):
 
 @pytest.fixture
 def library():
-    from signalpost.core import store
+    from posthindsight.core import store
     return lambda account="default": store.read("linkedin", account)

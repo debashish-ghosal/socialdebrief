@@ -1,23 +1,23 @@
 # Security
 
-People will trust SignalPost with private data, so reports are welcome even at the planning stage.
+People will trust PostHindsight with private data, so reports are welcome even at the planning stage.
 
 ## Report a problem
 
 **Please don't open a public issue.** Use the repo's **Security** tab and choose **Report a vulnerability**.
 
-Include what could go wrong and how to repeat it, using made-up data only. SignalPost is maintained by volunteers. We aim to reply within a week, but can't guarantee it.
+Include what could go wrong and how to repeat it, using made-up data only. PostHindsight is maintained by volunteers. We aim to reply within a week, but can't guarantee it.
 
 ## What counts
 
-- Any network call made by SignalPost
+- Any network call made by PostHindsight
 - Another website, device or user reaching the local page or stored data
-- Opening files SignalPost promises not to open, such as messages or connections
+- Opening files PostHindsight promises not to open, such as messages or connections
 - Post text that runs as code, or that gives instructions to the user's AI tool
 - Harmful ZIP, CSV or Excel files
 - Private data in a `doctor` report, a year in review card or this repo
 
-## What SignalPost can't control
+## What PostHindsight can't control
 
 Your AI tool sends what it reads to its provider. Check that provider's privacy terms, or use a local model.
 

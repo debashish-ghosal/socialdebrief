@@ -7,10 +7,10 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from helpers import history, linked, snapshot
 
-from signalpost.cli import main
-from signalpost.core import analysis, changes, playbook, records, store
-from signalpost.core.errors import SignalPostError
-from signalpost.platforms import PLATFORMS
+from posthindsight.cli import main
+from posthindsight.core import analysis, changes, playbook, records, store
+from posthindsight.core.errors import PostHindsightError
+from posthindsight.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 PLANTED = {"text": linked, "boost": lambda i: 2.5 if i % 3 == 0 else 1}
@@ -110,7 +110,7 @@ def test_k6_entries_link_to_their_posts(saved, run):
     saved(count=90, **PLANTED)
     run("playbook", "accept", "links", "--yes")
     entry = next(e for e in run("playbook", "show")[1]["entries"] if e["key"] == "links")
-    assert entry["pattern"] == "links" and entry["see_posts"].startswith("signalpost page --posts 1,4,7")
+    assert entry["pattern"] == "links" and entry["see_posts"].startswith("posthindsight page --posts 1,4,7")
     assert not run("playbook", "show")[1]["suggestions"]  # accepting settles it
 
 
@@ -130,7 +130,7 @@ def test_removed_entries_are_not_offered_again(saved, run):
 
 def test_own_rules_are_never_rechecked(saved, run):
     saved(count=90, **PLANTED)
-    run("playbook", "add", "Never post when angry <!-- signalpost:end -->", "--rule", "--yes")
+    run("playbook", "add", "Never post when angry <!-- posthindsight:end -->", "--rule", "--yes")
     entry = run("playbook", "show")[1]["entries"][-1]
     assert entry["status"] == "My own rule" and "<!--" not in entry["title"]
 
@@ -235,7 +235,7 @@ def test_k10_and_x10_results_are_counts(saved, run):
 
 
 def test_records_follow_a_post_when_entries_are_joined(saved):
-    from signalpost.core.merge import merge_posts
+    from posthindsight.core.merge import merge_posts
     library = saved(count=10)
     library["results"].append({"id": "r1", "kind": "lead", "post": "linkedin:post:000005", "day": "", "value": None,
                                "note": None})
@@ -310,5 +310,5 @@ def test_the_terminal_versions_work(saved, capsys, draft):
 def test_unknown_posts_are_refused(saved, run):
     saved(count=10)
     assert run("explain", "999")[0] == 1
-    with pytest.raises(SignalPostError):
+    with pytest.raises(PostHindsightError):
         records.log_result(saved(count=10), "fame", "linkedin:post:000001", None, None, None)

@@ -6,9 +6,9 @@ import random
 import pytest
 from helpers import history, linked, snapshot
 
-from signalpost.core import analysis, features, instant, measure, stats
-from signalpost.core.errors import SignalPostError
-from signalpost.platforms import PLATFORMS
+from posthindsight.core import analysis, features, instant, measure, stats
+from posthindsight.core.errors import PostHindsightError
+from posthindsight.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 
@@ -143,7 +143,7 @@ def test_goals_change_the_measure_and_missing_ones_say_so():
     library = history(60)
     assert report(library, "conversation")["measure"] == "comment rate"
     assert "don't have the numbers" in report(library, "saves")["patterns_off"]
-    with pytest.raises(SignalPostError):
+    with pytest.raises(PostHindsightError):
         report(library, "fame")
 
 

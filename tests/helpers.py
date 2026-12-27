@@ -4,7 +4,7 @@ import random
 from datetime import date, timedelta
 from math import exp
 
-from signalpost.core import store
+from posthindsight.core import store
 
 START = date(2025, 1, 6)
 

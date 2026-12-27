@@ -1,5 +1,5 @@
 name: Bug or mistake
-description: Something is wrong in SignalPost or its docs
+description: Something is wrong in PostHindsight or its docs
 title: "[Bug] "
 labels: [bug]
 body:
@@ -27,7 +27,7 @@ body:
     id: setup
     attributes:
       label: Your setup
-      description: SignalPost version, operating system and AI tool, if they matter.
+      description: PostHindsight version, operating system and AI tool, if they matter.
   - type: checkboxes
     id: private
     attributes:

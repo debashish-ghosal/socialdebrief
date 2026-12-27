@@ -8,8 +8,8 @@ from datetime import timedelta
 
 import pytest
 
-from signalpost.core import files, store
-from signalpost.platforms.linkedin import clean_text, demo
+from posthindsight.core import files, store
+from posthindsight.platforms.linkedin import clean_text, demo
 
 DAY = ("--exported", "2026-05-31")
 

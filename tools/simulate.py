@@ -15,7 +15,7 @@ from pathlib import Path
 from statistics import median
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-from signalpost.core import stats  # noqa: E402
+from posthindsight.core import stats  # noqa: E402
 
 SHUFFLES = 1_000  # fewer than the product's 10,000, which only adds a little noise
 SPREADS = (1.1, 0.7)

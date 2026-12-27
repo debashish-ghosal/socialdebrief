@@ -1,6 +1,6 @@
 # Code of Conduct
 
-SignalPost should be a friendly place for everyone, whatever their background, identity or experience.
+PostHindsight should be a friendly place for everyone, whatever their background, identity or experience.
 
 ## Expected
 
@@ -14,7 +14,7 @@ SignalPost should be a friendly place for everyone, whatever their background, i
 - Harassment, insults or personal attacks
 - Sexualised language or images
 - Sharing someone's private information, including their posts, metrics or contacts, without permission
-- Using SignalPost's spaces to mock another person's posts or results
+- Using PostHindsight's spaces to mock another person's posts or results
 
 ## Reporting
 

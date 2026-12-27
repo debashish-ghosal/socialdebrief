@@ -1,6 +1,6 @@
 # Learnings
 
-What building SignalPost has taught us so far. Newest facts about LinkedIn come first, because they can change the plan.
+What building PostHindsight has taught us so far. Newest facts about LinkedIn come first, because they can change the plan.
 
 ## Expected and not expected
 
@@ -35,8 +35,8 @@ What building SignalPost has taught us so far. Newest facts about LinkedIn come 
 ### The December 20, 2026 change cuts connection details, not posts
 *Checked 2026-12-26.*
 
-- LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. SignalPost never opens the connections file.
-- The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where SignalPost gets post text.
+- LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. PostHindsight never opens the connections file.
+- The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where PostHindsight gets post text.
 - **Not confirmed:** we haven't seen an archive requested after December 20. [One guide](https://www.fluxgraph.app/blog/how-to-export-linkedin-posts) says some people report the posts file is missing, and that its author found it renamed `Shares_<member-id>.csv` in a second ZIP.
 - **What to do:** request only the posts category, or the larger download, and look for that file. Until someone does, treat the archive as at risk.
 
@@ -52,6 +52,20 @@ We used files and datasets that people had already put on the internet:
 - **Limits:** the matching and variation results each rest on one person, and none of these files is a current export.
 - **Care:** the 998-post dataset has no licence, so we don't copy it, quote it or use it in tests. All test files in this repo are made up.
 
+### What real posts showed us
+On 2026-12-26 we ran everything on the public data we could find: 991 usable posts from the dataset above, and 16 public archives.
+
+| We found | What we did |
+|---|---|
+| A post with 148 impressions and thousands of reactions, giving a "3,021.6% engagement rate". It was our top insight | Impression counts lower than the reactions are now treated as missing |
+| Zero impressions on posts from 2015 | Also treated as missing |
+| "Tell it again" suggested a post from 2022 | Posts from the last year now come first |
+| An opening line that was only a hashtag | We now show the first line that says something |
+| No clear patterns in 991 posts | Correct, and useful: five common writing choices made no big difference, so the page now says so |
+| One archive with an unusual file name was refused | Any file name with "shares" in it is now accepted |
+
+**The lesson:** demo data only contains the problems we thought of. Real posts broke the top insight in one minute.
+
 ### No more real files are available to us for now
 - The project owner has no more exports to load, so the real-data checks moved into the field test.
 - The spreadsheet loader matters more as a result. It is the only source of post text that doesn't depend on LinkedIn's archive.
@@ -59,6 +73,11 @@ We used files and datasets that people had already put on the internet:
 ### Metrics and text can be joined by time
 - LinkedIn's files can give the same post different IDs. Each ID also stores the time it was made, and that is how the 52 posts above were matched.
 - LinkedIn doesn't document this, and it hasn't been checked on current exports. See section 10 of the [PRD](PRD.md).
+
+## Naming
+
+- **Search for the name before building the brand.** We designed a logo and pushed a repo as SignalPost, then found [another LinkedIn tool](https://signalpost.ai/) with that name that also works with Claude. A two-minute search on day one would have caught it.
+- **Check live websites, not only package names.** WhatLanded was free on PyPI, npm and GitHub, but whatlanded.com is a live tool that shows which moments in a video land.
 
 ## Statistics
 
@@ -83,4 +102,5 @@ We used files and datasets that people had already put on the internet:
 - **Look at the page as well as the tests.** The tests passed while the page showed the wrong number above, and while the playbook showed `[object HTMLElement]`.
 - **Check that a screenshot shows the right thing.** One batch captured an empty browser tab, because the command that opens the page had failed.
 - **Passing on macOS says nothing about Windows or Linux.** GitHub hasn't been able to start the automated tests, because of a billing problem on the account.
-- **Written skills are not tested skills.** The automated checks cover their wording. None has been tried in a live AI tool.
+- **Install the package before calling it done.** The first clean install found two bugs that would have broken the release. The program crashed on Python 3.11, and the package contained no skills. All tests had passed, because they ran from the source folder on a newer Python.
+- **Run skills live.** In ten live tests every question reached the right skill, every number traced back to the program, and a planted instruction was ignored. They also showed the AI struggling with temporary files, so drafts are now passed straight in.

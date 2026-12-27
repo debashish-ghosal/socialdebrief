@@ -10,9 +10,9 @@ from urllib.parse import urlsplit
 import pytest
 from helpers import history, linked
 
-from signalpost import server
-from signalpost.core import analysis, page, playbook, store
-from signalpost.platforms import PLATFORMS
+from posthindsight import server
+from posthindsight.core import analysis, page, playbook, store
+from posthindsight.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 WEB = Path(server.__file__).parent / "web"
@@ -63,7 +63,7 @@ def test_x2_the_token_works_once(site):
     assert site(path)[0].status == 403
     for path in ("/", "/linkedin/default/data.json", "/linkedin/default/posts", "/assets/app.js"):
         assert site(path)[0].status == 403
-        assert site(path, f"signalpost_{site.server.port}=wrong")[0].status == 403
+        assert site(path, f"posthindsight_{site.server.port}=wrong")[0].status == 403
 
 
 def test_a_token_never_redirects_elsewhere(site):

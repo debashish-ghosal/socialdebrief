@@ -1,5 +1,5 @@
 # Real user data must never be committed
-.signalpost/
+.posthindsight/
 /input/
 /output/
 /exports/

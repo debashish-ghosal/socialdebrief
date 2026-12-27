@@ -19,4 +19,4 @@ body:
     id: data
     attributes:
       label: Which data would it need?
-      description: SignalPost only uses files people export themselves. It never scrapes.
+      description: PostHindsight only uses files people export themselves. It never scrapes.

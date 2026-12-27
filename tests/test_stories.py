@@ -3,10 +3,10 @@
 import json
 
 import pytest
-from helpers import history
+from helpers import history, linked
 
-from signalpost.core import analysis, instant, measure, stories
-from signalpost.platforms import PLATFORMS
+from posthindsight.core import analysis, instant, measure, stories
+from posthindsight.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 
@@ -83,9 +83,33 @@ def test_post_text_is_left_out_unless_allowed(text):
 
 
 def test_the_ai_and_the_page_tell_the_same_stories(run):
-    from signalpost.core import page, store
+    from posthindsight.core import page, store
     run("demo")
     run("settings", "--account", "demo", "--text", "yes")
     code, out = run("findings", "--account", "demo")
     assert code == 0 and out["stories"] == page.build(store.read("linkedin", "demo"), LINKEDIN)["stories"]
     assert len(out["stories"]) >= 4
+
+
+def test_impossible_and_empty_counts_are_left_out():
+    """A public file had a post with 148 impressions and thousands of reactions: a 3,021.6% rate."""
+    library = history(40)
+    posts = list(library["posts"].values())
+    posts[5]["snapshots"][0]["metrics"] |= {"impressions": 148, "reactions": 4400}
+    posts[6]["snapshots"][0]["metrics"] |= {"impressions": 0, "reactions": 0}
+    measured, first = measure.build(library, LINKEDIN), instant.build(library, LINKEDIN)
+    rows = {r.id: r for r in measured.rows}
+    for number in (6, 7):
+        assert rows[f"linkedin:post:{number:06d}"].value is None and rows[f"linkedin:post:{number:06d}"].impressions is None
+    assert first["posts_without_impressions"] == 2 and all(r["impressions"] for r in first["weakest"])
+
+
+def test_an_opening_says_something():
+    from posthindsight.core.view import opening
+    assert opening("#jobs, #tips\nhttps://example.com\nI failed the interview.") == "I failed the interview."
+    assert opening("#jobs") == "#jobs" and opening("") is None
+
+
+def test_choices_that_make_no_difference_are_named():
+    story = told(history(600, spread=0.3, text=lambda i: linked(i, 2), every=1)).get("calm")
+    assert story and "Links in the text" in story["detail"] and "Format" not in story["detail"]
