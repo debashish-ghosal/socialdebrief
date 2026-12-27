@@ -22,11 +22,11 @@
 > [!NOTE]
 > **This is the first release, 0.1.0.** So far it has been tested on macOS, with made-up posts and public data. The skills work with Claude Code in this version. Windows and Linux are untested, and so is matching a current LinkedIn archive to current metrics. If you try it, please [tell us how it went](SUPPORT.md), without sharing your data.
 
-You've probably been told to post on Tuesdays and never use links. That may be true for someone else's account and wrong for yours.
+You've probably been told to never use links and never post on a weekend. That may be true for someone else's account and wrong for yours.
 
-SocialDebrief checks it against the posts you export from LinkedIn. A small program on your computer does the math, and the AI tool you already use explains the result. When you don't have enough posts to tell, it says so.
+SocialDebrief checks it against the posts you export from LinkedIn. A small program on your computer does the math, and you can ask Claude Code to explain the result. When you don't have enough posts to tell, it says so.
 
-It works best with about 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks, but many patterns will say "not enough posts".
+A pattern needs at least 8 posts on each side, such as 8 with links and 8 without. As a rough guide, aim for 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks, but many patterns will say "not enough posts".
 
 ## Install
 
@@ -62,7 +62,7 @@ The [user guide](docs/how-to-use.md) covers loading your own posts.
 | "Check this draft" | Similar posts you've written, how they did and specific edits |
 | "Do links hurt me?" | Popular advice, tested on your own posts |
 | "Why did this post take off?" | What was unusual about it, with possible reasons marked as guesses |
-| "What changed this month?" | Five lines on what's new since your last export |
+| "What changed this month?" | Up to five lines on what's new since your last export |
 | "Show my metrics" | A dashboard on `localhost`. Click any insight to see the posts behind it |
 
 ## How it works
@@ -76,7 +76,7 @@ flowchart LR
     E -->|next export| B
 ```
 
-1. [Install it](#install), then run `socialdebrief init --tool claude` to add the skills to Claude Code. Or clone this repo and open it there.
+1. [Install it](#install), then run `socialdebrief init --tool claude` to add the skills to Claude Code. If you open a clone of this repo in Claude Code, the skills are already there, but you still need to install the program.
 2. Point to your data: "My LinkedIn export is in `~/Downloads/linkedin`."
 3. Ask anything in the table above.
 4. Keep what you learn. Each new export rechecks your playbook.
@@ -96,13 +96,13 @@ What stands out in your own posts, how sure it is and what to try next.
 Works from your first post. Once you have a history, it also shows how similar posts did.
 
 ### What changed
-Each new export starts with a five-line summary. A calendar reminder can prompt you every month.
+Each new export starts with a summary of up to five lines. A calendar reminder can prompt you every month.
 
 ### Why did this post stand out?
 Lists what was unusual about a hit or a flop, with possible reasons marked as guesses.
 
 ### Myth check
-Test popular advice against your own history.
+Test popular advice against your own history. It also names the advice your files can't test.
 
 ### Start with one file
 A metrics file is enough. See your best posts and quiet winners while the rest of your data is on its way.
@@ -111,13 +111,13 @@ A metrics file is enough. See your best posts and quiet winners while the rest o
 <td width="50%" valign="top">
 
 ### My playbook
-A plain file of what works for you, built from tested results. Any AI tool can use it when you write.
+A plain file of what works for you, built from tested results and your own rules. Claude Code can use it when you write.
 
 ### Bring your own spreadsheet
 Already track your posts? Load that file instead.
 
 ### `socialdebrief doctor`
-Report a file that won't load without sharing personal data.
+Describes a file that won't load without revealing what's in it, so you can report it.
 
 ### Call your shot
 Guess how a post will do before you publish it, then see how often you were right.
@@ -141,7 +141,8 @@ Note the leads, sales or invitations that came from a post.
 - SocialDebrief sends nothing. It has no server, signup or tracking, and it doesn't scrape LinkedIn.
 - It never opens your messages, connections or contacts.
 - **Your AI tool is separate.** Whatever it reads goes to its provider, which can include your numbers and post text.
-- You choose how much to share. Numbers-only mode leaves out the text of your past posts. A local model keeps everything on your computer.
+- You choose how much to share. In numbers-only mode, SocialDebrief leaves out the text of your past posts. The skills tell your AI tool not to open your export files, but SocialDebrief can't enforce that.
+- The dashboard and commands work without any AI tool.
 
 ## Docs
 

@@ -87,7 +87,7 @@ The program does all the math. An AI tool only explains the results. The exact r
 - Explain LinkedIn's ranking, which nobody outside LinkedIn fully knows.
 - Post for you, scrape LinkedIn or log in to it.
 
-It works best with about 80 posts or more. With fewer, expect "not enough posts" often. A pattern needs at least 8 posts on each side to be tested, and at least 15 on each side to be called Likely.
+As a rough guide, aim for 80 posts or more. With fewer, expect "not enough posts" often. A pattern needs at least 8 posts on each side to be tested, and at least 15 on each side to be called Likely.
 
 ## Your privacy
 - SocialDebrief sends nothing over the internet.

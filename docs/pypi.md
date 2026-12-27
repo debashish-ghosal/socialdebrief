@@ -26,7 +26,7 @@ socialdebrief load ~/Downloads/linkedin  # a file, folder or ZIP
 socialdebrief page                       # open your dashboard
 ```
 
-It works best with about 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks.
+As a rough guide, aim for 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks.
 
 ## Ask Claude Code
 

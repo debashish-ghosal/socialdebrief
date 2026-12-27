@@ -198,6 +198,7 @@ The demo data had none of these, because it only contains problems we thought of
 - Edit for tone at the end, with tools and by reading. The docs had no long dashes, but they were full of bold labels, "X, not Y" lines and short slogans that closed a section. The skills repeated one of those slogans seven times.
 - Answer the reader's questions in order: what is it for, what do I put in, what do I get, how do I use it.
 - Recheck every user doc after the last code change. The program had a new warning and a new next step that the guide didn't mention, and the README sent people to a support page with nowhere to report how it went.
+- Check the README against the released program, claim by claim. Ours opened with advice about Tuesdays, which the program can't test, and it promised more than the program does in a few other places.
 - Rerun the sample report and compare it line by line. It still matched.
 
 ## Naming

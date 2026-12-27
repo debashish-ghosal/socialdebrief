@@ -54,7 +54,7 @@ If you don't see **Show all posts**, use the main **Export** button.
 
 LinkedIn changed its archive on December 20, 2026, and we haven't seen a larger one since. If yours has no posts file, load a spreadsheet with your post text and numbers instead. After loading an archive, open a few posts and check that the text and the numbers belong together.
 
-It works best with about 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks, but many patterns will say "not enough posts".
+As a rough guide, aim for 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks, but many patterns will say "not enough posts".
 
 You can start with the metrics and add the text later. `socialdebrief guide` shows these steps too.
 
