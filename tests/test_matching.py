@@ -1,6 +1,6 @@
 """PRD section 8.2."""
 
-from posthindsight.platforms.linkedin import demo
+from didthatland.platforms.linkedin import demo
 
 DAY = ("--exported", "2026-05-31")
 
@@ -108,14 +108,14 @@ def test_two_kinds_of_id_in_one_file_never_merge(tmp_path, made, run, library):
 
 
 def test_m3_and_m4_metrics_work_without_text(tmp_path, made, run):
-    from posthindsight.cli import main
+    from didthatland.cli import main
     out = load(run, tmp_path, "a.xlsx", made().metrics(), *DAY)
     assert out["match"]["posts_with_metrics"] == 12 and out["match"]["matched_to_text"] == 0
     assert main(["summary"]) == 0
 
 
 def test_m4_says_what_needs_text(tmp_path, made, run, capsys):
-    from posthindsight.cli import main
+    from didthatland.cli import main
     load(run, tmp_path, "a.xlsx", made().metrics(), *DAY)
     main(["summary"])
     assert "Topics, openings and draft checks need it" in capsys.readouterr().out

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-PostHindsight should be a friendly place for everyone, whatever their background, identity or experience.
+DidThatLand should be a friendly place for everyone, whatever their background, identity or experience.
 
 ## Expected
 
@@ -14,7 +14,7 @@ PostHindsight should be a friendly place for everyone, whatever their background
 - Harassment, insults or personal attacks
 - Sexualised language or images
 - Sharing someone's private information, including their posts, metrics or contacts, without permission
-- Using PostHindsight's spaces to mock another person's posts or results
+- Using DidThatLand's spaces to mock another person's posts or results
 
 ## Reporting
 

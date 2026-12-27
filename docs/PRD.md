@@ -1,4 +1,4 @@
-# PRD: PostHindsight
+# PRD: DidThatLand
 
 **Status:** Draft for owner review
 **Version:** 0.6 (covers product release 0.1.0)
@@ -34,7 +34,7 @@
 
 ## 1. Summary
 
-PostHindsight helps people who post on social platforms learn what works for them, using their own data on their own computer. LinkedIn comes first.
+DidThatLand helps people who post on social platforms learn what works for them, using their own data on their own computer. LinkedIn comes first.
 
 The user installs it, points it at their export and talks to the AI tool they already use. A local program calculates every number. Skills tell the AI how to explain those numbers and check drafts. A `localhost` page shows the metrics. What the user learns is kept in **My playbook**, a local file that gets better with each export.
 
@@ -65,12 +65,12 @@ The user installs it, points it at their export and talks to the AI tool they al
 ## 4. User experience
 
 ### Step 1: Install
-- **Package:** `pipx install posthindsight`, then `posthindsight init` adds the skills to the user's AI tool and shows what it will change first.
+- **Package:** `pipx install didthatland`, then `didthatland init` adds the skills to the user's AI tool and shows what it will change first.
 - **Repo:** clone it and open the folder in the AI tool.
-- **Demo:** `posthindsight demo` runs everything on made-up data, so people see the result before their export arrives.
+- **Demo:** `didthatland demo` runs everything on made-up data, so people see the result before their export arrives.
 
 ### Step 2: Point to the data
-The user says, "My LinkedIn data is in `~/Downloads/linkedin`." PostHindsight recognises the files, reads only the ones it needs and reports back:
+The user says, "My LinkedIn data is in `~/Downloads/linkedin`." DidThatLand recognises the files, reads only the ones it needs and reports back:
 
 > 84 posts, March to December. 79 matched to their text. Saves missing on 12. 3 posts are under 7 days old, so they are shown but left out of comparisons.
 
@@ -90,10 +90,10 @@ The user asks in plain words. The skill asks the program for numbers, then expla
 "Show my metrics" opens a page on `localhost`. The page and the AI read the same saved results, so their numbers match. The AI can open the page at the exact posts behind a claim.
 
 ### Step 5: Come back
-An optional calendar reminder prompts a monthly export. PostHindsight merges the new file with the old one, then opens with **what changed**: new posts, the biggest surprise, settled guesses and suggested playbook updates. Guided tests follow in v0.2.
+An optional calendar reminder prompts a monthly export. DidThatLand merges the new file with the old one, then opens with **what changed**: new posts, the biggest surprise, settled guesses and suggested playbook updates. Guided tests follow in v0.2.
 
 ### Without a local AI tool
-The user runs `posthindsight summary` and pastes the result, with the prompt, into any chat. The page still works. The AI can't open it for them.
+The user runs `didthatland summary` and pastes the result, with the prompt, into any chat. The page still works. The AI can't open it for them.
 
 ## 5. Use cases
 
@@ -113,17 +113,17 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | J7. Try one change | From v0.2 | Knows the odds before starting a test | U19 to U21 | Still v0.2, because short tests rarely settle anything |
 
 ### Getting started
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U1 | See it work before exporting anything | Runs the demo on labelled, made-up data | 0.1 |
 | U2 | Know which files to download | Gives export steps, including pressing "Load more" first | 0.1 |
 | U41 | Use a spreadsheet they already keep | Loads any CSV or Excel file that has post text and metrics together | 0.1 |
-| U42 | Get help when a file won't load | `posthindsight doctor` writes a report on the file's layout, without personal data | 0.1 |
+| U42 | Get help when a file won't load | `didthatland doctor` writes a report on the file's layout, without personal data | 0.1 |
 | U43 | Get value before the archive arrives | **Instant start:** one metrics file shows best, weakest and quiet winner posts | 0.1 |
 | U3 | Know if their data is good enough | Reports posts found, match rate, gaps and which answers they affect | 0.1 |
 
 ### Understanding results
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U4 | Know what is working | Up to three findings, each with posts, counts and a label | 0.1 |
 | U5 | See their best and weakest posts | Ranks posts against the user's own typical post, by a chosen metric | 0.1 |
@@ -139,7 +139,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | U13 | See which topics and openings land | The AI suggests tags without seeing results. The user confirms them, then the program tests them | 0.1 |
 
 ### Writing the next post
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U14 | Check a draft before posting | Shows similar past posts, how they did and up to three specific edits | 0.1 |
 | U40 | Sound like themselves | **Voice check:** shows where a draft drifts from how they normally write | 0.2 |
@@ -150,7 +150,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | U18 | Avoid repeating themselves | Warns when a draft is very close to a recent post | 0.2 |
 
 ### Testing and improving
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U19 | Know what to try next | Proposes one change, the posts needed and what result would count, before the test starts | 0.2 |
 | U20 | Know if a change helped | Reads the next export and answers yes, no or too early | 0.2 |
@@ -158,7 +158,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | U22 | Do a monthly or quarterly review | Writes a one-page local report with findings, tests and changes | 0.2 |
 
 ### Learning over time
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U31 | Keep what they have learned | **My playbook:** a local file of what is supported, not supported and untested for them | 0.1 |
 | U44 | See what is new since last time | **What changed:** a five-line summary after each export | 0.1 |
@@ -172,16 +172,16 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | U37 | Look back on their year | **Honest year in review:** a card with best posts, a myth tested and a lesson learned | 0.2 |
 
 ### Keeping control of data
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U23 | Know what the AI will see | Explains what will be read, and asks before using post text the first time | 0.1 |
 | U24 | Use only numbers with the AI | Numbers-only mode leaves out the text of all past posts | 0.1 |
 | U25 | Keep their history | Merges repeat exports, because the Excel export only reaches back 365 days | 0.1 |
-| U26 | Delete everything | `posthindsight purge` removes stored data and leaves the original files alone | 0.1 |
+| U26 | Delete everything | `didthatland purge` removes stored data and leaves the original files alone | 0.1 |
 | U27 | Share results safely | Exports a report with post text and exact numbers hidden if wanted | Later |
 
 ### Growing
-| ID | The user wants to | What PostHindsight does | Release |
+| ID | The user wants to | What DidThatLand does | Release |
 |---|---|---|---|
 | U28 | Add another platform, such as Facebook | Loads it into its own namespace | Later |
 | U29 | Compare one idea across platforms | Shows how each version did against that platform's own typical post, never raw numbers side by side | Later |
@@ -209,7 +209,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 - **Loader** for the LinkedIn posts CSV, analytics Excel file and archive
 - **Spreadsheet loader** for any CSV or Excel file with post text and metrics together
 - **Matching** of metrics to post text, with a visible match rate
-- **`posthindsight doctor`** for files that won't load
+- **`didthatland doctor`** for files that won't load
 - **History:** repeat exports are merged, keeping each dated result
 - **Goal setting, numbers-only mode, demo and purge**
 - **Platform namespaces**, with LinkedIn as the only platform
@@ -219,13 +219,13 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 
 | Skill | What it does | Use cases |
 |---|---|---|
-| `posthindsight-whats-working` | Findings, best and weakest posts, quiet winners, what changed and myth check | U4 to U7, U9 to U11, U34, U43, U44 |
-| `posthindsight-check-draft` | Basic checks, similar past posts, playbook lessons and specific edits | U14, U45 |
-| `posthindsight-explain-post` | Compares one post with the user's typical post | U8 |
-| `posthindsight-tag-posts` | Suggests topics and opening styles for the user to confirm | U13 |
-| `posthindsight-playbook` | Shows, updates and explains the playbook | U31, U32, U46 |
-| `posthindsight-call-shot` | Records a guess before posting and settles it later | U33 |
-| `posthindsight-log-result` | Records a lead, sale, invitation or message | U35 |
+| `didthatland-whats-working` | Findings, best and weakest posts, quiet winners, what changed and myth check | U4 to U7, U9 to U11, U34, U43, U44 |
+| `didthatland-check-draft` | Basic checks, similar past posts, playbook lessons and specific edits | U14, U45 |
+| `didthatland-explain-post` | Compares one post with the user's typical post | U8 |
+| `didthatland-tag-posts` | Suggests topics and opening styles for the user to confirm | U13 |
+| `didthatland-playbook` | Shows, updates and explains the playbook | U31, U32, U46 |
+| `didthatland-call-shot` | Records a guess before posting and settles it later | U33 |
+| `didthatland-log-result` | Records a lead, sale, invitation or message | U35 |
 
 **Page:** a dashboard with six tabs, running from broad to specific: Overview, Trends, Patterns, Advice check, Posts and Playbook. Each tab puts the headline first and more detail further down.
 - **Overview** opens with the user's biggest insight in one sentence, the evidence and what to try next. Then come typical numbers, more insights, a map of every post by reach and response, and what changed. Everything opens the posts behind it
@@ -255,7 +255,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 - May suggest adding one to the playbook as Untested. One post never proves a lesson
 
 #### Calendar reminder
-- `posthindsight remind` makes a monthly reminder file that the user opens in their own calendar app
+- `didthatland remind` makes a monthly reminder file that the user opens in their own calendar app
 - Off unless asked for. It says only "Export your posts", with no personal data and no network use
 
 #### My playbook
@@ -275,7 +275,7 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 - The overall score always shows the number of guesses. Below 20, it says "too early to judge"
 
 #### Myth check
-- Part of `posthindsight-whats-working`, not a separate skill
+- Part of `didthatland-whats-working`, not a separate skill
 - Covers only advice that the exports can test: links in the text, a question at the end, post length, hashtag count and weekday
 - Says plainly when advice can't be tested, such as "the first hour decides everything"
 - Uses the same tests and labels as Patterns, so the two never disagree
@@ -291,28 +291,28 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 - Otherwise it uses lifetime totals and says so. Occasional exporters will mostly see lifetime totals
 
 #### Spreadsheet loader
-- The user names the file. PostHindsight suggests which column is which, and the user confirms
+- The user names the file. DidThatLand suggests which column is which, and the user confirms
 - It needs a date, an impressions column and at least one engagement column. Text is optional but recommended
 - The column choices are saved, so the next load needs no setup
 - Posts already loaded from LinkedIn's files are matched, not duplicated
 - **Why it matters:** it avoids the matching problem and is the fallback if LinkedIn's files can't be joined
 
-#### `posthindsight doctor`
+#### `didthatland doctor`
 - Reports the file type, sheet names, column names, row count, detected date style and the step that failed
 - Never includes cell values, post text, links, names, file paths or file names
 - Shows the whole report before saving it. The user decides whether to attach it to a GitHub issue. Nothing is sent automatically
 
 ### v0.2: guided tests and wider views
-- **Skills:** `posthindsight-next-test`, `posthindsight-review-test`, `posthindsight-report`, `posthindsight-audience-fit`, `posthindsight-campaign`, `posthindsight-voice-check` and `posthindsight-year-review`
+- **Skills:** `didthatland-next-test`, `didthatland-review-test`, `didthatland-report`, `didthatland-audience-fit`, `didthatland-campaign`, `didthatland-voice-check` and `didthatland-year-review`
 - **Pages:** Audience, Campaigns and Year in review
 - **Tests page** with planned, running and finished tests
 - The opening-line list, reuse ideas, repeat warnings and a check on falling reach
 
-A guided test must state its chance of finding a 2x effect before it starts. If that chance is under 50%, PostHindsight advises against running it.
+A guided test must state its chance of finding a 2x effect before it starts. If that chance is under 50%, DidThatLand advises against running it.
 
 #### Audience fit
 - The user describes the audience they want: job titles, seniority, industries, company sizes or places
-- PostHindsight compares that with the demographics in LinkedIn's Excel file, for followers and viewers where both exist **[CONFIRM]**
+- DidThatLand compares that with the demographics in LinkedIn's Excel file, for followers and viewers where both exist **[CONFIRM]**
 - It covers the whole audience, not single posts, and says so
 - LinkedIn lists only the largest groups, so a missing group means "not shown", never "zero"
 
@@ -380,7 +380,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | M4 | Work without text | Metrics still show, and text-based answers say what is missing |
 | M5 | Count reposts without added text separately | They don't lower the match rate |
 | M6 | Never visit LinkedIn to find a match | The network test passes |
-| M7 | Give each post one permanent PostHindsight ID and keep every LinkedIn ID as an alias | A post keeps its ID when a later export uses a different LinkedIn ID |
+| M7 | Give each post one permanent DidThatLand ID and keep every LinkedIn ID as an alias | A post keeps its ID when a later export uses a different LinkedIn ID |
 
 ### 8.3 Analysis
 | ID | Requirement | Done when |
@@ -455,13 +455,13 @@ LinkedIn is the first platform, not a special case. Each platform has a short, p
 
 | Area | Pattern | LinkedIn example |
 |---|---|---|
-| Code | `posthindsight.platforms.<platform>` | `posthindsight.platforms.linkedin` |
-| Shared code | `posthindsight.core` | Contains no platform logic |
+| Code | `didthatland.platforms.<platform>` | `didthatland.platforms.linkedin` |
+| Shared code | `didthatland.core` | Contains no platform logic |
 | Post ID, permanent | `<platform>:post:<local id>` | `linkedin:post:000123` |
 | Platform's own IDs, kept as aliases | `<platform>:<type>:<id>` | `linkedin:activity:7100000000000000001` |
-| Playbook | `<storage>/playbook.md` | `~/.posthindsight/data/linkedin/default/playbook.md` |
-| Storage | `~/.posthindsight/data/<platform>/<account>/` | `~/.posthindsight/data/linkedin/default/` |
-| Command | `posthindsight <verb> --platform <platform>` | `posthindsight load --platform linkedin PATH` |
+| Playbook | `<storage>/playbook.md` | `~/.didthatland/data/linkedin/default/playbook.md` |
+| Storage | `~/.didthatland/data/<platform>/<account>/` | `~/.didthatland/data/linkedin/default/` |
+| Command | `didthatland <verb> --platform <platform>` | `didthatland load --platform linkedin PATH` |
 | Page address | `/<platform>/<account>/<view>` | `/linkedin/default/posts` |
 | Platform-only metric | `<platform>.<metric>` | `linkedin.sends` |
 | Platform-only format | `<platform>.<format>` | `linkedin.document` |
@@ -469,7 +469,7 @@ LinkedIn is the first platform, not a special case. Each platform has a short, p
 
 **Shared metric names:** `impressions`, `reach`, `reactions`, `comments`, `shares`, `saves`, `followers_gained`. A shared name doesn't mean the same measurement on two platforms.
 
-**Skills are shared, not copied.** `posthindsight-whats-working` serves every platform and reads that platform's notes for its facts and limits. The `posthindsight-` prefix avoids clashes with other skill packs.
+**Skills are shared, not copied.** `didthatland-whats-working` serves every platform and reads that platform's notes for its facts and limits. The `didthatland-` prefix avoids clashes with other skill packs.
 
 On Windows, storage uses the user's application data folder.
 
@@ -501,7 +501,7 @@ On Windows, storage uses the user's application data folder.
 6. **Dates vary by language.** Other projects handle both day-first and month-first files.
 7. **The archive isn't instant.** LinkedIn says the larger download arrives within 24 hours and stays available for 72 hours.
 8. **The archive's `Reactions` file is the member's own activity,** not who reacted to them.
-9. **The December 20, 2026 change** affects the connections export, which PostHindsight never opens. LinkedIn's help page still lists Shares, but we haven't seen an archive made after that date **[CONFIRM]**. See [learnings](learnings.md).
+9. **The December 20, 2026 change** affects the connections export, which DidThatLand never opens. LinkedIn's help page still lists Shares, but we haven't seen an archive made after that date **[CONFIRM]**. See [learnings](learnings.md).
 10. **The archive may come as several ZIPs,** with a number added to the posts file name. One outside guide reports this **[CONFIRM]**. The loader handles both.
 
 ### The biggest unknown: matching
@@ -623,7 +623,7 @@ We test usefulness by hiding a user's latest posts and checking whether similar 
 ## 13. Privacy and security
 
 ### What goes where
-| Data | PostHindsight | The user's AI provider |
+| Data | DidThatLand | The user's AI provider |
 |---|---|---|
 | Raw export files | Read locally | Not sent by the skills |
 | Calculated numbers | Saved locally | Sent when the user asks a question |
@@ -635,9 +635,9 @@ We test usefulness by hiding a user's latest posts and checking whether similar 
 | Real results, such as leads or sales | Saved locally | Counts only, unless the user asks about the details |
 | Messages, connections, contacts | Never opened | Not sent by the skills |
 
-**Honest limit:** an AI tool with file access could open the raw files itself. The skills tell it not to, but PostHindsight can't enforce that. People who need full privacy should use a local model.
+**Honest limit:** an AI tool with file access could open the raw files itself. The skills tell it not to, but DidThatLand can't enforce that. People who need full privacy should use a local model.
 
-**Allowed claim:** "PostHindsight sends nothing. Your AI tool sends what it reads to its provider."
+**Allowed claim:** "DidThatLand sends nothing. Your AI tool sends what it reads to its provider."
 **Banned claim:** "100% private", without that explanation.
 
 ### Security requirements
@@ -655,7 +655,7 @@ We test usefulness by hiding a user's latest posts and checking whether similar 
 | X10 | Real results name customers or contacts | Notes warn against names, and details are left out of summaries |
 | X11 | A `doctor` report or year card reveals private data | The user sees everything in it before it is saved |
 
-**Platform rules:** section 8.2 of LinkedIn's User Agreement bans software that scrapes or copies its services, including browser plugins. PostHindsight reads only files the member exported. This is a design position, not legal advice.
+**Platform rules:** section 8.2 of LinkedIn's User Agreement bans software that scrapes or copies its services, including browser plugins. DidThatLand reads only files the member exported. This is a design position, not legal advice.
 
 ## 14. Competition
 
@@ -681,7 +681,7 @@ Based on reading documentation and some code on 2026-12-25. We did not run these
 ### What this means
 None of these is different enough alone: privacy, honest statistics, dashboards, draft checks, or a saved rules file. Each already exists somewhere.
 
-### Where PostHindsight can win
+### Where DidThatLand can win
 The combination, for people who want no account, extension or subscription:
 1. Reads LinkedIn's real files with no manual reshaping, or a spreadsheet the user already has
 2. Joins metrics to the actual post text on the user's own computer
@@ -784,7 +784,7 @@ With no usage tracking, these come from field testing and public signals.
 - Open source, run by users on their own data, with no upload to us
 - Users install a package or clone the repo, point to their data and work through prompts or skills
 - Metrics open on a `localhost` page
-- The name is PostHindsight. It was SignalPost until 2026-12-26, when we found another product with that name
+- The name is DidThatLand. It was SignalPost until 2026-12-26, when we found another product with that name, and briefly PostHindsight, which was less catchy
 - LinkedIn first, with namespaces so Facebook and others can follow
 - The repo is private for now
 - v0.1.0 includes the playbook, call your shot, myth check, real results and same-age comparison, plus all fixes from the 2026-12-25 review

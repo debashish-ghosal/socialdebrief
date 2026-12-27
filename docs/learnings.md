@@ -1,6 +1,6 @@
 # Learnings
 
-What building PostHindsight has taught us so far. Newest facts about LinkedIn come first, because they can change the plan.
+What building DidThatLand has taught us so far. Newest facts about LinkedIn come first, because they can change the plan.
 
 ## Expected and not expected
 
@@ -20,6 +20,7 @@ What building PostHindsight has taught us so far. Newest facts about LinkedIn co
 | LinkedIn changed its export while we were building | The change covers connections, but it showed how much we depend on a file we don't control |
 | The page and the AI could disagree by rounding alone | All results are now rounded in the program |
 | Python's small web server looks up the computer's name when it starts | That can touch the network, so we turned it off |
+| The build followed our shortcut links to the skills, then left out the real folder | The package now lists exactly what goes in |
 | Hiding post text by default broke 43 tests | Much of the program had assumed the text was always there |
 | ZIP files inside a folder were skipped without a word | Our own setup steps lead people to that layout. We found it only by copying how a real download looks, and it is now fixed |
 | The first page was correct but dull | We rebuilt it as a dashboard after the owner saw it |
@@ -29,14 +30,16 @@ What building PostHindsight has taught us so far. Newest facts about LinkedIn co
 2. Show the owner a rough page early, and ask "did you learn anything about yourself?" before polishing it.
 3. Try each skill in a live AI tool as soon as it is written, not after all seven.
 4. Get the automated tests running on all three systems first.
+5. Install the built package on the oldest supported Python in the first week, not the last.
+6. Agree the name with the owner before writing it into the code.
 
 ## LinkedIn data
 
 ### The December 20, 2026 change cuts connection details, not posts
 *Checked 2026-12-26.*
 
-- LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. PostHindsight never opens the connections file.
-- The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where PostHindsight gets post text.
+- LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. DidThatLand never opens the connections file.
+- The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where DidThatLand gets post text.
 - **Not confirmed:** we haven't seen an archive requested after December 20. [One guide](https://www.fluxgraph.app/blog/how-to-export-linkedin-posts) says some people report the posts file is missing, and that its author found it renamed `Shares_<member-id>.csv` in a second ZIP.
 - **What to do:** request only the posts category, or the larger download, and look for that file. Until someone does, treat the archive as at risk.
 
@@ -78,6 +81,10 @@ On 2026-12-26 we ran everything on the public data we could find: 991 usable pos
 
 - **Search for the name before building the brand.** We designed a logo and pushed a repo as SignalPost, then found [another LinkedIn tool](https://signalpost.ai/) with that name that also works with Claude. A two-minute search on day one would have caught it.
 - **Check live websites, not only package names.** WhatLanded was free on PyPI, npm and GitHub, but whatlanded.com is a live tool that shows which moments in a video land.
+- **Free is not the same as good.** PostHindsight had no clash but was long and forgettable, so we renamed again the same day to DidThatLand, something people already say. Settle the name before renaming the code.
+- **Show the owner a shortlist, not a decision.** PostHindsight was picked and applied to everything before the owner had seen any options. A table of three names with their problems settled it in a few messages.
+- **Read a name for its other meanings.** PostDoctor was catchy, but it reads as "postdoc", and "doctoring" also means faking, which is wrong for a tool built on honest numbers.
+- **Check for lookalikes too.** PostHunch had no exact clash, but it is close to PostHog, a well-known analytics company.
 
 ## Statistics
 

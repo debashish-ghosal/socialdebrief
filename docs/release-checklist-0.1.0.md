@@ -10,8 +10,8 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 - [x] Dashboard with six tabs and accessibility settings
 
 ## Name
-- [x] Found a name with no clash. SignalPost was dropped because [another LinkedIn tool](https://signalpost.ai/) uses it
-- [x] PostHindsight was free on PyPI, npm and GitHub, and a web search found no product using it
+- [x] Found a name with no clash. SignalPost was dropped because [another LinkedIn tool](https://signalpost.ai/) uses it, and PostHindsight because it was not catchy
+- [x] DidThatLand was free on PyPI, npm and GitHub, and a web search found no product using it
 - [x] Package, command, skills, docs and logo renamed
 - [x] GitHub repo renamed
 - [ ] Trademark registers checked by the owner. A web search is not a legal check
