@@ -755,7 +755,7 @@ With no usage tracking, these come from early users and public signals. There is
 | M4 Page | Built. Security and offline tests pass. Keyboard, contrast and structure were checked. No screen reader has been tried |
 | M5 Playbook | Built, and its tests pass |
 | M6 Learning extras | Built, and their tests pass |
-| M8 Release 0.1.0 | On PyPI since 2026-12-26. The GitHub repo is still private |
+| M8 Release 0.1.0 | On PyPI and public on GitHub since 2026-12-26 |
 
 | Milestone | Outcome | Gate |
 |---|---|---|
@@ -775,7 +775,7 @@ With no usage tracking, these come from early users and public signals. There is
 - [x] The README says that matching a current export is unconfirmed, and asks early users to report how it went
 - [x] No real user data is in the repo or its history
 - [ ] The name has had a trademark check. A web and registry search is done, and trademark registers are not checked
-- [ ] Private vulnerability reporting is turned on. GitHub offers this only once the repo is public
+- [x] Private vulnerability reporting is turned on
 
 ## 18. Open questions
 
@@ -797,7 +797,7 @@ With no usage tracking, these come from early users and public signals. There is
 - Metrics open on a `localhost` page
 - The name is SocialDebrief. It was SignalPost until 2026-12-26, when we found another product with that name, then briefly PostHindsight (not catchy) and DidThatLand (no link to social posts)
 - LinkedIn first, with namespaces so Facebook and others can follow
-- The repo is private for now
+- The repo went public on 2026-12-26
 - v0.1.0 includes the playbook, call your shot, myth check, real results and same-age comparison, plus all fixes from the 2026-12-25 review
 - v0.1.0 also includes the spreadsheet loader and `doctor`
 - After the Gemini review: v0.1.0 gains instant start, what changed, basic draft checks, the starter playbook, single-post answers and calendar reminders

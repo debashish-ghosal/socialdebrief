@@ -42,13 +42,14 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 - [x] Files, history and images checked for real post IDs, links, titles and figures
 - [x] Secret scan of the whole history, with two scanners
 - [x] Owner is fine with their email being public in the Code of Conduct and commits
-- [ ] Private vulnerability reporting turned on. GitHub offers this only once the repo is public
+- [x] Private vulnerability reporting turned on
 
 ## Release
 - [x] Version set to 0.1.0
 - [x] Changelog dated on release day
 - [x] Package builds, installs in a clean environment and runs the demo, on Python 3.11 and 3.14
 - [x] Owner approved the PyPI upload
-- [ ] **Owner approves making the repo public**
+- [x] Owner approved making the repo public
 - [x] Package published on PyPI
-- [ ] Repo made public and tag pushed
+- [x] Repo made public
+- [ ] Tag pushed
