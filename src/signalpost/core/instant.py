@@ -2,58 +2,23 @@
 
 from __future__ import annotations
 
-from datetime import date
 from statistics import median, quantiles
 
-from .model import LIFETIME, Platform
+from .measure import SETTLED_DAYS, age_of, choose, rate_parts
+from .model import Platform
 
-SETTLED_DAYS = 7
 SHOW = 3
 MIN_FOR_QUIET = 8
-REQUIRED = ("reactions", "comments")
-
-
-def _choose(library: dict) -> tuple[dict[str, dict], str | None, dict]:
-    """One result per post, all of the same kind. Lifetime and date-range totals never mix."""
-    chosen = {}
-    for pid, post in library["posts"].items():
-        lifetime = [s for s in post["snapshots"] if s["scope"] == LIFETIME]
-        if lifetime:
-            chosen[pid] = lifetime[-1]
-    if chosen:
-        return chosen, LIFETIME, {}
-    ranges = [(v["exported"], k) for k, v in library["loads"].items() if v["has_metrics"] and v["posts"]]
-    if not ranges:
-        return {}, None, {}
-    newest = max(ranges)[1]  # two date ranges can't be compared either
-    for pid, post in library["posts"].items():
-        for snapshot in post["snapshots"]:
-            if snapshot["load"] == newest:
-                chosen[pid] = snapshot
-    return chosen, library["loads"][newest]["scope"], library["loads"][newest]
-
-
-def _rate_parts(chosen: dict[str, dict], platform: Platform) -> tuple[str, ...]:
-    """Use only the parts every rated post has, so posts are compared like for like."""
-    rated = [s["metrics"] for s in chosen.values() if all(m in s["metrics"] for m in REQUIRED)]
-    if rated:
-        return REQUIRED + tuple(
-            m for m in platform.response_metrics if m not in REQUIRED and all(m in r for r in rated))
-    if any("engagements" in s["metrics"] for s in chosen.values()):
-        return ("engagements",)
-    return ()
 
 
 def build(library: dict, platform: Platform) -> dict:
-    chosen, scope, load = _choose(library)
-    parts = _rate_parts(chosen, platform)
+    chosen, scope, load = choose(library)
+    parts = rate_parts(chosen, platform)
     rows, too_new = [], []
     for pid, snapshot in sorted(chosen.items()):
         post, metrics = library["posts"][pid], snapshot["metrics"]
         impressions = metrics.get("impressions")
-        age = None
-        if post["day"] and snapshot["exported"]:
-            age = (date.fromisoformat(snapshot["exported"]) - date.fromisoformat(post["day"])).days
+        age = age_of(post, snapshot["exported"])
         rate = None
         if parts and impressions and all(p in metrics for p in parts):
             rate = sum(metrics[p] for p in parts) / impressions

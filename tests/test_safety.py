@@ -28,14 +28,20 @@ def test_n1_core_knows_no_platform():
 def test_x1_and_x9_no_networking_code():
     banned = r"^\s*(?:import|from) +(socket|ssl|http|urllib\.request|ftplib|smtplib|asyncio|requests|httpx|aiohttp)\b"
     for file in SOURCE.rglob("*.py"):
-        assert not re.search(banned, file.read_text(encoding="utf-8"), re.M), file.name
+        text = file.read_text(encoding="utf-8")
+        if file.name == "server.py":  # it may listen on this computer, but never connect out
+            text = re.sub(r"^from http\.(cookies|server) import .*$", "", text, flags=re.M)
+        assert not re.search(banned, text, re.M), file.name
 
 
 class Toy:
     """N2: a made-up platform that needs no change to the core."""
     key, name = "toy", "Toy"
     response_metrics = ("reactions", "comments")
-    metric_labels = {}
+    metric_labels, formats = {}, {}
+    save_metrics = ("saves",)
+    myths = ()
+    notes = "nothing known"
     known_names = frozenset()
     same_moment, maybe_moment = 1.0, 2.0
 
@@ -43,6 +49,7 @@ class Toy:
     def is_private(self, book): return False
     def aliases_from_link(self, link): return ()
     def created_from_alias(self, alias): return None
+    def link_without_words(self, link): return None
     def explain_empty(self, names): return "nothing"
     def export_steps(self): return "steps"
     def demo_files(self): return {}

@@ -1,6 +1,6 @@
 # Support
 
-SignalPost is a free project maintained by volunteers. There is no code to install yet.
+SignalPost is a free project maintained by volunteers. Nothing has been released yet, but you can try it from a clone. See the [README](README.md).
 
 | You want to | Go to |
 |---|---|

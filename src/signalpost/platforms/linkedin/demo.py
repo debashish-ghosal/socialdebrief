@@ -90,9 +90,12 @@ def files(posts: int = 72, seed: int = 7) -> dict[str, bytes]:
         moment = DEMO_EXPORTED - timedelta(days=3 + number * 4, hours=pick.randint(1, 12),
                                            seconds=pick.randint(0, 3000))
         story = pick.random() < 0.3
-        text = f"{pick.choice(_OPENINGS)}.\n\nDemo post {posts - number}.\n\n{pick.choice(_ENDINGS)}"
+        ending = pick.choice(_ENDINGS)
+        text = f"{pick.choice(_OPENINGS)}.\n\nDemo post {posts - number}.\n\n{ending}"
         impressions = round(900 * pick.lognormvariate(0, 0.8) * (1.8 if story else 1))
-        reactions = round(impressions * 0.02 * pick.lognormvariate(0, 0.5))
+        # A pattern to find: made-up posts that end with a question get more reactions.
+        asks = 1.9 if ending.endswith("?") else 1
+        reactions = round(impressions * 0.02 * asks * pick.lognormvariate(0, 0.5))
         activity = make_id(moment - timedelta(milliseconds=170), number)
         metrics.append([
             f"https://www.linkedin.com/feed/update/urn:li:activity:{activity}",

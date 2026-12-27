@@ -15,13 +15,27 @@ def private_home(tmp_path_factory, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def no_network(monkeypatch):
-    """X1 and M6: any attempt to use the network fails the test."""
+def no_network(monkeypatch, request):
+    """X1 and M6: any attempt to use the network fails the test.
+
+    Tests of the page may listen on this computer, and on nothing else.
+    """
+    local = request.node.get_closest_marker("local_page") is not None
+
     def refuse(*args, **kwargs):
         raise AssertionError("SignalPost tried to use the network")
-    for name in ("connect", "connect_ex", "sendto", "bind"):
-        monkeypatch.setattr(socket.socket, name, refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+
+    def only_here(real):
+        return lambda self, address, *rest: (
+            real(self, address, *rest) if local and address[0] == "127.0.0.1" else refuse())
+    for name in ("connect", "connect_ex", "bind"):
+        monkeypatch.setattr(socket.socket, name, only_here(getattr(socket.socket, name)))
+    monkeypatch.setattr(socket.socket, "sendto", refuse)
+    find = socket.getaddrinfo
+    monkeypatch.setattr(socket, "getaddrinfo",
+                        lambda host, *a, **k: find(host, *a, **k) if local and host == "127.0.0.1" else refuse())
+    for name in ("gethostbyaddr", "gethostbyname", "getfqdn"):
+        monkeypatch.setattr(socket, name, refuse)
 
 
 BASE = datetime(2026, 5, 20, 9, 30, tzinfo=UTC)

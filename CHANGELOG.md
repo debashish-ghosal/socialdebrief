@@ -12,8 +12,15 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 - Matching of metrics to post text by the time stored in LinkedIn's post IDs
 - History that merges repeat exports
 - Commands: `guide`, `load`, `summary`, `match`, `doctor`, `demo` and `purge`
+- Pattern tests with labels, ranges and post counts, plus same-age comparison and confirmed tags
+- Myth check, what changed, draft checks and single-post answers
+- My playbook, call your shot, real results and calendar reminders
+- Seven skills for AI tools, and `signalpost init` to add them
+- Dashboard on `localhost` with clickable insight tiles and six tabs: Overview, Trends, Patterns, Advice check, Posts and Playbook
+- `tools/simulate.py`, which measures how often the tests are right on made-up data
 
 ### Changed
 - Moved audience fit, campaigns, voice check and year in review to v0.2
 - Added instant start, what changed, basic draft checks, a starter playbook, single-post answers and calendar reminders to v0.1.0
 - Tightened the rule for "Weak" findings
+- Moved the real-data checks into the field test

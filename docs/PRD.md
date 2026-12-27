@@ -1,8 +1,8 @@
 # PRD: SignalPost
 
 **Status:** Draft for owner review
-**Version:** 0.5 (covers product release 0.1.0)
-**Date:** 2026-12-25
+**Version:** 0.6 (covers product release 0.1.0)
+**Date:** 2026-12-26
 **Author:** Debashish Ghosal
 
 **[CONFIRM]** marks anything not yet checked against a real export. Section 19 separates what the owner has decided from what this draft proposes.
@@ -227,7 +227,11 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | `signalpost-call-shot` | Records a guess before posting and settles it later | U33 |
 | `signalpost-log-result` | Records a lead, sale, invitation or message | U35 |
 
-**Page:** Overview, Posts, Patterns and Playbook. Overview opens with what changed
+**Page:** a dashboard with six tabs, running from broad to specific: Overview, Trends, Patterns, Advice check, Posts and Playbook. Each tab puts the headline first and more detail further down.
+- **Overview** opens with the typical post, then insight tiles, then what changed. Clicking a tile opens the posts, patterns or trends behind it
+- **Trends** shows posts and typical impressions by month, each post against the typical one, and the mix of formats
+- **Advice check** shows the myth check
+- **Posts** has rankings and the full table. Choosing one post shows it beside the typical post
 
 #### Instant start
 - Works with the posts CSV or the analytics Excel file alone
@@ -500,7 +504,7 @@ On Windows, storage uses the user's application data folder.
 ### The biggest unknown: matching
 In another project's test file, the archive links to posts by `share` ID. The analytics links we saw in code use `activity`, `share` or `ugcPost` IDs. The same post may therefore have a different number in each file.
 
-**First evidence (2026-12-25).** We tested one person's public archive and top posts file from 2024. No IDs matched, as feared. But each ID also stores the time it was made, and by that time all 52 posts matched, each within 2 seconds. LinkedIn doesn't document this. In six people's public archives, that time agreed with the archive's own date for all 607 posts checked, which also shows those dates are in UTC. This is one person's pair of files, so M0 still has to confirm it on current exports.
+**First evidence (2026-12-25).** We tested one person's public archive and top posts file from 2024. No IDs matched, as feared. But each ID also stores the time it was made, and by that time all 52 posts matched, each within 2 seconds. LinkedIn doesn't document this. In six people's public archives, that time agreed with the archive's own date for all 607 posts checked, which also shows those dates are in UTC. This is one person's pair of files, so the field test (M7) still has to confirm it on current exports.
 
 Order used, stopping at the first confident result:
 1. Same ID after decoding the link
@@ -511,7 +515,7 @@ Order used, stopping at the first confident result:
 
 Posts scheduled in advance are untested. Their IDs might be made before they are published **[CONFIRM]**.
 
-**If this fails on real data, the simple setup disappears.** It is tested before anything else is built. The fallback is the spreadsheet loader, which works for people whose text and metrics already sit together, but asks more of everyone else.
+**If this fails on real data, the simple setup disappears.** It could not be tested on current exports before building, because no more real files were available. The field test checks it before release. The fallback is the spreadsheet loader, which works for people whose text and metrics already sit together, but asks more of everyone else.
 
 ### Another official route: LinkedIn's portability API
 LinkedIn offers an API that lets members in the EU, EEA and Switzerland access their own data. It isn't open to members elsewhere. It would need network access and LinkedIn's approval, so it is **not in v0.1.0**, which stays file-only.
@@ -552,15 +556,15 @@ Skills may mention a Grade C claim only to say it is unproven, or to suggest tes
 
 **How much do results vary?** We checked one public file of 998 usable posts by a single author, using totals only. After comparing each post with its neighbours, the spread in impressions on a log scale was 0.9 to 1.1, depending on the measure. The spread in engagement rate, using reactions and comments only, was about 0.7. One person proves little, so we plan for 0.7 to 1.1 **[CONFIRM]**.
 
-**Chance of earning a "Likely" label,** using the rules below with six patterns tested. Each cell runs from the high-variation case to the low one.
+**Chance of earning a "Likely" label,** using the real test and the rules below. Each cell runs from the high-variation case to the low one.
 
 | Posts in each group | A real 2x difference | A real 1.5x difference |
 |---|---|---|
-| 15 and 15 | 20% to 52% | 7% to 17% |
-| 15 and 60 | 37% to 80% | 12% to 30% |
-| 30 and 30 | 47% to 89% | 15% to 40% |
-| 30 and 60 | 61% to 97% | 21% to 53% |
-| 60 and 60 | 82% to 100% | 33% to 73% |
+| 15 and 15 | 18% to 48% | 7% to 15% |
+| 15 and 60 | 32% to 72% | 9% to 26% |
+| 30 and 30 | 41% to 85% | 13% to 34% |
+| 30 and 60 | 56% to 93% | 19% to 47% |
+| 60 and 60 | 75% to 99% | 29% to 67% |
 
 **Chance that medians look 1.5x apart when nothing is different:**
 
@@ -571,12 +575,14 @@ Skills may mention a Grade C claim only to say it is unproven, or to suggest tes
 | 30 | 6% to 24% |
 | 60 | 1% to 10% |
 
-*Method: 4,000 to 6,000 runs per cell with made-up data, assuming bell-shaped variation on a log scale. We used a rank-sum test with a strict allowance for six patterns as a stand-in for the planned shuffle test. These tables must be repeated with the real test in M2.*
+*Method for the first table: `tools/simulate.py`, run on 2026-12-26 with 4,000 made-up reports per cell and spreads of 0.7 and 1.1, assuming bell-shaped variation on a log scale. To save time it used 1,000 shuffles, not the 10,000 the product uses. The second table is from an earlier run of 4,000 to 6,000 reports per cell and doesn't depend on the test.*
+
+**False alarms, same run:** with no real effects, 8.1% to 9.7% of reports had a false "Likely" and 20.5% to 23.1% had any false label. That held when the audience grew tenfold. Both are inside the limits in A5. The ranges contained the true effect 95% to 97% of the time.
 
 **What this means**
 1. Most users will find only large differences, and many first reports will say "nothing clear yet". The playbook, draft checks and guesses have to carry the product in that case.
-2. **Found effects look bigger than they are.** With 15 posts per group, a real 2x effect typically showed up as 2.4x to 3.4x when it was found. Every finding therefore needs a range.
-3. **Short tests rarely settle anything.** With 6 new posts against 60 older ones, a real 2x effect was found only 41% to 71% of the time, even when testing just that one thing.
+2. **Found effects look bigger than they are.** With 15 posts per group, a real 2x effect typically showed up as 2.6x to 3.7x when it was labelled "Likely". Every finding therefore needs a range.
+3. **Short tests rarely settle anything.** With 6 new posts against 60 older ones, a real 2x effect was found only 41% to 71% of the time, even when testing just that one thing. *(From the earlier stand-in test, not repeated.)*
 
 ### Rules (proposed)
 - **Engagement rate:** (reactions + comments + reposts + saves + sends) / impressions. If some posts lack saves or sends, both groups use only the parts they share, and the answer says so.
@@ -595,12 +601,12 @@ Labels and playbook statuses match: Likely becomes "Supported" and Weak becomes 
 | Weak | At least 10 posts per group, medians at least 1.25x apart and p under 0.25 after correction |
 | Likely | At least 15 posts per group, medians at least 1.25x apart and p under 0.10 after correction |
 
-**Why "Weak" is strict.** An earlier rule needed only 8 posts and used no correction. In made-up reports with 80 posts and no real effects, it gave at least one false label 41% to 63% of the time. The rule above did so 23% to 24% of the time, and still found a real 2x effect in 63% to 96% of reports. *(3,000 reports per case, 6 or 10 patterns, spreads of 0.7 and 1.1.)*
+**Why "Weak" is strict.** An earlier rule needed only 8 posts and used no correction. In made-up reports with 80 posts and no real effects, it gave at least one false label 41% to 63% of the time. The rule above did so 23% to 24% of the time, and still found a real 2x effect in 63% to 96% of reports. *(3,000 reports per case, 6 or 10 patterns, spreads of 0.7 and 1.1, with the earlier stand-in test.)*
 
 **Why 1.25x and 1.5x both appear.** They do different jobs. A pattern must be at least 1.25x to be worth mentioning. An idea becomes "Not supported so far" only when the range rules out an effect as large as 1.5x. In between, the honest answer is "Untested".
 
 **Known weak spots**
-- Real reach may have more extreme outliers than our simulations assume. M2 must test this with real data.
+- Real reach may have more extreme outliers than our simulations assume. The field test (M7) must check this with real data.
 - The first and last 10 posts have uneven neighbours. With fewer than 30 posts, relative reach uses the median of all posts instead.
 - Every like, comment and save counts the same in the engagement rate. A user who cares about saves should set that as their goal.
 
@@ -721,20 +727,34 @@ With no usage tracking, these come from field testing and public signals.
 
 ## 17. Milestones and release gates
 
+**Status on 2026-12-26**
+
+| Milestone | Status |
+|---|---|
+| M0 Data check | Moved into M7. No more real files were available |
+| M1 Loader and history | Built. Tests pass on macOS. Windows and Linux have not been run |
+| M2 Analysis | Built. Random-data and planted-pattern tests pass, and the main section 12 table is repeated. The real-data check moved into M7 |
+| M3 Core skills | Built. Not yet tested in any AI tool |
+| M4 Page | Built. Security and offline tests pass. Keyboard, contrast and structure were checked. No screen reader has been tried |
+| M5 Playbook | Built, and its tests pass |
+| M6 Learning extras | Built, and their tests pass |
+| M7 Field test | Not started |
+| M8 Release 0.1.0 | Not started |
+
 | Milestone | Outcome | Gate |
 |---|---|---|
-| **M0 Data check** | Real files from the owner and two or three volunteers, each checked on their own computer. None are added to the repo | Match rate for each person. At least 90% for all means go, 70% to 90% means fix first, under 70% for most means fall back to the spreadsheet loader, or stop. Also ask each person whether they already keep such a spreadsheet |
+| **M0 Data check, now part of M7** | Real files from the owner and two or three volunteers, each checked on their own computer. None are added to the repo | Match rate for each person. At least 90% for all means go, 70% to 90% means fix first, under 70% for most means fall back to the spreadsheet loader, or stop. Also ask each person whether they already keep such a spreadsheet |
 | **M1 Loader and history** | All three LinkedIn files and user spreadsheets load, match and merge. Instant start and `doctor` work | Loading and matching requirements pass on macOS, Windows and Linux |
 | **M2 Analysis** | Numbers, labels, ranges, tags and same-age comparison | Random-data and planted-pattern tests pass. Section 12 tables are repeated with the real test |
 | **M3 Core skills** | `whats-working`, `check-draft`, `explain-post` and `tag-posts` | Faithfulness tests pass on each supported tool |
-| **M4 Page** | Overview, Posts and Patterns | Security, offline and accessibility checks pass |
+| **M4 Page** | Overview, Trends, Patterns, Advice check and Posts | Security, offline and accessibility checks pass |
 | **M5 Playbook** | The playbook file, skill and page view, starter ideas, what changed and the reminder, tested across two exports | Nothing changes without approval, and user edits survive |
 | **M6 Learning extras** | Call your shot and real results | Their section 8.5 requirements pass |
-| **M7 Field test** | At least five people use it on their own data | Section 15 targets reviewed |
+| **M7 Field test** | At least five people use it on their own data. Includes the M0 data check, and M2's check of how much real posts vary | The M0 gate is met, and section 15 targets are reviewed |
 | **M8 Release 0.1.0** | Public release, if the owner approves | All gates below are met |
 
 **v0.1.0 ships only when:**
-- [ ] The M0 data check passed
+- [ ] The M0 data check passed, as part of the field test
 - [ ] Every v0.1.0 requirement has a passing test
 - [ ] The network-off and security tests pass
 - [ ] Skills pass on every AI tool named in the README, and plain questions reach the right skill
@@ -745,7 +765,7 @@ With no usage tracking, these come from field testing and public signals.
 
 ## 18. Open questions
 
-1. Can metrics be matched to post text on a current export? One 2024 pair matched fully. **M0 still has to confirm it.**
+1. Can metrics be matched to post text on a current export? One 2024 pair matched fully. **The field test (M7) still has to confirm it.**
 2. Does the posts CSV include post text, post type or time of day?
 3. Does the Excel file list all recent posts, or only top ones?
 4. ~~Which time zone does `Shares.csv` use?~~ UTC, in all six archives checked. See section 10.
@@ -768,6 +788,8 @@ With no usage tracking, these come from field testing and public signals.
 - v0.1.0 also includes the spreadsheet loader and `doctor`
 - After the Gemini review: v0.1.0 gains instant start, what changed, basic draft checks, the starter playbook, single-post answers and calendar reminders
 - Audience fit, campaigns, voice check and year in review move to v0.2. Myth check becomes part of "What's working?"
+- The real-data checks in M0 and M2 move into the field test (M7), so building could go on without more exports (2026-12-26)
+- The page is a dashboard with clickable insight tiles and tabs that run from broad to specific (2026-12-26)
 
 **Proposed here, awaiting the owner**
 - Python for the local program
@@ -777,6 +799,8 @@ With no usage tracking, these come from field testing and public signals.
 - Sample size rules, the 7-day cutoff and success targets
 - Skill, command and storage names
 - The features listed as "Not planned"
+- Choices made while building M2: each format is compared with all other formats, hashtags are tested as three or more against fewer, and shuffling uses rank totals within time periods
+- Same-age results are used only when at least 30 posts, and at least half of all posts, have them. Otherwise lifetime totals are used
 
 ## 20. Sources
 

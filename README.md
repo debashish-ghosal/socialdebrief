@@ -20,9 +20,9 @@
 </div>
 
 > [!NOTE]
-> **SignalPost is in development and not released.** This page describes v0.1.0. So far you can load your exports, match metrics to post text, and see your best, weakest and quiet winner posts in the terminal. The AI skills, patterns, playbook and metrics page aren't built yet.
+> **SignalPost is in development and not released.** This page describes v0.1.0. The features on this page are built, but they have been tested only on macOS and with made-up data. The skills haven't been tested in any AI tool yet, and a field test with real exports comes before release.
 >
-> To try it from a clone, with Python 3.11 or newer: `python -m pip install .`, then `signalpost demo`.
+> To try it from a clone, with Python 3.11 or newer: `python -m pip install .`, then `signalpost demo`. To open the dashboard on the demo data: `signalpost page --account demo`.
 
 "Post on Tuesday." "Never use links." "Carousels win." Maybe. But do they win **for you**?
 
@@ -32,7 +32,7 @@ SignalPost reads the data you export from LinkedIn and answers from your own pos
 
 <img src="assets/preview.svg" alt="Concept of the metrics page with made-up data: impressions per post, three findings labelled Likely, Nothing clear and Not enough posts, and a playbook entry" width="100%">
 
-<div align="center"><sub>Concept only. All numbers are made up.</sub></div>
+<div align="center"><sub>Early concept. The dashboard you get looks different. All numbers are made up.</sub></div>
 
 ## 💬 Just ask
 
@@ -43,7 +43,7 @@ SignalPost reads the data you export from LinkedIn and answers from your own pos
 | "Do links hurt me?" | Popular advice, tested on your own posts |
 | "Why did this post take off?" | What was unusual about it, with possible reasons marked as guesses |
 | "What changed this month?" | Five lines on what's new since your last export |
-| "Show my metrics" | A page on `localhost` with all your numbers |
+| "Show my metrics" | A dashboard on `localhost`. Click any insight to see the posts behind it |
 
 ## ⚡ How it works
 
@@ -56,7 +56,7 @@ flowchart LR
     E -->|next export| B
 ```
 
-1. **Install** the package, or clone this repo and open it in your AI tool.
+1. **Install** the package, then run `signalpost init --tool claude` (or `codex`, `cursor`, `gemini`) to add the skills to your AI tool. Or clone this repo and open it there.
 2. **Point to your data:** "My LinkedIn export is in `~/Downloads/linkedin`."
 3. **Ask** anything in the table above.
 4. **Keep what you learn.** Each new export rechecks your playbook.
@@ -126,7 +126,7 @@ Report a file that won't load without sharing personal data.
 
 | Stage | What happens |
 |---|---|
-| **Now: data check** | Find out if LinkedIn's metrics can be matched to post text |
+| **Now: field test** | Try it on real exports, including whether metrics match post text |
 | **v0.1.0** | Everything on this page |
 | **v0.2** | Guided tests, audience fit, campaigns, voice check and an honest year in review |
 | **Later** | Other platforms, such as Facebook, each kept separate |

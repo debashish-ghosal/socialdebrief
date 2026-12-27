@@ -5,11 +5,12 @@ from __future__ import annotations
 import fnmatch
 import re
 from datetime import date
+from pathlib import Path
 
 from ...core.dates import day_of, parse_days
 from ...core.errors import SignalPostError, UnknownLayout
 from ...core.files import SourceFile
-from ...core.model import LIFETIME, RANGE, Batch, LoadOptions, Record
+from ...core.model import LIFETIME, RANGE, Batch, LoadOptions, Myth, Record
 from ...core.tables import Book, Sheet, cell, clean_name, find_header, is_missing, to_count
 from . import demo
 from .ids import aliases_from_link, created_from_alias, link_words
@@ -49,7 +50,22 @@ class LinkedIn:
         "linkedin.video_views": "video views", "linkedin.link_visits": "visits to links",
         "engagements": "engagements, as counted by LinkedIn",
     }
+    save_metrics = ("saves", "linkedin.sends")
+    formats = {"linkedin.document": "document"}
     known_names = _KNOWN
+    myths = (
+        Myth("Links in the text hurt your reach", "links"),
+        Myth("Ending with a question gets more response", "question"),
+        Myth("Longer posts do better", "length"),
+        Myth("Use at least three hashtags", "hashtags"),
+        Myth("Never post on a weekend", "weekend"),
+        Myth("The first hour decides everything", why_not="They hold totals, not results by the hour."),
+        Myth("There is a best hour to post", why_not="They give the day a post went out, not its results by hour."),
+        Myth("A save is worth a fixed number of likes",
+             why_not="Nobody outside LinkedIn can see how it weighs them, and we found no LinkedIn source."),
+        Myth("Editing a post cuts its reach", why_not="They don't say which posts were edited."),
+        Myth("Time spent reading matters", why_not="LinkedIn's engineers do say so, but exports leave it out."),
+    )
     # One real pair of exports put 48 of 52 posts within 2 seconds, with the next post over
     # 6 hours away. Three more were 8 to 10 seconds off and unclear, so the user decides those.
     same_moment = 5.0
@@ -66,6 +82,17 @@ class LinkedIn:
 
     def aliases_from_link(self, link: str) -> tuple[str, ...]:
         return aliases_from_link(link)
+
+    @property
+    def notes(self) -> str:
+        return (Path(__file__).parent / "notes.md").read_text(encoding="utf-8")
+
+    def link_without_words(self, link: str) -> str | None:
+        alias = next(iter(aliases_from_link(link)), None)
+        if alias is None:
+            return None
+        _, kind, number = alias.split(":")
+        return f"https://www.linkedin.com/feed/update/urn:li:{kind}:{number}"
 
     def created_from_alias(self, alias: str) -> float | None:
         return created_from_alias(alias)

@@ -13,6 +13,7 @@ from .errors import SignalPostError
 
 VERSION = 1
 FILE_NAME = "library.json"
+PLAYBOOK = "playbook.md"
 
 
 def home() -> Path:
@@ -39,6 +40,8 @@ def empty(platform: str, account: str) -> dict:
     return {
         "version": VERSION, "platform": platform, "account": account, "demo": False,
         "next_id": 1, "posts": {}, "loads": {}, "rejected": [], "uncertain": [], "columns": {},
+        "settings": {"goal": None, "text": None}, "tags": {}, "shown": [], "guesses": [], "results": [],
+        "dismissed": {},
     }
 
 
@@ -52,7 +55,7 @@ def read(platform: str, account: str) -> dict:
         raise SignalPostError(f"The saved data at {path} is damaged. Nothing was changed.") from error
     if library.get("version") != VERSION:
         raise SignalPostError("The saved data was made by a different version of SignalPost.")
-    return library
+    return empty(platform, account) | library
 
 
 def write(library: dict) -> Path:
@@ -76,9 +79,9 @@ def write(library: dict) -> Path:
 
 def delete(platform: str, account: str) -> bool:
     target = folder(platform, account)
-    path = target / FILE_NAME
-    found = path.exists()
-    path.unlink(missing_ok=True)
+    found = (target / FILE_NAME).exists()
+    for name in (FILE_NAME, PLAYBOOK):
+        (target / name).unlink(missing_ok=True)
     if target.exists() and not any(target.iterdir()):
         target.rmdir()
     return found
