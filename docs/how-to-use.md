@@ -13,11 +13,21 @@ For what it is and why you'd want it, see [What it does](what-it-does.md).
 - [When something goes wrong](#when-something-goes-wrong)
 
 ## 1. Install
-You need Python 3.11 or newer. SocialDebrief isn't published yet, so install it from a copy of this repo:
+You need Python 3.11 or newer.
 
 ```
-python -m pip install .
+pipx install socialdebrief
 ```
+
+[pipx](https://pipx.pypa.io/) keeps it apart from your other Python programs. Without pipx, use `python -m pip install socialdebrief`.
+
+Check that it worked with `socialdebrief --version`.
+
+| To | Run |
+|---|---|
+| Update it | `pipx upgrade socialdebrief`, or `python -m pip install --upgrade socialdebrief` |
+| Remove it | `pipx uninstall socialdebrief`. Run `socialdebrief purge` first if you want your saved data gone too |
+| Install from a copy of this repo | `python -m pip install .` |
 
 ## 2. Try the demo
 The demo uses made-up posts and keeps them apart from yours.

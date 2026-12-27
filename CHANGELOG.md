@@ -4,6 +4,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
 ### Added
 - Product requirements for v0.1.0
 - README, logo, banners and a concept preview of the metrics page

@@ -182,6 +182,7 @@ The demo data had none of these, because it only contains problems we thought of
 
 - Install the package before calling it done. The first clean install found two bugs that would have broken the release. The program crashed on Python 3.11, and the package contained no skills. All tests had passed, because they ran from the source folder on a newer Python.
 - Passing on macOS says nothing about Windows or Linux. GitHub never managed to start the automated tests, and the owner decided the project doesn't need them there. We run the tests on a Mac before each commit, and the README says Windows and Linux are untested.
+- Give PyPI its own short page. It can't show a README's local pictures or diagrams, and links to a private repo lead nowhere.
 
 ## Privacy
 

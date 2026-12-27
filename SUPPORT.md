@@ -1,6 +1,6 @@
 # Support
 
-SocialDebrief is a free project maintained by volunteers. Nothing has been released yet, but you can try it from a clone. See the [README](README.md).
+SocialDebrief is a free project maintained by volunteers. To install it, see the [README](README.md#install).
 
 | You want to | Go to |
 |---|---|

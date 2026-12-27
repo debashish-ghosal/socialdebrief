@@ -69,7 +69,7 @@ The user installs it and points it at their export. After that they talk to the 
 ## 4. User experience
 
 ### Step 1: Install
-- Package, once 0.1.0 is released: run `pipx install socialdebrief`, then `socialdebrief init` adds the skills to the user's AI tool and shows what it will change first.
+- Package: run `pipx install socialdebrief`, then `socialdebrief init` adds the skills to the user's AI tool and shows what it will change first.
 - Repo: clone it and open the folder in the AI tool.
 - Demo: `socialdebrief demo` runs everything on made-up data, so people see the result before their export arrives.
 
@@ -755,7 +755,7 @@ With no usage tracking, these come from early users and public signals. There is
 | M4 Page | Built. Security and offline tests pass. Keyboard, contrast and structure were checked. No screen reader has been tried |
 | M5 Playbook | Built, and its tests pass |
 | M6 Learning extras | Built, and their tests pass |
-| M8 Release 0.1.0 | Not started |
+| M8 Release 0.1.0 | On PyPI since 2026-12-26. The GitHub repo is still private |
 
 | Milestone | Outcome | Gate |
 |---|---|---|

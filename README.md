@@ -7,7 +7,7 @@
 
 <br><br>
 
-![Status: in development](https://img.shields.io/badge/status-in_development-F5A524?style=for-the-badge)
+![Version: 0.1.0](https://img.shields.io/badge/version-0.1.0-F5A524?style=for-the-badge)
 ![First platform: LinkedIn](https://img.shields.io/badge/first_platform-LinkedIn-14B8A6?style=for-the-badge)
 ![Data: stays local](https://img.shields.io/badge/your_files-stay_local-7C6CF2?style=for-the-badge)
 ![Tracking: none](https://img.shields.io/badge/tracking-none-0F1B2D?style=for-the-badge)
@@ -15,20 +15,35 @@
 
 ### See what works in your own LinkedIn posts
 
-[See it](#see-it) · [How it works](#how-it-works) · [Features](#features) · [Privacy](#privacy) · [Docs](#docs) · [Roadmap](#roadmap)
+[Install](#install) · [See it](#see-it) · [How it works](#how-it-works) · [Features](#features) · [Privacy](#privacy) · [Docs](#docs) · [Roadmap](#roadmap)
 
 </div>
 
 > [!NOTE]
-> **SocialDebrief is in development and not released.** All the v0.1.0 features below are built. So far they have been tested on macOS, with made-up posts and public data. The skills work with Claude Code in this version. Windows and Linux are untested, and so is matching a current LinkedIn archive to current metrics. If you try it, please [tell us how it went](SUPPORT.md), without sharing your data.
->
-> To try it from a clone, with Python 3.11 or newer: `python -m pip install .`, then `socialdebrief demo`. To open the dashboard on the demo data: `socialdebrief page --account demo`.
+> **This is the first release, 0.1.0.** So far it has been tested on macOS, with made-up posts and public data. The skills work with Claude Code in this version. Windows and Linux are untested, and so is matching a current LinkedIn archive to current metrics. If you try it, please [tell us how it went](SUPPORT.md), without sharing your data.
 
 You've probably been told to post on Tuesdays and never use links. That may be true for someone else's account and wrong for yours.
 
 SocialDebrief checks it against the posts you export from LinkedIn. A small program on your computer does the math, and the AI tool you already use explains the result. When you don't have enough posts to tell, it says so.
 
 It works best with about 80 posts or more. With fewer, you still get your best posts, quiet winners and draft checks, but many patterns will say "not enough posts".
+
+## Install
+
+You need Python 3.11 or newer.
+
+```
+pipx install socialdebrief
+```
+
+No pipx? Use `python -m pip install socialdebrief`. Then try it on made-up posts:
+
+```
+socialdebrief demo
+socialdebrief page --account demo
+```
+
+The [user guide](docs/how-to-use.md) covers loading your own posts.
 
 ## See it
 
@@ -61,7 +76,7 @@ flowchart LR
     E -->|next export| B
 ```
 
-1. Install the package, then run `socialdebrief init --tool claude` to add the skills to Claude Code. Or clone this repo and open it there.
+1. [Install it](#install), then run `socialdebrief init --tool claude` to add the skills to Claude Code. Or clone this repo and open it there.
 2. Point to your data: "My LinkedIn export is in `~/Downloads/linkedin`."
 3. Ask anything in the table above.
 4. Keep what you learn. Each new export rechecks your playbook.

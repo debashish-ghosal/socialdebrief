@@ -46,7 +46,9 @@ Last run: 2026-12-26. A box is ticked only when the check was run and passed.
 
 ## Release
 - [x] Version set to 0.1.0
-- [ ] Changelog dated on release day
+- [x] Changelog dated on release day
 - [x] Package builds, installs in a clean environment and runs the demo, on Python 3.11 and 3.14
-- [ ] **Owner approves going public**
-- [ ] Repo made public, tag pushed and package published
+- [x] Owner approved the PyPI upload
+- [ ] **Owner approves making the repo public**
+- [x] Package published on PyPI
+- [ ] Repo made public and tag pushed

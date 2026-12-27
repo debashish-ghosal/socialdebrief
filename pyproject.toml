@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "socialdebrief"
 dynamic = ["version"]
 description = "Learn what works in your own LinkedIn posts, on your own computer."
-readme = "README.md"
+readme = "docs/pypi.md"  # its own page, because PyPI can't show the README's local pictures
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -25,7 +25,7 @@ path = "src/socialdebrief/__init__.py"
 [tool.hatch.build.targets.sdist]
 # Listed one by one, because the build follows the .claude and .agents links to the skills first
 # and then leaves the real folder out.
-only-include = ["src", "CHANGELOG.md", "LICENSE", "README.md"]
+only-include = ["src", "CHANGELOG.md", "LICENSE", "README.md", "docs/pypi.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/socialdebrief"]

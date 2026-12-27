@@ -23,4 +23,4 @@ Your AI tool sends what it reads to its provider. Check that provider's privacy 
 
 ## Supported versions
 
-Nothing has been released yet. After release, fixes will go to the latest version.
+Fixes go to the latest version.
