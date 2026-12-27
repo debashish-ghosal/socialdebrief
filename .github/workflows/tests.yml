@@ -23,5 +23,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install pytest .
       - run: python -m pytest
-      - run: didthatland demo
-      - run: didthatland init --tool claude --project . --yes
+      - run: socialdebrief demo
+      - run: socialdebrief init --tool claude --project . --yes

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-DidThatLand should be a friendly place for everyone, whatever their background, identity or experience.
+SocialDebrief should be a friendly place for everyone, whatever their background, identity or experience.
 
 ## Expected
 
@@ -14,7 +14,7 @@ DidThatLand should be a friendly place for everyone, whatever their background, 
 - Harassment, insults or personal attacks
 - Sexualised language or images
 - Sharing someone's private information, including their posts, metrics or contacts, without permission
-- Using DidThatLand's spaces to mock another person's posts or results
+- Using SocialDebrief's spaces to mock another person's posts or results
 
 ## Reporting
 

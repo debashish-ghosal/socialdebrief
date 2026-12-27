@@ -15,7 +15,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 - Pattern tests with labels, ranges and post counts, plus same-age comparison and confirmed tags
 - Myth check, what changed, draft checks and single-post answers
 - My playbook, call your shot, real results and calendar reminders
-- Seven skills for AI tools, and `didthatland init` to add them
+- Seven skills for AI tools, and `socialdebrief init` to add them
 - Dashboard on `localhost` with clickable insight tiles and six tabs: Overview, Trends, Patterns, Advice check, Posts and Playbook
 - Insights in plain sentences on the page, in the terminal and for AI tools, such as how often you skip what works for you
 - A map of every post by reach and response
@@ -24,7 +24,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 - `tools/simulate.py`, which measures how often the tests are right on made-up data
 
 ### Changed
-- Renamed from SignalPost to DidThatLand, because [another LinkedIn tool](https://signalpost.ai/) already uses that name
+- Renamed from SignalPost to SocialDebrief, because [another LinkedIn tool](https://signalpost.ai/) already uses that name
 - Moved audience fit, campaigns, voice check and year in review to v0.2
 - Added instant start, what changed, basic draft checks, a starter playbook, single-post answers and calendar reminders to v0.1.0
 - Tightened the rule for "Weak" findings

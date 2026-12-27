@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="DidThatLand. Find out what works in your own posts, on your own computer." width="100%">
+  <img src="assets/banner-light.svg" alt="SocialDebrief. Find out what works in your own posts, on your own computer." width="100%">
 </picture>
 
 <br><br>
@@ -20,13 +20,13 @@
 </div>
 
 > [!NOTE]
-> **DidThatLand is in development and not released.** This page describes v0.1.0. Everything on this page is built. It has been tested on macOS, with made-up posts and public data. The skills were tested in Claude Code only. We haven't yet tested a current LinkedIn export, Windows or Linux.
+> **SocialDebrief is in development and not released.** This page describes v0.1.0. Everything on this page is built. It has been tested on macOS, with made-up posts and public data. The skills were tested in Claude Code only. We haven't yet tested a current LinkedIn export, Windows or Linux.
 >
-> To try it from a clone, with Python 3.11 or newer: `python -m pip install .`, then `didthatland demo`. To open the dashboard on the demo data: `didthatland page --account demo`.
+> To try it from a clone, with Python 3.11 or newer: `python -m pip install .`, then `socialdebrief demo`. To open the dashboard on the demo data: `socialdebrief page --account demo`.
 
 "Post on Tuesday." "Never use links." "Carousels win." Maybe. But do they win **for you**?
 
-DidThatLand reads the data you export from LinkedIn and answers from your own posts. A small program on your computer does the math. The AI tool you already use explains it. And when there isn't enough evidence, it says so.
+SocialDebrief reads the data you export from LinkedIn and answers from your own posts. A small program on your computer does the math. The AI tool you already use explains it. And when there isn't enough evidence, it says so.
 
 ## 👀 See it
 
@@ -52,14 +52,14 @@ DidThatLand reads the data you export from LinkedIn and answers from your own po
 
 ```mermaid
 flowchart LR
-    A["📦 Your export"] --> B["🧮 DidThatLand<br/>does the math"]
+    A["📦 Your export"] --> B["🧮 SocialDebrief<br/>does the math"]
     B --> C["🤖 Your AI tool<br/>explains it"]
     B --> D["📊 localhost page<br/>shows it"]
     C --> E["📓 My playbook<br/>remembers it"]
     E -->|next export| B
 ```
 
-1. **Install** the package, then run `didthatland init --tool claude` (or `codex`, `cursor`, `gemini`, which are untested) to add the skills to your AI tool. Or clone this repo and open it there.
+1. **Install** the package, then run `socialdebrief init --tool claude` (or `codex`, `cursor`, `gemini`, which are untested) to add the skills to your AI tool. Or clone this repo and open it there.
 2. **Point to your data:** "My LinkedIn export is in `~/Downloads/linkedin`."
 3. **Ask** anything in the table above.
 4. **Keep what you learn.** Each new export rechecks your playbook.
@@ -102,7 +102,7 @@ Note the leads, sales or invitations that came from a post.
 ### 📄 Bring your own spreadsheet
 Already track your posts? Load that file instead.
 
-### 🩺 `didthatland doctor`
+### 🩺 `socialdebrief doctor`
 Report a file that won't load without sharing personal data.
 
 </td>
@@ -111,7 +111,7 @@ Report a file that won't load without sharing personal data.
 
 ## 🧭 What makes it different
 
-| Most tools | DidThatLand |
+| Most tools | SocialDebrief |
 |---|---|
 | "Carousels get 3x more reach" | "You have 3 carousels. That's not enough to tell" |
 | A viral score out of 100 | The posts, the counts and a range |
@@ -120,7 +120,7 @@ Report a file that won't load without sharing personal data.
 
 ## 🔒 Privacy
 
-- **No server, no signup, no tracking, no scraping.** DidThatLand sends nothing.
+- **No server, no signup, no tracking, no scraping.** SocialDebrief sends nothing.
 - **It never opens** your messages, connections or contacts.
 - **Your AI tool is separate.** Whatever it reads goes to its provider, which can include your numbers and post text.
 - **You choose how much to share.** Numbers-only mode leaves out the text of your past posts. A local model keeps everything on your computer.
@@ -146,10 +146,10 @@ Ideas, corrections and tough questions are welcome. Start with [CONTRIBUTING.md]
 
 <div align="center">
 
-<img src="assets/logo.svg" alt="DidThatLand logo" width="64">
+<img src="assets/logo.svg" alt="SocialDebrief logo" width="64">
 
 **Stop guessing. Ask your posts.**
 
-<sub>DidThatLand is an independent project. It is not affiliated with or endorsed by LinkedIn.</sub>
+<sub>SocialDebrief is an independent project. It is not affiliated with or endorsed by LinkedIn.</sub>
 
 </div>

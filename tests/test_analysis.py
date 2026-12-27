@@ -6,9 +6,9 @@ import random
 import pytest
 from helpers import history, linked, snapshot
 
-from didthatland.core import analysis, features, instant, measure, stats
-from didthatland.core.errors import DidThatLandError
-from didthatland.platforms import PLATFORMS
+from socialdebrief.core import analysis, features, instant, measure, stats
+from socialdebrief.core.errors import SocialDebriefError
+from socialdebrief.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 
@@ -143,7 +143,7 @@ def test_goals_change_the_measure_and_missing_ones_say_so():
     library = history(60)
     assert report(library, "conversation")["measure"] == "comment rate"
     assert "don't have the numbers" in report(library, "saves")["patterns_off"]
-    with pytest.raises(DidThatLandError):
+    with pytest.raises(SocialDebriefError):
         report(library, "fame")
 
 

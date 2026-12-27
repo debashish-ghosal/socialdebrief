@@ -4,7 +4,7 @@ import random
 from datetime import date, timedelta
 from math import exp
 
-from didthatland.core import store
+from socialdebrief.core import store
 
 START = date(2025, 1, 6)
 

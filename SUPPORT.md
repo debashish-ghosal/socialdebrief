@@ -1,6 +1,6 @@
 # Support
 
-DidThatLand is a free project maintained by volunteers. Nothing has been released yet, but you can try it from a clone. See the [README](README.md).
+SocialDebrief is a free project maintained by volunteers. Nothing has been released yet, but you can try it from a clone. See the [README](README.md).
 
 | You want to | Go to |
 |---|---|
@@ -12,4 +12,4 @@ DidThatLand is a free project maintained by volunteers. Nothing has been release
 
 **Please don't post real exports, post text or private metrics.**
 
-DidThatLand can't help with LinkedIn account problems. Use [LinkedIn Help](https://www.linkedin.com/help/linkedin) for those.
+SocialDebrief can't help with LinkedIn account problems. Use [LinkedIn Help](https://www.linkedin.com/help/linkedin) for those.

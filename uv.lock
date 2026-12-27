@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "didthatland"
+name = "socialdebrief"
 source = { editable = "." }
 
 [package.dev-dependencies]

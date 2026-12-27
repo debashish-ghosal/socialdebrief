@@ -1,6 +1,6 @@
 # Learnings
 
-What building DidThatLand has taught us so far. Newest facts about LinkedIn come first, because they can change the plan.
+What building SocialDebrief has taught us so far. Newest facts about LinkedIn come first, because they can change the plan.
 
 ## Expected and not expected
 
@@ -38,8 +38,8 @@ What building DidThatLand has taught us so far. Newest facts about LinkedIn come
 ### The December 20, 2026 change cuts connection details, not posts
 *Checked 2026-12-26.*
 
-- LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. DidThatLand never opens the connections file.
-- The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where DidThatLand gets post text.
+- LinkedIn's [help page](https://www.linkedin.com/help/linkedin/answer/50191) says downloads no longer include the email address, current company and title of a member's connections. SocialDebrief never opens the connections file.
+- The same page still lists **Shares**: "date, URL, shared comments, and visibility status". That is where SocialDebrief gets post text.
 - **Not confirmed:** we haven't seen an archive requested after December 20. [One guide](https://www.fluxgraph.app/blog/how-to-export-linkedin-posts) says some people report the posts file is missing, and that its author found it renamed `Shares_<member-id>.csv` in a second ZIP.
 - **What to do:** request only the posts category, or the larger download, and look for that file. Until someone does, treat the archive as at risk.
 
@@ -81,8 +81,10 @@ On 2026-12-26 we ran everything on the public data we could find: 991 usable pos
 
 - **Search for the name before building the brand.** We designed a logo and pushed a repo as SignalPost, then found [another LinkedIn tool](https://signalpost.ai/) with that name that also works with Claude. A two-minute search on day one would have caught it.
 - **Check live websites, not only package names.** WhatLanded was free on PyPI, npm and GitHub, but whatlanded.com is a live tool that shows which moments in a video land.
-- **Free is not the same as good.** PostHindsight had no clash but was long and forgettable, so we renamed again the same day to DidThatLand, something people already say. Settle the name before renaming the code.
-- **Show the owner a shortlist, not a decision.** PostHindsight was picked and applied to everything before the owner had seen any options. A table of three names with their problems settled it in a few messages.
+- **Free is not the same as good.** PostHindsight had no clash but was long and forgettable. DidThatLand was catchy, but nothing in it said "social posts". SocialDebrief says what it is about and what it does.
+- **Test a name with no context around it.** On PyPI or in a search result there is no logo or tagline to explain it. The owner spotted that DidThatLand failed this only after everything had been renamed.
+- **Settle the name before renaming the code.** We did three full renames in one day.
+- **Show the owner a shortlist, not a decision.** PostHindsight was picked and applied to everything before the owner had seen any options. A shortlist with the problems of each name works better.
 - **Read a name for its other meanings.** PostDoctor was catchy, but it reads as "postdoc", and "doctoring" also means faking, which is wrong for a tool built on honest numbers.
 - **Check for lookalikes too.** PostHunch had no exact clash, but it is close to PostHog, a well-known analytics company.
 

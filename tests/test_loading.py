@@ -8,8 +8,8 @@ from datetime import timedelta
 
 import pytest
 
-from didthatland.core import files, store
-from didthatland.platforms.linkedin import clean_text, demo
+from socialdebrief.core import files, store
+from socialdebrief.platforms.linkedin import clean_text, demo
 
 DAY = ("--exported", "2026-05-31")
 

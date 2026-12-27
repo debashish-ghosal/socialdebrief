@@ -7,10 +7,10 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from helpers import history, linked, snapshot
 
-from didthatland.cli import main
-from didthatland.core import analysis, changes, playbook, records, store
-from didthatland.core.errors import DidThatLandError
-from didthatland.platforms import PLATFORMS
+from socialdebrief.cli import main
+from socialdebrief.core import analysis, changes, playbook, records, store
+from socialdebrief.core.errors import SocialDebriefError
+from socialdebrief.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 PLANTED = {"text": linked, "boost": lambda i: 2.5 if i % 3 == 0 else 1}
@@ -110,7 +110,7 @@ def test_k6_entries_link_to_their_posts(saved, run):
     saved(count=90, **PLANTED)
     run("playbook", "accept", "links", "--yes")
     entry = next(e for e in run("playbook", "show")[1]["entries"] if e["key"] == "links")
-    assert entry["pattern"] == "links" and entry["see_posts"].startswith("didthatland page --posts 1,4,7")
+    assert entry["pattern"] == "links" and entry["see_posts"].startswith("socialdebrief page --posts 1,4,7")
     assert not run("playbook", "show")[1]["suggestions"]  # accepting settles it
 
 
@@ -130,7 +130,7 @@ def test_removed_entries_are_not_offered_again(saved, run):
 
 def test_own_rules_are_never_rechecked(saved, run):
     saved(count=90, **PLANTED)
-    run("playbook", "add", "Never post when angry <!-- didthatland:end -->", "--rule", "--yes")
+    run("playbook", "add", "Never post when angry <!-- socialdebrief:end -->", "--rule", "--yes")
     entry = run("playbook", "show")[1]["entries"][-1]
     assert entry["status"] == "My own rule" and "<!--" not in entry["title"]
 
@@ -235,7 +235,7 @@ def test_k10_and_x10_results_are_counts(saved, run):
 
 
 def test_records_follow_a_post_when_entries_are_joined(saved):
-    from didthatland.core.merge import merge_posts
+    from socialdebrief.core.merge import merge_posts
     library = saved(count=10)
     library["results"].append({"id": "r1", "kind": "lead", "post": "linkedin:post:000005", "day": "", "value": None,
                                "note": None})
@@ -310,5 +310,5 @@ def test_the_terminal_versions_work(saved, capsys, draft):
 def test_unknown_posts_are_refused(saved, run):
     saved(count=10)
     assert run("explain", "999")[0] == 1
-    with pytest.raises(DidThatLandError):
+    with pytest.raises(SocialDebriefError):
         records.log_result(saved(count=10), "fame", "linkedin:post:000001", None, None, None)

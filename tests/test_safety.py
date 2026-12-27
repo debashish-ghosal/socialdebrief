@@ -10,15 +10,15 @@ from pathlib import Path
 
 import pytest
 
-import didthatland
-from didthatland import cli
-from didthatland.core import files, store
-from didthatland.core.loading import load_files
-from didthatland.core.model import Batch, LoadOptions, Record
-from didthatland.platforms import PLATFORMS
-from didthatland.platforms.linkedin import demo
+import socialdebrief
+from socialdebrief import cli
+from socialdebrief.core import files, store
+from socialdebrief.core.loading import load_files
+from socialdebrief.core.model import Batch, LoadOptions, Record
+from socialdebrief.platforms import PLATFORMS
+from socialdebrief.platforms.linkedin import demo
 
-SOURCE = Path(didthatland.__file__).parent
+SOURCE = Path(socialdebrief.__file__).parent
 DAY = ("--exported", "2026-05-31")
 
 
@@ -143,7 +143,7 @@ def test_x6_only_the_owner_can_read(tmp_path, made, run, private_home):
 
 @pytest.mark.parametrize("name", ["../x", "a/b", "", "A B", "."])
 def test_account_names_cant_leave_the_folder(name):
-    with pytest.raises(store.DidThatLandError):
+    with pytest.raises(store.SocialDebriefError):
         store.folder("linkedin", name)
 
 
@@ -211,7 +211,7 @@ def test_n5_outside_plugins_are_not_loaded():
     for file in SOURCE.rglob("*.py"):
         text = file.read_text(encoding="utf-8")
         assert not re.search(r"entry_points|import_module|__import__|spec_from_file|runpy|\bexec\(|\beval\(", text), file.name
-    assert all(type(p).__module__.startswith("didthatland.platforms.") for p in PLATFORMS.values())
+    assert all(type(p).__module__.startswith("socialdebrief.platforms.") for p in PLATFORMS.values())
 
 
 def test_x7_no_export_files_are_in_the_repo():
@@ -229,5 +229,5 @@ def test_x7_no_export_files_are_in_the_repo():
 
 def test_drafts_can_be_piped_in_without_a_file():
     for name in ("check-draft", "call-shot"):
-        text = (SOURCE / "skills" / f"didthatland-{name}" / "SKILL.md").read_text(encoding="utf-8")
+        text = (SOURCE / "skills" / f"socialdebrief-{name}" / "SKILL.md").read_text(encoding="utf-8")
         assert "<<'DRAFT'" in text and "--file" not in text

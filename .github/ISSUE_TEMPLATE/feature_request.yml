@@ -19,4 +19,4 @@ body:
     id: data
     attributes:
       label: Which data would it need?
-      description: DidThatLand only uses files people export themselves. It never scrapes.
+      description: SocialDebrief only uses files people export themselves. It never scrapes.

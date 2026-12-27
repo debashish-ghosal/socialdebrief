@@ -5,8 +5,8 @@ import json
 import pytest
 from helpers import history, linked
 
-from didthatland.core import analysis, instant, measure, stories
-from didthatland.platforms import PLATFORMS
+from socialdebrief.core import analysis, instant, measure, stories
+from socialdebrief.platforms import PLATFORMS
 
 LINKEDIN = PLATFORMS["linkedin"]
 
@@ -83,7 +83,7 @@ def test_post_text_is_left_out_unless_allowed(text):
 
 
 def test_the_ai_and_the_page_tell_the_same_stories(run):
-    from didthatland.core import page, store
+    from socialdebrief.core import page, store
     run("demo")
     run("settings", "--account", "demo", "--text", "yes")
     code, out = run("findings", "--account", "demo")
@@ -105,7 +105,7 @@ def test_impossible_and_empty_counts_are_left_out():
 
 
 def test_an_opening_says_something():
-    from didthatland.core.view import opening
+    from socialdebrief.core.view import opening
     assert opening("#jobs, #tips\nhttps://example.com\nI failed the interview.") == "I failed the interview."
     assert opening("#jobs") == "#jobs" and opening("") is None
 

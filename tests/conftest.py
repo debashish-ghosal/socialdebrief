@@ -3,14 +3,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from didthatland.platforms.linkedin import demo
+from socialdebrief.platforms.linkedin import demo
 
 
 @pytest.fixture(autouse=True)
 def private_home(tmp_path_factory, monkeypatch):
     """Every test uses a throwaway folder, never the developer's own data."""
-    home = tmp_path_factory.mktemp("home") / "didthatland"
-    monkeypatch.setenv("DIDTHATLAND_HOME", str(home))
+    home = tmp_path_factory.mktemp("home") / "socialdebrief"
+    monkeypatch.setenv("SOCIALDEBRIEF_HOME", str(home))
     return home
 
 
@@ -23,7 +23,7 @@ def no_network(monkeypatch, request):
     local = request.node.get_closest_marker("local_page") is not None
 
     def refuse(*args, **kwargs):
-        raise AssertionError("DidThatLand tried to use the network")
+        raise AssertionError("SocialDebrief tried to use the network")
 
     def only_here(real):
         return lambda self, address, *rest: (
@@ -81,7 +81,7 @@ def run(capsys):
     """Run the command and return its exit code and parsed JSON."""
     import json
 
-    from didthatland.cli import main
+    from socialdebrief.cli import main
 
     def go(*args):
         code = main([*map(str, args), "--json"])
@@ -91,5 +91,5 @@ def run(capsys):
 
 @pytest.fixture
 def library():
-    from didthatland.core import store
+    from socialdebrief.core import store
     return lambda account="default": store.read("linkedin", account)
