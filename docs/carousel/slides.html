@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>I built a free tool to check which of my LinkedIn posts work</title>
+<!-- Source for socialdebrief-carousel.pdf. Print to PDF at 1080 x 1350 px, no margins. All data shown is made up. -->
+<style>
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f1f5f9; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section { width: 1080px; height: 1350px; padding: 84px 80px 70px; background: #0a1220; display: flex; flex-direction: column; break-after: page; overflow: hidden; }
+section:last-child { break-after: auto; }
+.light { background: #f3f6fa; color: #0f1b2d; }
+.tag { font-size: 30px; font-weight: 700; color: #5eead4; margin-bottom: 26px; }
+.light .tag { color: #0a6f65; }
+h1 { font-size: 98px; line-height: 1.06; letter-spacing: -2px; }
+h2 { font-size: 68px; line-height: 1.1; letter-spacing: -1px; }
+p { font-size: 40px; line-height: 1.38; margin-top: 30px; }
+.amber { color: #f5a524; } .light .amber { color: #8a4300; }
+.soft { color: #a9b8cc; } .light .soft { color: #51607a; }
+.grow { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.row { display: flex; gap: 34px; align-items: center; padding: 30px 0; border-top: 2px solid #24375a; }
+.row b { font-size: 86px; line-height: 1; color: #f5a524; min-width: 290px; }
+.row span { font-size: 38px; line-height: 1.32; }
+.card { background: #fff; border-radius: 28px; padding: 38px 42px; margin-top: 30px; border: 2px solid #dde4ee; }
+.card h3 { font-size: 40px; color: #0a6f65; margin-bottom: 8px; }
+.card li { font-size: 37px; line-height: 1.34; margin: 14px 0 0 38px; }
+img { width: 100%; display: block; border-radius: 22px; border: 2px solid #dde4ee; margin-top: 34px; }
+.shot { margin-top: 34px; border-radius: 22px; border: 2px solid #dde4ee; background-repeat: no-repeat; }
+code { display: block; background: #13213a; border-radius: 22px; padding: 34px 38px; margin-top: 34px; font: 36px/1.6 ui-monospace, Menlo, monospace; color: #5eead4; }
+footer { display: flex; justify-content: space-between; font-size: 28px; color: #a9b8cc; padding-top: 28px; }
+.light footer { color: #51607a; }
+a { color: inherit; }
+</style></head><body>
+<section>
+  <div class="grow"><div class="tag">I built this. It's free.</div>
+  <h1>Which of my LinkedIn posts <span class="amber">really work?</span></h1>
+  <p>I wanted to know. LinkedIn gave me a spreadsheet with no conclusions in it.</p>
+  <p>I looked for a tool, didn't find the one I wanted, and built it.</p></div>
+  <footer><span>Debashish Ghosal · SocialDebrief</span><span>1 / 6</span></footer>
+</section>
+<section>
+  <div class="tag">I looked first</div>
+  <h2>I read through nine tools before I wrote my own</h2>
+  <div class="grow">
+  <div class="row"><b>7</b><span>open source projects on GitHub. Some only draw charts. Others need a database or an account.</span></div>
+  <div class="row"><b>2</b><span>commercial products. Both want an account.</span></div>
+  <div class="row"><b>$19.95</b><span>a month for the closest one, AuthoredUp, if you pay monthly.</span></div>
+  <div class="row"><b style="color:#5eead4">$0</b><span>for mine. You run it on your own computer, and I never see your data.</span></div></div>
+  <footer><span>Prices and projects checked December 2026</span><span>2 / 6</span></footer>
+</section>
+<section class="light">
+  <div class="tag">What it does</div>
+  <h2>You give it your export. You get answers.</h2>
+  <div class="grow">
+  <div class="card"><h3>You give it</h3><ul><li>The metrics file LinkedIn lets you download</li><li>Your post text, if you have the archive</li><li>Or your own spreadsheet</li></ul></div>
+  <div class="card"><h3>You get back</h3><ul><li>What works in your posts, and how sure I am</li><li>The good idea hardly anyone saw</li><li>Popular advice, tested on your posts</li><li>A check on your next draft</li></ul></div></div>
+  <footer><span>SocialDebrief</span><span>3 / 6</span></footer>
+</section>
+<section class="light">
+  <div class="tag">What you'll see</div>
+  <h2>Your strongest finding comes first</h2>
+  <div class="shot" role="img" aria-label="The SocialDebrief overview on made-up data" style="height:680px;background-image:url(../images/overview.png);background-size:1060px auto;background-position:-70px -88px"></div>
+  <p>Read the label, then the number. Then do the next step it gives you.</p>
+  <div class="grow"></div>
+  <footer><span>Made-up demo data</span><span>4 / 6</span></footer>
+</section>
+<section class="light">
+  <div class="tag">Why I made it say "I can't tell yet"</div>
+  <h2>Small samples will fool you</h2>
+  <p>I compared two groups of 8 posts with <b>no real difference</b>. One still looked 1.5x better in <b class="amber">32% to 53%</b> of my runs.</p>
+  <div class="shot" role="img" aria-label="One pattern from the demo with its range and post counts" style="height:330px;background-image:url(../images/evidence.png);background-size:1070px auto;background-position:-75px -245px"></div>
+  <p>So I only say Likely when the whole bar clears the "same" line.</p>
+  <div class="grow"></div>
+  <footer><span>Made-up demo data</span><span>5 / 6</span></footer>
+</section>
+<section>
+  <div class="tag">Open source, MIT license</div>
+  <h2>I built it for myself. Now it's yours, for free.</h2>
+  <code>pipx install socialdebrief<br>socialdebrief demo<br>socialdebrief page --account demo</code>
+  <div class="grow">
+  <p style="margin-top:0"><b>The code and the user guide</b><br><a class="amber" href="https://github.com/debashish-ghosal/socialdebrief">github.com/debashish-ghosal/socialdebrief</a></p>
+  <p class="soft">Version 0.1.0. I've only tested it on my Mac, and you'll want 80 posts or more.</p>
+  <p><b>Which piece of LinkedIn advice have you never checked on your own posts?</b></p></div>
+  <footer><span>Not affiliated with LinkedIn</span><span>6 / 6</span></footer>
+</section>
+</body></html>
