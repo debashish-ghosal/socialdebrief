@@ -43,7 +43,7 @@ socialdebrief demo
 socialdebrief page --account demo
 ```
 
-The [user guide](docs/how-to-use.md) covers loading your own posts.
+The [user guide](docs/how-to-use.md) covers loading your own posts. Short on time? [Flip through the slides](docs/carousel/socialdebrief-carousel.pdf).
 
 ## See it
 
@@ -148,6 +148,7 @@ Note the leads, sales or invitations that came from a post.
 
 | Read this | To |
 |---|---|
+| [Seven-slide carousel](docs/carousel/socialdebrief-carousel.pdf) (PDF) | Get the whole story in two minutes: the problem, what it does and what I learned |
 | [What it does](docs/what-it-does.md) | See what it is for, what you put in and what you take away |
 | [How to use it](docs/how-to-use.md) | Install it, load your files and read the dashboard, with screenshots |
 | [Sample report](docs/sample-report.md) | See a full report in text and pictures |
