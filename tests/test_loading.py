@@ -387,3 +387,30 @@ def test_damaged_saved_data_is_left_alone(tmp_path, made, run, private_home):
     code, out = run("load", file, *DAY)
     assert code == 1 and "damaged" in out["error"]
     assert (path / "library.json").read_text() == "{broken"
+
+
+def test_l2_zips_inside_a_folder_are_loaded(tmp_path, made, run, library):
+    """LinkedIn can split an archive into several ZIPs, and has been seen adding a number to the name."""
+    m = made()
+    folder = put(tmp_path / "f", perf__xlsx=m.metrics())
+    zipped(folder / "Complete_1.zip", {"Profile.csv": b"PRIVATE", "messages.csv": b"PRIVATE"})
+    zipped(folder / "Complete_2.zip", {"Shares_123456.csv": m.archive()})
+    assert run("load", folder, *DAY)[0] == 0
+    posts = library()["posts"].values()
+    assert len(posts) == 12 and all(p["text"] and p["snapshots"] for p in posts)
+
+
+def test_l3_private_files_stay_shut_in_zips_inside_a_folder(tmp_path, made, run, monkeypatch):
+    folder = tmp_path / "f"
+    folder.mkdir()
+    zipped(folder / "export.zip", {"messages.csv": b"PRIVATE", "Shares.csv": made().archive()})
+    opened, real = [], files.read_member
+    monkeypatch.setattr(files, "read_member", lambda a, n, *r: opened.append(n) or real(a, n, *r))
+    assert run("load", folder)[0] == 0
+    assert opened == ["Shares.csv"]
+
+
+def test_a_damaged_zip_in_a_folder_is_reported(tmp_path, made, run):
+    folder = put(tmp_path / "f", perf__xlsx=made().metrics(), broken__zip=b"PK\x03\x04 not really")
+    code, out = run("load", folder, *DAY)
+    assert code != 0 and "broken.zip" in json.dumps(out)

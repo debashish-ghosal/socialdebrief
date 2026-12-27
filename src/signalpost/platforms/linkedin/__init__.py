@@ -130,7 +130,8 @@ class LinkedIn:
             "  4. Press Export. If you don't see Show all posts, use the main Export button.\n\n"
             "To get your post text:\n"
             "  1. Open Settings, Data privacy, Get a copy of your data.\n"
-            "  2. Choose the larger data archive. It can take about 24 hours.\n\n"
+            "  2. Choose the larger data archive. It can take about 24 hours.\n"
+            "  3. If it comes as several ZIP files, keep them all in one folder and load the folder.\n\n"
             "You can start with the metrics file and add the archive later.")
 
     def demo_files(self) -> dict[str, bytes]:

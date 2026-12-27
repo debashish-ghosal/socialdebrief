@@ -9,6 +9,58 @@ const PAGE = 50;
 const NONE = "not available";
 let data;
 
+// Display choices. They stay in this browser, in a cookie, because each visit uses a new port and
+// other browser storage is kept apart by port. The cookie never holds anything about posts.
+const SWITCHES = ["large", "contrast", "still"];
+const asks = { dark: matchMedia("(prefers-color-scheme: dark)"), contrast: matchMedia("(prefers-contrast: more)"), still: matchMedia("(prefers-reduced-motion: reduce)") };
+const ownChoice = () => ["system", ...SWITCHES.filter((s) => asks[s] && asks[s].matches)]; // what the computer asks for
+let display = ownChoice();
+
+function readDisplay() {
+  const saved = document.cookie.split("; ").find((c) => c.startsWith("signalpost_display="));
+  if (!saved) return;
+  const parts = saved.split("=")[1].split(".");
+  if (["system", "light", "dark"].includes(parts[0])) display = [parts[0], ...SWITCHES.filter((s) => parts.includes(s))];
+}
+
+function applyDisplay() {
+  const root = document.documentElement;
+  root.dataset.theme = display[0] === "system" ? (asks.dark.matches ? "dark" : "light") : display[0];
+  for (const s of SWITCHES) root.toggleAttribute(`data-${s}`, display.includes(s));
+}
+
+function displayPanel() {
+  const panel = document.getElementById("display"), form = panel.querySelector("form"), theme = document.getElementById("theme");
+  const show = () => {
+    theme.value = display[0];
+    for (const s of SWITCHES) document.getElementById(s).checked = display.includes(s);
+  };
+  const save = (age) => { document.cookie = `signalpost_display=${display.join(".")}; Path=/; Max-Age=${age}; SameSite=Strict`; };
+  form.addEventListener("change", () => {
+    display = [theme.value, ...SWITCHES.filter((s) => document.getElementById(s).checked)];
+    save(31536000);
+    applyDisplay();
+  });
+  form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    display = ownChoice();
+    save(0);
+    applyDisplay();
+    show();
+  });
+  form.addEventListener("submit", (event) => event.preventDefault());
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel.open) { panel.open = false; panel.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", (event) => { if (!panel.contains(event.target)) panel.open = false; });
+  asks.dark.addEventListener("change", applyDisplay);
+  show();
+}
+
+readDisplay();
+applyDisplay();
+displayPanel();
+
 function el(name, props = {}, ...children) {
   const node = document.createElement(name);
   for (const [key, value] of Object.entries(props)) {
@@ -109,16 +161,15 @@ function overview() {
   if (!match.posts_with_metrics) {
     return [...lead("Overview", "There are no metrics yet. Load your metrics file to see results.")];
   }
+  const [first, ...rest] = data.stories;
   return [
-    el("section", { class: "hero" },
-      el("div", {}, el("h1", {}, "Your posts at a glance"),
-        el("p", { class: "headline" }, whole(summary.typical_impressions)),
-        el("p", { class: "soft" }, `impressions on your typical post. Median of ${plural(summary.posts_compared, "post")}.`),
-        report.goal !== "reach" && el("p", { class: "second" }, el("strong", {}, report.typical_value_text),
-          ` typical ${report.measure}. Median of ${plural(report.posts_compared, "post")}.`)),
-      signal()),
-    el("h2", { class: "skip" }, "Insights"),
-    el("div", { class: "tiles" }, data.tiles.map(tile)),
+    first ? hero(first) : el("h1", {}, "Your posts at a glance"),
+    el("dl", { class: "strip" }, [["Typical post", whole(summary.typical_impressions), "impressions", "trends"],
+      report.goal !== "reach" && [`Typical ${report.measure}`, report.typical_value_text, `from ${plural(report.posts_compared, "post")}`, "patterns"],
+      ...data.tiles.filter((t) => ["impressions", "followers", "best"].includes(t.key)).map((t) => [t.title, t.value, t.key === "best" ? "your typical post" : t.note.split(".")[0], t.view, t.query])]
+      .filter(Boolean).map(([name, main, note, view, query]) => el("div", {}, el("dt", {}, link(name, view, query)), el("dd", {}, main, el("span", {}, note))))),
+    rest.length > 0 && [el("h2", {}, "What your posts say about you"), el("div", { class: "stories" }, rest.map(story))],
+    postMap(),
     el("h2", {}, changes.since ? `What changed since ${changes.since}` : "What to know first"),
     el("div", { class: "panel" }, el("ul", { class: "changes" }, changes.lines.map((line) =>
       el("li", {}, icon(line.kind), el("span", {}, line.text, " ", seePosts(line.posts)))))),
@@ -128,36 +179,75 @@ function overview() {
       report.too_new.length ? `${plural(report.too_new.length, "post")} under 7 days old: shown, but not compared.` : null)];
 }
 
-const TILE_ICONS = { impressions: "◉", followers: "+", working: "↗", best: "★", quiet: "◆", discussed: "❝", formats: "▤", playbook: "✎", matches: "?" };
-
-function tile(t) {
-  let visual = null;
-  if (t.visual && t.visual.kind === "columns" && t.visual.values.length > 1) visual = columns(t.visual.values);
-  if (t.visual && t.visual.kind === "mix") [visual] = mixBar(t.visual.parts);
-  if (t.visual && t.visual.kind === "range" && t.visual.low !== null) visual = rangeChart(t.visual, true);
-  const node = link("", t.view, t.query);
-  node.className = `tile ${t.key}`;
-  node.append(el("span", { class: "tile-top" }, el("span", { class: "tile-icon", "aria-hidden": "true" }, TILE_ICONS[t.key]), t.title),
-    el("span", { class: t.value.length > 11 ? "tile-value long" : "tile-value" }, t.value), el("span", { class: "tile-note" }, t.note),
-    visual ? el("span", { class: "tile-visual", "aria-hidden": "true" }, visual) : el("span", { class: "tile-go", "aria-hidden": "true" }, "→"));
-  return node;
-}
-
 const ICONS = { first: ["★", "violet"], new: ["+", ""], surprise: ["!", "amber"], rise: ["↑", ""], guesses: ["✓", "violet"], playbook: ["★", "violet"], missing: ["?", "amber"] };
 const icon = (kind) => el("span", { class: `icon ${ICONS[kind][1]}`, "aria-hidden": "true" }, ICONS[kind][0]);
 
-function signal() {
-  // The logo's signal bars, drawn from the user's own latest posts.
-  const last = data.posts.filter((p) => p.reach_times_typical !== null && p.day)
-    .sort((a, b) => (a.day < b.day ? -1 : 1)).slice(-24);
-  if (last.length < 8) return el("div");
-  const most = Math.max(...last.map((p) => p.reach_times_typical));
-  return el("div", {}, el("div", { class: "signal", "aria-hidden": "true" }, last.map((p, i) => {
-    const bar = el("i", { class: p.reach_times_typical > 1 ? "up" : null, title: `${p.day}: ${whole(p.impressions)} impressions` });
-    bar.style.height = `${Math.max(3, 100 * p.reach_times_typical / most)}%`;
-    bar.style.animationDelay = `${i * 25}ms`;
-    return bar;
-  })), el("p", { class: "soft" }, `Reach of your last ${last.length} compared posts. Bright bars beat your typical post.`));
+function hero(s) {
+  const bars = s.visual && s.visual.kind === "pair" ? s.visual.bars : null;
+  const most = bars && Math.max(...bars.map((b) => b.value));
+  return el("section", { class: "hero" }, el("div", {},
+    el("p", { class: "kicker" }, "Your biggest insight"), el("h1", {}, s.headline),
+    el("p", { class: "soft" }, s.detail), el("p", { class: "next" }, s.action),
+    el("p", {}, link("See the evidence", s.view, s.query))),
+  bars ? el("div", { class: "versus-hero" }, bars.map((b, i) => {
+    const fill = el("i", { class: i ? null : "up" });
+    fill.style.height = `${Math.max(3, 100 * b.value / most)}%`;
+    return el("div", {}, el("strong", {}, b.text), el("span", { class: "column", "aria-hidden": "true" }, fill), el("span", {}, `${plural(b.posts, "post")} ${b.name}`));
+  })) : el("p", { class: "headline" }, s.big));
+}
+
+function story(s) {
+  const node = link("", s.view, s.query);
+  node.className = `story ${s.key}`;
+  const share = s.visual && s.visual.kind === "share" && s.visual.whole <= 200
+    ? el("span", { class: "dots", "aria-hidden": "true" }, Array.from({ length: s.visual.whole }, (_, i) => el("i", { class: i < s.visual.part ? "on" : null }))) : null;
+  node.append(el("span", { class: "story-big" }, s.big), el("strong", {}, s.headline), share || "", el("span", { class: "tile-note" }, s.detail), el("span", { class: "story-go" }, `${s.action} →`));
+  return node;
+}
+
+// Every post by how far it went and how well it landed.
+const CORNERS = [["hit", "Hits", "seen a lot, landed well"], ["gem", "Hidden gems", "few saw them, landed well"], ["loud", "Seen, not felt", "seen a lot, landed weakly"], ["calm", "Quiet posts", "few saw them, landed weakly"]];
+
+function postMap() {
+  const { report, summary } = data;
+  const rows = data.posts.filter((p) => p.times_typical !== null && p.impressions > 0 && p.value > 0);
+  if (report.goal === "reach" || summary.top_only || rows.length < 8) return null;
+  const corner = (p) => (p.value >= report.typical_value ? (p.impressions >= summary.typical_impressions ? "hit" : "gem") : p.impressions >= summary.typical_impressions ? "loud" : "calm");
+  const wide = 1040, high = 460, edge = 26;
+  const scale = (values, size, flip) => {
+    const logs = values.map(Math.log), low = Math.min(...logs), top = Math.max(...logs, low + 0.1);
+    return (v) => { const part = (Math.log(v) - low) / (top - low); return edge + (flip ? 1 - part : part) * (size - 2 * edge); };
+  };
+  const x = scale(rows.map((p) => p.impressions), wide), y = scale(rows.map((p) => p.value), high, true);
+  const midX = x(summary.typical_impressions), midY = y(report.typical_value);
+  const chart = svg("svg", { viewBox: `0 0 ${wide} ${high}`, "aria-hidden": "true" });
+  for (const [key, , , at] of CORNERS.map((c, i) => [...c, [[midX, 0, wide - midX, midY], [0, 0, midX, midY], [midX, midY, wide - midX, high - midY], [0, midY, midX, high - midY]][i]])) {
+    chart.append(svg("rect", { class: `corner ${key}`, x: at[0], y: at[1], width: at[2], height: at[3] }));
+  }
+  chart.append(svg("line", { class: "usual", x1: midX, x2: midX, y1: 0, y2: high }), svg("line", { class: "usual", x1: 0, x2: wide, y1: midY, y2: midY }));
+  const tip = el("div", { class: "tip", hidden: true });
+  for (const p of rows) {
+    const dot = svg("circle", { class: `post-dot ${corner(p)}`, cx: x(p.impressions), cy: y(p.value), r: 8 });
+    dot.addEventListener("pointerenter", () => {
+      tip.textContent = `${opening(p)} ${whole(p.impressions)} impressions, ${p.value_text} ${report.measure}.`;
+      const size = chart.clientWidth / wide;
+      tip.style.left = `${Math.min(x(p.impressions) * size + 12, Math.max(0, chart.clientWidth - 262))}px`;
+      tip.style.top = `${y(p.value) * size + 12}px`;
+      tip.hidden = false;
+    });
+    dot.addEventListener("pointerleave", () => { tip.hidden = true; });
+    dot.addEventListener("click", () => go("posts", { posts: numbers([p.id]) }));
+    chart.append(dot);
+  }
+  const counts = CORNERS.map(([key, name, note]) => [key, name, note, rows.filter((p) => corner(p) === key)]);
+  return [el("h2", {}, "Where every post landed"),
+    el("p", { class: "lead" }, `Further right means more impressions. Higher means a better ${report.measure}. The dashed lines are your typical post.`),
+    el("div", { class: "corners" }, counts.map(([key, name, note, group]) => {
+      const node = link("", "posts", group.length ? { posts: numbers(group.map((p) => p.id)) } : {});
+      node.className = `corner-key ${key}`;
+      node.append(el("strong", {}, `${group.length} ${name}`), el("span", {}, note));
+      return node;
+    })), el("div", { class: "panel chart map" }, chart, tip)];
 }
 
 function formula() {

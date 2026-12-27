@@ -17,6 +17,10 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 - My playbook, call your shot, real results and calendar reminders
 - Seven skills for AI tools, and `signalpost init` to add them
 - Dashboard on `localhost` with clickable insight tiles and six tabs: Overview, Trends, Patterns, Advice check, Posts and Playbook
+- Insights in plain sentences on the page, in the terminal and for AI tools, such as how often you skip what works for you
+- A map of every post by reach and response
+- Accessibility settings on the page: colours, larger text, higher contrast and less motion
+- [Learnings](docs/learnings.md) from building it
 - `tools/simulate.py`, which measures how often the tests are right on made-up data
 
 ### Changed
@@ -24,3 +28,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rele
 - Added instant start, what changed, basic draft checks, a starter playbook, single-post answers and calendar reminders to v0.1.0
 - Tightened the rule for "Weak" findings
 - Moved the real-data checks into the field test
+
+### Fixed
+- ZIP files inside a folder were skipped without a message, so post text could go missing
+- Renamed LinkedIn files, such as `Shares_123.csv`, are now ignored by Git

@@ -10,8 +10,8 @@ from pathlib import Path
 
 from . import __version__, render
 from .core import (
-    analysis, changes, doctor, draft, explain, install, instant, page, playbook, records, remind, store,
-    tags, view,
+    analysis, changes, doctor, draft, explain, install, instant, measure, page, playbook, records, remind, store,
+    stories, tags, view,
 )
 from .core.errors import NeedAnswer, SignalPostError
 from .core.files import SourceFile
@@ -348,6 +348,7 @@ def _findings(args: argparse.Namespace, library: dict, platform: Platform) -> in
     text = view.text_allowed(library, args.json)
     report = analysis.report(library, platform, args.goal)
     ranked = analysis.rankings(library, platform, args.goal)
+    told = stories.build(measure.build(library, platform, args.goal), report, instant.build(library, platform), text)
     for name in ("best", "weakest"):
         ranked[name] = _decorate(library, platform, ranked[name], text)
     for entry in report["patterns"]:
@@ -355,7 +356,7 @@ def _findings(args: argparse.Namespace, library: dict, platform: Platform) -> in
         entry["see_posts"] = _see(entry["with"]["ids"]) if entry["with"]["ids"] else None
         for side in ("with", "without"):
             del entry[side]["ids"]
-    data = {"demo": library["demo"], "report": report, "rankings": ranked} | _privacy(library, text)
+    data = {"demo": library["demo"], "stories": told, "report": report, "rankings": ranked} | _privacy(library, text)
     return _show(args, data, render.findings(data))
 
 

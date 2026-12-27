@@ -188,3 +188,70 @@ def test_months_without_posts_are_listed_as_empty():
 def test_the_page_never_rounds_a_result_itself():
     script = (WEB / "app.js").read_text(encoding="utf-8")
     assert "toFixed" not in script and "toPrecision" not in script
+
+
+def palettes():
+    """Each theme's colours, as the browser would combine them."""
+    css = (WEB / "style.css").read_text(encoding="utf-8")
+    blocks = {selector.strip(): dict(re.findall(r"--([\w-]+): (#\w{6})", body))
+              for selector, body in re.findall(r"^ *(:root[^{]*)\{(.*?)\}", css, re.S | re.M)}
+    light, dark = blocks[":root"], blocks[':root[data-theme="dark"]']
+    assert dark == blocks[":root:not([data-theme])"]
+    return {"light": light, "dark": light | dark,
+            "light, higher contrast": light | blocks[':root[data-theme="light"][data-contrast]'],
+            "dark, higher contrast": light | dark | blocks[':root[data-theme="dark"][data-contrast]']}
+
+
+def contrast(one, two):
+    def light(colour):
+        parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    high, low = sorted((light(one), light(two)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+@pytest.mark.parametrize("theme", ["light", "dark", "light, higher contrast", "dark, higher contrast"])
+def test_p4_colours_are_easy_to_see(theme):
+    colours, more = palettes()[theme], "higher" in theme
+    text = [("ink", "page"), ("ink", "surface"), ("soft", "page"), ("soft", "surface"), ("accent", "page"),
+            ("accent", "surface"), ("accent", "accent-wash"), ("violet", "violet-wash"),
+            ("amber-ink", "amber-wash"), ("demo-ink", "demo")]
+    marks = [(c, "surface") for c in ("up", "down", "third", "fourth", "muted-mark", "axis")] + [("focus", "page")]
+    for pair in text:
+        assert contrast(*(colours[c] for c in pair)) >= (7 if more else 4.5), pair
+    for pair in marks:
+        assert contrast(*(colours[c] for c in pair)) >= (4.5 if more else 3), pair
+
+
+def test_p4_accessibility_settings_are_labelled():
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+    assert "<summary>Accessibility</summary>" in html and '<label for="theme">' in html
+    for switch in ("Larger text", "Higher contrast", "Less motion"):
+        assert re.search(rf'<label><input type="checkbox" role="switch" id="\w+"> {switch}</label>', html)
+
+
+def test_p2_a_thousand_posts_reach_the_page_quickly():
+    """Sorting and filtering happen in the browser. This covers what the program sends it."""
+    shown = dashboard(history(1000, every=1))
+    assert len(shown["posts"]) == 1000 and len(json.dumps(shown)) < 5_000_000
+
+
+def test_p7_thin_data_is_set_apart():
+    shown = dashboard(history(40, text=lambda i: linked(i, 10)))
+    thin = next(p for p in shown["report"]["patterns"] if p["key"] == "links")
+    assert thin["label"] == "Not enough posts" and thin["effect"] is None and thin["with"]["posts"] == 4
+    assert all(p["label"] and p["with"]["posts"] + p["without"]["posts"] for p in shown["report"]["patterns"])
+    script = (WEB / "app.js").read_text(encoding="utf-8")
+    assert '"Not enough posts to tell"' in script  # its own section, away from the tested patterns
+
+
+def test_every_function_the_page_calls_exists():
+    script = (WEB / "app.js").read_text(encoding="utf-8")
+    script = re.sub(r"^\s*//.*$", "", script, flags=re.M)
+    code = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', script)
+    called = set(re.findall(r"(?<![\w.$])([a-z]\w*)\(", code))
+    defined = set(re.findall(r"(?:function|const|let) ([a-z]\w*)", code))
+    known = {"if", "for", "while", "switch", "return", "function", "catch", "fetch", "matchMedia",
+             "calc", "rgba", "translate", "scale", "of", "typeof"}
+    assert called - defined - known == set()

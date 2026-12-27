@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import analysis, changes, insights, instant, measure, playbook, records, view
+from . import analysis, changes, insights, instant, measure, playbook, records, stories, view
 from .merge import match_report
 from .model import Platform
 
@@ -38,6 +38,7 @@ def build(library: dict, platform: Platform) -> dict:
     waiting = playbook.suggestions(library, report, changed["exported"])
     report["typical_value_text"] = analysis.value_text(report["typical_value"], measured.goal)
     return {
+        "stories": stories.build(measured, report, summary, text=True),
         "tiles": insights.tiles(library, platform, measured, report, summary, waiting),
         "months": insights.months([*measured.rows, *measured.too_new]),
         "format_mix": insights.formats(measured, platform),

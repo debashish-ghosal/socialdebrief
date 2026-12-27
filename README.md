@@ -30,9 +30,12 @@ SignalPost reads the data you export from LinkedIn and answers from your own pos
 
 ## 👀 See it
 
-<img src="assets/preview.svg" alt="Concept of the metrics page with made-up data: impressions per post, three findings labelled Likely, Nothing clear and Not enough posts, and a playbook entry" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png">
+  <img src="assets/preview.png" alt="The dashboard on made-up data. The top insight says posts that end with a question get 2.2x the engagement rate of the rest. Below are typical numbers and five more insights." width="100%">
+</picture>
 
-<div align="center"><sub>Early concept. The dashboard you get looks different. All numbers are made up.</sub></div>
+<div align="center"><sub>The real dashboard, running on made-up data.</sub></div>
 
 ## 💬 Just ask
 

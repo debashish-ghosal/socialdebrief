@@ -18,6 +18,14 @@ _OPENINGS = [
     "I was wrong about code review", "Three questions I ask before every launch",
     "Nobody read our runbook", "A small habit that saved our on-call week",
     "What our interns taught us about docs", "The meeting that should have been a test",
+    "I deleted 4,000 lines and nothing broke", "Our best engineer writes the least code",
+    "The bug was in the comment", "Why I stopped estimating in hours",
+    "We said no to our biggest customer", "The alert everyone had learned to ignore",
+    "My first month as a manager went badly", "How we onboard someone in three days",
+    "The feature nobody asked for became our best one", "I asked ten teams how they deploy",
+    "Our postmortems got better when we removed names", "What I got wrong about microservices",
+    "The five minute test that would have caught it", "We stopped doing standups for a month",
+    "A junior developer taught me this", "The migration that took three years",
 ]
 _ENDINGS = ["Here is what we changed.", "What would you have done?", "The fix took ten minutes.",
             "I'd do it again.", "Has this happened to you?"]
@@ -91,7 +99,7 @@ def files(posts: int = 72, seed: int = 7) -> dict[str, bytes]:
                                            seconds=pick.randint(0, 3000))
         story = pick.random() < 0.3
         ending = pick.choice(_ENDINGS)
-        text = f"{pick.choice(_OPENINGS)}.\n\nDemo post {posts - number}.\n\n{ending}"
+        text = f"{_OPENINGS[pick.randrange(8) + 8 * (number % 3)]}.\n\nDemo post {posts - number}.\n\n{ending}"
         impressions = round(900 * pick.lognormvariate(0, 0.8) * (1.8 if story else 1))
         # A pattern to find: made-up posts that end with a question get more reactions.
         asks = 1.9 if ending.endswith("?") else 1

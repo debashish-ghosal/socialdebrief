@@ -3,6 +3,8 @@
 import io
 import os
 import re
+import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -193,3 +195,33 @@ def test_a_thousand_posts_load_quickly(made):
     load_files(library, [files.SourceFile("a", m.metrics()), files.SourceFile("b", m.archive())],
                PLATFORMS["linkedin"], LoadOptions(exported=m.moments[0].date()))
     assert len(library["posts"]) == 1000 and time.perf_counter() - start < 10
+
+
+def test_n3_numbers_are_never_mixed_across_platforms(run, private_home):
+    """Every result is built from one library, and a library holds one platform's posts."""
+    options = [a for command in cli._parser()._subparsers._group_actions[0].choices.values()
+               for a in command._actions if "--platform" in a.option_strings]
+    assert options and all(a.nargs is None for a in options)  # one platform at a time, never a list
+    assert run("demo")[0] == 0
+    posts = store.read("linkedin", "demo")["posts"]
+    assert posts and all(pid.startswith("linkedin:post:") for pid in posts)
+
+
+def test_n5_outside_plugins_are_not_loaded():
+    for file in SOURCE.rglob("*.py"):
+        text = file.read_text(encoding="utf-8")
+        assert not re.search(r"entry_points|import_module|__import__|spec_from_file|runpy|\bexec\(|\beval\(", text), file.name
+    assert all(type(p).__module__.startswith("signalpost.platforms.") for p in PLATFORMS.values())
+
+
+def test_x7_no_export_files_are_in_the_repo():
+    root = Path(__file__).parents[1]
+    if not (root / ".git").exists() or not shutil.which("git"):
+        pytest.skip("not a git clone")
+
+    def git(*args, **more):
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, **more).stdout.split("\n")
+    kept = [n for n in git("ls-files") if re.search(r"\.(csv|xlsx?|zip|ics)$|playbook\.md$|library\.json$", n, re.I)]
+    assert kept == []
+    real = ["Shares.csv", "Shares_123456.csv", "messages.csv", "Connections.csv", "posts.xlsx", "Complete_1.zip"]
+    assert set(real) <= set(git("check-ignore", "--no-index", *real))

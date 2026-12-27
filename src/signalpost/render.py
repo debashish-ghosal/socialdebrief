@@ -77,6 +77,8 @@ def row(post: dict, goal: str) -> str:
 def findings(data: dict) -> str:
     report, goal = data["report"], data["report"]["goal"]
     lines = []
+    for story in data["stories"]:
+        lines += [f"* {story['headline']}", f"  {story['detail']}", f"  {story['action']}", ""]
     if report["formula"]:
         lines += [f"Measure: {report['measure']} = {report['formula']}",
                   f"Compared: {report['posts_compared']} posts, {report['basis']}", ""]

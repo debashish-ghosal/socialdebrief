@@ -21,6 +21,17 @@
   </p>
   <nav aria-label="Views" id="nav"></nav>
   <p class="account" id="account"></p>
+  <details class="display" id="display">
+    <summary>Accessibility</summary>
+    <form aria-label="Accessibility settings">
+      <p><label for="theme">Colours</label>
+        <select id="theme"><option value="system">Match my computer</option><option value="light">Light</option><option value="dark">Dark</option></select></p>
+      <p><label><input type="checkbox" role="switch" id="large"> Larger text</label></p>
+      <p><label><input type="checkbox" role="switch" id="contrast"> Higher contrast</label></p>
+      <p><label><input type="checkbox" role="switch" id="still"> Less motion</label></p>
+      <p><button type="reset">Reset</button></p>
+    </form>
+  </details>
 </header>
 <p id="demo" class="demo" hidden>Demo: every post and number here is made up.</p>
 <main id="main" tabindex="-1"><p>Working out your numbers...</p></main>

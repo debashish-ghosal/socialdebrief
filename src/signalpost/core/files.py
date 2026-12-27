@@ -34,9 +34,9 @@ def is_workbook(archive: zipfile.ZipFile) -> bool:
     return "xl/workbook.xml" in archive.namelist()
 
 
-def open_zip(data: bytes) -> zipfile.ZipFile:
+def open_zip(source: bytes | Path) -> zipfile.ZipFile:
     try:
-        archive = zipfile.ZipFile(io.BytesIO(data))
+        archive = zipfile.ZipFile(io.BytesIO(source) if isinstance(source, bytes) else source)
     except zipfile.BadZipFile as error:
         raise SignalPostError("This ZIP or Excel file is damaged. Try downloading it again.") from error
     if len(archive.infolist()) > MAX_ENTRIES:
@@ -71,6 +71,11 @@ def _read_path(path: Path) -> bytes:
     return path.read_bytes()
 
 
+def _from_zip(archive: zipfile.ZipFile, may_open: Callable[[str], bool]) -> tuple[list[SourceFile], list[str]]:
+    names = [i.filename for i in archive.infolist() if not i.is_dir()]
+    return [SourceFile(_base(n), read_member(archive, n)) for n in names if _safe(n) and may_open(_base(n))], names
+
+
 def collect(path: Path, may_open: Callable[[str], bool]) -> tuple[list[SourceFile], list[str]]:
     """Return the files we may open, plus the names (only the names) of everything there.
 
@@ -90,18 +95,21 @@ def collect(path: Path, may_open: Callable[[str], bool]) -> tuple[list[SourceFil
             names.append(item.relative_to(path).as_posix())
             if may_open(item.name):
                 files.append(SourceFile(item.name, _read_path(item)))
+            elif item.suffix.lower() == ".zip":  # an export left as it was downloaded
+                try:
+                    with open_zip(item) as archive:
+                        inside, listed = _from_zip(archive, may_open)
+                except SignalPostError as error:
+                    raise SignalPostError(f"{item.name}: {error}") from error
+                files += inside
+                names += listed
         return _within_total(files), names
 
     data = _read_path(path)
     if is_zip(data):
         archive = open_zip(data)
         if not is_workbook(archive):
-            names = [i.filename for i in archive.infolist() if not i.is_dir()]
-            files = [
-                SourceFile(_base(n), read_member(archive, n))
-                for n in names
-                if _safe(n) and may_open(_base(n))
-            ]
+            files, names = _from_zip(archive, may_open)
             return _within_total(files), names
     return [SourceFile(path.name, data)], [path.name]
 

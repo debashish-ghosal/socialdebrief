@@ -6,11 +6,11 @@
 *.xlsx
 *.xls
 *.zip
-Shares.csv
-Comments.csv
-Reactions.csv
-Connections.csv
-messages.csv
+Shares*.csv
+Comments*.csv
+Reactions*.csv
+Connections*.csv
+*messages*.csv
 AggregateAnalytics*
 
 # Python

@@ -1,0 +1,91 @@
+"""The insights shown first. Every number in them must match the posts they lead to."""
+
+import json
+
+import pytest
+from helpers import history
+
+from signalpost.core import analysis, instant, measure, stories
+from signalpost.platforms import PLATFORMS
+
+LINKEDIN = PLATFORMS["linkedin"]
+
+
+def told(library, text=True):
+    found = stories.build(measure.build(library, LINKEDIN), analysis.report(library, LINKEDIN),
+                          instant.build(library, LINKEDIN), text)
+    return {s["key"]: s for s in found}
+
+
+def ids(story):
+    return [f"linkedin:post:{int(n):06d}" for n in story["query"]["posts"].split(",")]
+
+
+def ask(i):
+    return f"Post {i} about work." + (" What do you think?" if i % 3 == 0 else " That is all folks.")
+
+
+def metric(library, pid, name="impressions"):
+    return library["posts"][pid]["snapshots"][0]["metrics"][name]
+
+
+def test_the_habit_matches_the_tested_pattern():
+    library = history(90, text=ask, boost=lambda i: 2.5 if i % 3 == 0 else 1)
+    story, report = told(library)["habit"], analysis.report(library, LINKEDIN)
+    entry = next(p for p in report["patterns"] if p["key"] == report["findings"][0])
+    assert entry["key"] == "question" and entry["effect_text"] in story["headline"]
+    assert "left it out of 60 of 90" in story["detail"] and "3 of your last 10" in story["action"]
+    assert entry["label"] in story["detail"] and "not proof" in story["detail"]
+
+
+def test_a_habit_that_hurts_is_worded_the_other_way():
+    story = told(history(90, text=ask, boost=lambda i: 0.35 if i % 3 == 0 else 1))["habit"]
+    assert "did it in 30 of 90" in story["detail"] and "leaving it out" in story["action"]
+
+
+def test_random_posts_rarely_claim_a_habit():
+    assert sum("habit" in told(history(80, seed=s, text=ask)) for s in range(12)) <= 5
+
+
+def test_a_few_posts_really_hold_half():
+    library = history(80, spread=1.2)
+    story = told(library)["few"]
+    posts, every = ids(story), [metric(library, p) for p in library["posts"]]
+    kept = [metric(library, p) for p in posts]
+    assert sum(kept) * 2 >= sum(every) > (sum(kept) - min(kept)) * 2
+    assert story["visual"] == {"kind": "share", "part": len(posts), "whole": 80}
+
+
+def test_followers_are_counted_from_the_posts():
+    library = history(60)
+    for i, post in enumerate(library["posts"].values()):
+        post["snapshots"][0]["metrics"]["followers_gained"] = 20 if i % 15 == 0 else 1
+    story = told(library)["followers"]
+    assert "136 new followers" in story["headline"] and len(ids(story)) == 4
+    assert "followers" not in told(history(60))  # missing is not zero
+
+
+def test_most_seen_and_best_are_compared_fairly():
+    library = history(60)
+    for i, post in enumerate(library["posts"].values()):
+        post["snapshots"][0]["metrics"] |= {"impressions": 1000 + 100 * i, "reactions": 60, "comments": 0}
+    assert told(library)["mismatch"]["headline"].startswith("None of your 10 most seen")
+
+
+def test_little_data_gives_no_story_about_shares():
+    assert not {"few", "followers", "mismatch", "ordinary", "habit"} & set(told(history(12)))
+
+
+@pytest.mark.parametrize("text", [True, False])
+def test_post_text_is_left_out_unless_allowed(text):
+    library = history(40, text=lambda i: f"SECRET {i}")
+    assert ("SECRET" in json.dumps(told(library, text))) is text
+
+
+def test_the_ai_and_the_page_tell_the_same_stories(run):
+    from signalpost.core import page, store
+    run("demo")
+    run("settings", "--account", "demo", "--text", "yes")
+    code, out = run("findings", "--account", "demo")
+    assert code == 0 and out["stories"] == page.build(store.read("linkedin", "demo"), LINKEDIN)["stories"]
+    assert len(out["stories"]) >= 4

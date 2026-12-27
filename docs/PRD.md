@@ -228,7 +228,8 @@ These decide whether someone stays. An outside review of version 0.3 (Gemini, 20
 | `signalpost-log-result` | Records a lead, sale, invitation or message | U35 |
 
 **Page:** a dashboard with six tabs, running from broad to specific: Overview, Trends, Patterns, Advice check, Posts and Playbook. Each tab puts the headline first and more detail further down.
-- **Overview** opens with the typical post, then insight tiles, then what changed. Clicking a tile opens the posts, patterns or trends behind it
+- **Overview** opens with the user's biggest insight in one sentence, the evidence and what to try next. Then come typical numbers, more insights, a map of every post by reach and response, and what changed. Everything opens the posts behind it
+- **Insights** are facts about past posts, or come from a tested pattern with its label and range. The terminal, the AI tool and the page all give the same ones
 - **Trends** shows posts and typical impressions by month, each post against the typical one, and the mix of formats
 - **Advice check** shows the myth check
 - **Posts** has rankings and the full table. Choosing one post shows it beside the typical post
@@ -445,6 +446,7 @@ A guided test must state its chance of finding a 2x effect before it starts. If 
 | P6 | Mark demo data on every screen | Demo and real data are never mixed |
 | P7 | Show patterns with labels, ranges and post counts | Thin data is visibly set apart |
 | P8 | Show the playbook, with each entry linked to its posts | The page matches `playbook.md` |
+| P10 | Offer accessibility settings on every tab: colours, larger text, higher contrast and less motion | Choices are kept between visits, and Reset returns to the computer's own settings |
 | P9 | **v0.2:** Show Audience, Campaigns and Year in review | Each explains what is missing when data is thin |
 
 ## 9. Platform namespaces
@@ -499,7 +501,8 @@ On Windows, storage uses the user's application data folder.
 6. **Dates vary by language.** Other projects handle both day-first and month-first files.
 7. **The archive isn't instant.** LinkedIn says the larger download arrives within 24 hours and stays available for 72 hours.
 8. **The archive's `Reactions` file is the member's own activity,** not who reacted to them.
-9. **The December 20, 2026 change** affects the connections export, which SignalPost never opens.
+9. **The December 20, 2026 change** affects the connections export, which SignalPost never opens. LinkedIn's help page still lists Shares, but we haven't seen an archive made after that date **[CONFIRM]**. See [learnings](learnings.md).
+10. **The archive may come as several ZIPs,** with a number added to the posts file name. One outside guide reports this **[CONFIRM]**. The loader handles both.
 
 ### The biggest unknown: matching
 In another project's test file, the archive links to posts by `share` ID. The analytics links we saw in code use `activity`, `share` or `ugcPost` IDs. The same post may therefore have a different number in each file.
@@ -789,6 +792,7 @@ With no usage tracking, these come from field testing and public signals.
 - After the Gemini review: v0.1.0 gains instant start, what changed, basic draft checks, the starter playbook, single-post answers and calendar reminders
 - Audience fit, campaigns, voice check and year in review move to v0.2. Myth check becomes part of "What's working?"
 - The real-data checks in M0 and M2 move into the field test (M7), so building could go on without more exports (2026-12-26)
+- The page has an accessibility toggle (2026-12-26)
 - The page is a dashboard with clickable insight tiles and tabs that run from broad to specific (2026-12-26)
 
 **Proposed here, awaiting the owner**
