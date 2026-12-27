@@ -19,66 +19,87 @@ p { font-size: 40px; line-height: 1.38; margin-top: 30px; }
 .row { display: flex; gap: 34px; align-items: center; padding: 30px 0; border-top: 2px solid #24375a; }
 .row b { font-size: 86px; line-height: 1; color: #f5a524; min-width: 290px; }
 .row span { font-size: 38px; line-height: 1.32; }
-.card { background: #fff; border-radius: 28px; padding: 38px 42px; margin-top: 30px; border: 2px solid #dde4ee; }
+.card { background: #fff; border-radius: 28px; padding: 28px 38px; margin-top: 24px; border: 2px solid #dde4ee; }
 .card h3 { font-size: 40px; color: #0a6f65; margin-bottom: 8px; }
-.card li { font-size: 37px; line-height: 1.34; margin: 14px 0 0 38px; }
+.card li { font-size: 35px; line-height: 1.32; margin: 9px 0 0 36px; }
 img { width: 100%; display: block; border-radius: 22px; border: 2px solid #dde4ee; margin-top: 34px; }
 .shot { margin-top: 34px; border-radius: 22px; border: 2px solid #dde4ee; background-repeat: no-repeat; }
 code { display: block; background: #13213a; border-radius: 22px; padding: 34px 38px; margin-top: 34px; font: 36px/1.6 ui-monospace, Menlo, monospace; color: #5eead4; }
 footer { display: flex; justify-content: space-between; font-size: 28px; color: #a9b8cc; padding-top: 28px; }
 .light footer { color: #51607a; }
 a { color: inherit; }
+.repo { display: block; font-size: 37px; font-weight: 700; color: #f5a524; margin-top: 14px; text-decoration: none; }
+.light .repo { color: #0a6f65; }
+.small p { font-size: 36px; margin-top: 22px; }
+ol { list-style: none; padding: 0; counter-reset: n; margin-top: 26px; }
+ol li { counter-increment: n; position: relative; padding: 20px 0 20px 84px; border-top: 2px solid #24375a; font-size: 34px; line-height: 1.32; color: #a9b8cc; }
+ol li b { display: block; font-size: 39px; color: #f1f5f9; }
+ol li::before { content: counter(n); position: absolute; left: 0; top: 18px; font-size: 58px; line-height: 1; font-weight: 800; color: #f5a524; }
 </style></head><body>
 <section>
-  <div class="grow"><div class="tag">I built this. It's free.</div>
-  <h1>Which of my LinkedIn posts <span class="amber">really work?</span></h1>
-  <p>I wanted to know. LinkedIn gave me a spreadsheet with no conclusions in it.</p>
-  <p>I looked for a tool, didn't find the one I wanted, and built it.</p></div>
-  <footer><span>Debashish Ghosal · SocialDebrief</span><span>1 / 6</span></footer>
+  <div class="grow"><div class="tag">The problem I had</div>
+  <h1>I couldn't tell which of my LinkedIn posts <span class="amber">really work</span></h1>
+  <p>LinkedIn gives me a spreadsheet with no conclusions. The advice I read comes from other people's accounts.</p>
+  <p>I looked for a free tool that would answer it from my own data. I didn't find one I wanted, so I built it.</p>
+  <p><b>SocialDebrief. Free and open source.</b><a class="repo" href="https://github.com/debashish-ghosal/socialdebrief">github.com/debashish-ghosal/socialdebrief</a></p></div>
+  <footer><span>Built by Debashish Ghosal</span><span>1 / 7</span></footer>
 </section>
 <section>
-  <div class="tag">I looked first</div>
-  <h2>I read through nine tools before I wrote my own</h2>
+  <div class="tag">I looked before I built</div>
+  <h2>Nine tools, and none was what I needed</h2>
   <div class="grow">
-  <div class="row"><b>7</b><span>open source projects on GitHub. Some only draw charts. Others need a database or an account.</span></div>
-  <div class="row"><b>2</b><span>commercial products. Both want an account.</span></div>
-  <div class="row"><b>$19.95</b><span>a month for the closest one, AuthoredUp, if you pay monthly.</span></div>
-  <div class="row"><b style="color:#5eead4">$0</b><span>for mine. You run it on your own computer, and I never see your data.</span></div></div>
-  <footer><span>Prices and projects checked December 2026</span><span>2 / 6</span></footer>
+  <div class="row"><b>7</b><span>open source projects on GitHub. Some only draw charts. Others need a database, an account or a reshaped file.</span></div>
+  <div class="row"><b>2</b><span>commercial products. Both want an account, and the closest costs $19.95 a month, paid monthly.</span></div>
+  <div class="row"><b>8 vs 8</b><span>posts with no real difference: one group still looked 1.5x better in 32% to 53% of my test runs. That's how easily you can pick a false winner.</span></div></div>
+  <footer><span>Checked December 2026</span><span>2 / 7</span></footer>
 </section>
 <section class="light">
   <div class="tag">What it does</div>
-  <h2>You give it your export. You get answers.</h2>
+  <h2>You give it your export and it tells you what works</h2>
   <div class="grow">
-  <div class="card"><h3>You give it</h3><ul><li>The metrics file LinkedIn lets you download</li><li>Your post text, if you have the archive</li><li>Or your own spreadsheet</li></ul></div>
-  <div class="card"><h3>You get back</h3><ul><li>What works in your posts, and how sure I am</li><li>The good idea hardly anyone saw</li><li>Popular advice, tested on your posts</li><li>A check on your next draft</li></ul></div></div>
-  <footer><span>SocialDebrief</span><span>3 / 6</span></footer>
+  <div class="card"><h3>You give it</h3><ul><li>The metrics file you download from LinkedIn</li><li>Your post text, if you have the archive</li><li>Or your own spreadsheet</li></ul></div>
+  <div class="card"><h3>You get</h3><ul><li>What works in your posts, and how sure I am</li><li>A good idea hardly anyone saw, to tell again</li><li>Popular advice, tested on your posts</li><li>A check on your next draft</li></ul></div>
+  <div class="card"><h3>You can change</h3><ul><li>Your goal, your topics, your rules and my code</li></ul></div></div>
+  <footer><span>You run it on your computer. I never see your data.</span><span>3 / 7</span></footer>
 </section>
-<section class="light">
+<section class="light small">
   <div class="tag">What you'll see</div>
-  <h2>Your strongest finding comes first</h2>
-  <div class="shot" role="img" aria-label="The SocialDebrief overview on made-up data" style="height:680px;background-image:url(../images/overview.png);background-size:1060px auto;background-position:-70px -88px"></div>
-  <p>Read the label, then the number. Then do the next step it gives you.</p>
+  <h2>How I read the screens</h2>
+  <div class="shot" role="img" aria-label="The SocialDebrief overview on made-up data" style="height:470px;background-image:url(../images/overview.png);background-size:1060px auto;background-position:-70px -88px"></div>
+  <p><b>Start with the dark box.</b> It's your strongest finding and what to do next.</p>
+  <div class="shot" role="img" aria-label="One pattern from the demo with its range and post counts" style="height:262px;background-image:url(../images/evidence.png);background-size:1070px auto;background-position:-75px -245px"></div>
+  <p><b>Then check the bar.</b> I only say Likely when all of it is on one side of "same".</p>
   <div class="grow"></div>
-  <footer><span>Made-up demo data</span><span>4 / 6</span></footer>
+  <footer><span>I made up all the data in the demo</span><span>4 / 7</span></footer>
+</section>
+<section>
+  <div class="tag">What I learned building it</div>
+  <h2>Five things I'd tell you first</h2>
+  <div class="grow"><ol>
+  <li><b>Test on real data early</b>It broke my best insight in a minute, with a 3,021.6% engagement rate.</li>
+  <li><b>A true number can be useless</b>My first dashboard gave me nothing to act on.</li>
+  <li><b>"I can't tell yet" is an answer</b>I ran 991 real posts by one author and didn't find a clear pattern.</li>
+  <li><b>Test month four</b>I had 220 passing tests, and repeat exports could still lose posts.</li>
+  <li><b>Do the math in code</b>AI repeats any number you hand it, right or wrong.</li></ol></div>
+  <footer><span>SocialDebrief</span><span>5 / 7</span></footer>
 </section>
 <section class="light">
-  <div class="tag">Why I made it say "I can't tell yet"</div>
-  <h2>Small samples will fool you</h2>
-  <p>I compared two groups of 8 posts with <b>no real difference</b>. One still looked 1.5x better in <b class="amber">32% to 53%</b> of my runs.</p>
-  <div class="shot" role="img" aria-label="One pattern from the demo with its range and post counts" style="height:330px;background-image:url(../images/evidence.png);background-size:1070px auto;background-position:-75px -245px"></div>
-  <p>So I only say Likely when the whole bar clears the "same" line.</p>
-  <div class="grow"></div>
-  <footer><span>Made-up demo data</span><span>5 / 6</span></footer>
+  <div class="tag">What limits me</div>
+  <h2>LinkedIn won't let me export everything</h2>
+  <div class="grow">
+  <div class="card"><h3>Missing from the export</h3><ul><li>How long people spent reading</li><li>Results by the hour</li><li>Who saw your post</li></ul></div>
+  <div class="card"><h3>My own limits</h3><ul><li>You'll want 80 posts or more</li><li>I've only tested it on my Mac</li><li>I can't tell you what caused a pattern</li></ul></div>
+  <div class="card"><h3>Where I could take it</h3><ul><li>Your audience by job title and industry</li><li>Codex, Cursor and Gemini CLI</li><li>Facebook and X</li></ul></div></div>
+  <footer><span>Version 0.1.0</span><span>6 / 7</span></footer>
 </section>
 <section>
   <div class="tag">Open source, MIT license</div>
-  <h2>I built it for myself. Now it's yours, for free.</h2>
+  <h2>I built it for myself. Now you can have it for free.</h2>
   <code>pipx install socialdebrief<br>socialdebrief demo<br>socialdebrief page --account demo</code>
   <div class="grow">
-  <p style="margin-top:0"><b>The code and the user guide</b><br><a class="amber" href="https://github.com/debashish-ghosal/socialdebrief">github.com/debashish-ghosal/socialdebrief</a></p>
-  <p class="soft">Version 0.1.0. I've only tested it on my Mac, and you'll want 80 posts or more.</p>
+  <p style="margin-top:0"><b>The code and the user guide</b><a class="repo" href="https://github.com/debashish-ghosal/socialdebrief">github.com/debashish-ghosal/socialdebrief</a></p>
+  <p class="soft">You need Python 3.11 or newer. The demo takes about two minutes, and you don't need your own data for it.</p>
   <p><b>Which piece of LinkedIn advice have you never checked on your own posts?</b></p></div>
-  <footer><span>Not affiliated with LinkedIn</span><span>6 / 6</span></footer>
+  <footer><span>Not affiliated with LinkedIn</span><span>7 / 7</span></footer>
 </section>
 </body></html>
